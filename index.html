@@ -483,6 +483,15 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
 @media (min-width: 1024px) and (max-width: 1279.98px) {
   #projekte .karten--drei .karte--klein .karte__knoepfe { min-height: 112px; align-content: flex-start; }
 }
+@media (min-width: 700px) {
+  #projekte .karten--zwei .karte--klein .karte__knoepfe { align-content: flex-start; }
+  @container (max-width: 556px) { #projekte .karten--zwei .karte--klein .karte__knoepfe { min-height: 112px; } }
+  @container (max-width: 370px) { #projekte .karten--zwei .karte--klein .karte__knoepfe { min-height: 164px; } }
+}
+@media (min-width: 700px) and (max-width: 1023.98px) {
+  #projekte .karten--drei > .karte--klein:not(:last-child) .karte__knoepfe { align-content: flex-start; }
+  @container (max-width: 333px) { #projekte .karten--drei > .karte--klein:not(:last-child) .karte__knoepfe { min-height: 112px; } }
+}
 </style>
 <style>
 #arbeitsweise { margin-top: 48px; padding-block: 32px 36px; }
@@ -822,7 +831,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
       <p class="karte__nr" aria-hidden="true">1</p>
       <h3 class="karte__titel" id="vorrunde-karte"><a href="vorrunde.html">Vorrunde</a></h3>
       <p class="karte__kurz">Vorauswahl von Bewerbungen mit KI-Bewertung nach festem Raster und zwei Sprach-Agenten</p>
-      <p class="karte__stand"><span class="stand stand--test">Arbeitsprobe, nicht öffentlich</span> <span>· seit 12/2026</span></p>
+      <p class="karte__stand"><span class="stand stand--test">Arbeitsprobe, Demo online</span> <span>· seit 12/2026</span></p>
       <ul class="karte__punkte">
         <li>Eine KI bewertet jede Antwort nach einem festen Raster und belegt die Punkte mit einem wörtlichen Zitat, das der Code gegen den Originaltext prüft</li>
         <li>Gleich nach dem Formular folgt ein Kurzgespräch mit einem Sprach-Agenten, mit bis zu drei Nachfragen zu den eigenen Antworten</li>
@@ -830,6 +839,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
       </ul>
       <p class="karte__knoepfe">
         <a class="knopf knopf--klein" href="vorrunde.html">Fallstudie lesen<span class="unsichtbar">: Vorrunde</span></a>
+        <a class="knopf knopf--klein" href="https://vorrunde-demo.vercel.app/?demo=gast" target="_blank" rel="noopener">Demo ausprobieren<span class="unsichtbar">: Rangliste von Vorrunde</span></a>
       </p>
     </div>
   </article>
@@ -929,6 +939,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
       </ul>
       <p class="karte__knoepfe">
         <a class="knopf knopf--klein" href="zodiacally.html">Fallstudie lesen<span class="unsichtbar">: Zodiacally</span></a>
+        <a class="knopf knopf--klein" href="https://www.zodiacally.com/de/" rel="noopener">Website öffnen<span class="unsichtbar">: zodiacally.com</span></a>
         <a class="karte__link" href="https://www.zodiacally.com/de/ephemeris/" rel="noopener">Messseite auf zodiacally.com</a>
         <a class="karte__link" href="https://github.com/Kululenko/zodiacally-ephemeris" rel="noopener">Rechenengine auf GitHub</a>
       </p>
@@ -1161,7 +1172,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
         </ul>
         <p class="karte__knoepfe">
           <a class="knopf knopf--klein" href="hoerbuch.html">Fallstudie lesen<span class="unsichtbar">: Hörbuch-Shop</span></a>
-          <a class="karte__link" href="https://alekskavalenko.de/hoerbuch" rel="noopener">Shop öffnen</a>
+          <a class="knopf knopf--klein" href="https://alekskavalenko.de/hoerbuch" rel="noopener">Shop öffnen</a>
         </p>
       </div>
     </article>
@@ -1223,6 +1234,8 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
         <p class="karte__kennzeile">Bei Zodiacally entsteht jede Folge in einem geplanten Lauf, von der Recherche bis zum eingeplanten Upload.</p>
         <p class="karte__knoepfe">
           <a class="knopf knopf--klein" href="youtube.html">Fallstudie lesen<span class="unsichtbar">: YouTube-Kanäle</span></a>
+          <a class="knopf knopf--klein" href="https://www.youtube.com/@truecrimemysteryDE" target="_blank" rel="noopener">Kanal Hörgeschichten</a>
+          <a class="knopf knopf--klein" href="https://www.youtube.com/@ZodiacallyDE" target="_blank" rel="noopener">Kanal Zodiacally</a>
         </p>
       </div>
     </article>
@@ -1338,7 +1351,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
         <p class="karte__kennzeile">Am 01.11.2026 um 11:26&nbsp;Uhr angelegt, um 13:50&nbsp;Uhr online, 1.000&nbsp;Besucher am ersten Tag.</p>
         <p class="karte__knoepfe">
           <a class="knopf knopf--klein" href="proteinvergleich.html">Fallstudie lesen<span class="unsichtbar">: Proteinvergleich</span></a>
-          <a class="karte__link" href="https://www.proteinvergleich.com/" rel="noopener">Live-Seite öffnen<span class="unsichtbar">: proteinvergleich.com</span></a>
+          <a class="knopf knopf--klein" href="https://www.proteinvergleich.com/" rel="noopener">Live-Seite öffnen<span class="unsichtbar">: proteinvergleich.com</span></a>
         </p>
       </div>
     </article>
@@ -1412,7 +1425,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
         <p class="karte__kennzeile">Kostenbremse: höchstens 1&nbsp;US-Dollar am Tag für die KI-Aufrufe, danach läuft die Suche ohne KI.</p>
         <p class="karte__knoepfe">
           <a class="knopf knopf--klein" href="geschenkideen.html">Fallstudie lesen<span class="unsichtbar">: Geschenkideengenerator</span></a>
-          <a class="karte__link" href="https://geschenkideengenerator.com/" rel="noopener">Live-Seite öffnen<span class="unsichtbar">: geschenkideengenerator.com</span></a>
+          <a class="knopf knopf--klein" href="https://geschenkideengenerator.com/" rel="noopener">Live-Seite öffnen<span class="unsichtbar">: geschenkideengenerator.com</span></a>
         </p>
       </div>
     </article>
