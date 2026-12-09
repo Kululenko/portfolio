@@ -1,4 +1,5 @@
-/* Werkbuch. Kleine Helfer ohne Abhaengigkeiten und ohne Anfragen nach aussen.
+/* Werkbuch. Kleine Helfer ohne Abhaengigkeiten und ohne Anfragen nach aussen
+   (einzige Ausnahme: Teil 9, der Sprach-Assistent, erst nach dem Klick auf "Gespraech starten").
    1 leiste   mitlaufende Leiste: gruener Fortschrittsstrich auf jeder Seite,
               auf der Startseite zusaetzlich der Abschnitt, in dem man liest
    2 videos   Videos starten erst, wenn sie 600 ms im Blickfeld sind, nie bei Datensparmodus,
@@ -21,6 +22,19 @@
    8 galerie  Bildfolgen auf den Projektkarten (figure[data-galerie]): ein Band, das man seitlich
               wischt oder scrollt (CSS scroll-snap), dazu Pfeile und ein Zaehler "1 / 4".
               Nichts blaettert von selbst. Ohne JavaScript bleibt das Band von Hand scrollbar.
+   9 assistent Sprach-Assistent im Kopf der Startseite (dialog#assistent, Knopf [data-assistent-auf]).
+              Das Fenster sperrt die Seite nicht (dialog.show). Im Gespraech wird es zur schmalen
+              Leiste am unteren Rand: Balken, die mit der Stimme ausschlagen, eine Zeile, die sagt,
+              was die KI gerade tut, die Mitschrift und "Gespraech beenden". Spricht die KI ueber
+              ein Projekt oder einen Abschnitt, faehrt die Seite dorthin und rahmt die Stelle ein
+              (Schild "KI redet gerade darueber"): Der Agent ruft dafuer sein Werkzeug
+              zeige_auf_seite auf, die Seite fuehrt es hier aus (clientTools).
+              Einzige Stelle, an der die Seite nach aussen geht, und nur nach zwei Klicks: Erst
+              "Gespraech starten" laedt das Gespraechs-Programm vom eigenen Server (js/assistent/)
+              und verbindet mit ElevenLabs (WebSocket: Mit der Adress-Sperre des Agenten nimmt
+              ElevenLabs keine WebRTC-Verbindung an, geprueft am 09.12.2026). Vorher keine Anfrage,
+              kein Mikrofon. Schliessen des Fensters beendet das Gespraech. Ohne JavaScript steht der
+              Knopf nicht da (CSS), ohne Mikrofon-Zugriff im Browser nimmt das Script ihn weg.
    Ohne JavaScript bleibt alles lesbar: Videos als Posterbild mit Link "Video oeffnen",
    Bilder als Links auf die grosse Datei, Notizen als Text unter dem Bild,
    "Fuer Entwickler: Aufbau" als details. */
@@ -670,7 +684,250 @@
     });
   }
 
-  function los() { leiste(); videos(); stift(); lupe(); falten(); kopieren(); weich(); galerien(); }
+  /* ---------- 9 Sprach-Assistent ---------- */
+  function assistent() {
+    var dialog = document.getElementById("assistent");
+    var auf = document.querySelector("[data-assistent-auf]");
+    if (!dialog || !auf) { return; }
+    // Der Knopf steht von Anfang an da (sonst verschiebt sich der Kopf beim Laden). Kann der Browser es nicht, verschwindet er.
+    if (!("HTMLDialogElement" in window) || !window.WebSocket || !window.AudioWorkletNode ||
+        !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { auf.hidden = true; return; }
+    var start = dialog.querySelector(".assistent__start");
+    var ende = dialog.querySelector(".assistent__ende");
+    var zu = dialog.querySelector(".assistent__zu");
+    var stand = dialog.querySelector(".assistent__stand");
+    var verlauf = dialog.querySelector(".assistent__verlauf");
+    var balken = dialog.querySelectorAll(".assistent__pegel span");
+    var agent = dialog.getAttribute("data-agent");
+    var ordner = dialog.getAttribute("data-sdk");
+    if (!start || !ende || !zu || !stand || !verlauf || !agent || !ordner) { auf.hidden = true; return; }
+    var gespraech = null;   // laufendes Gespraech
+    var laedt = null;       // Versprechen fuer das Gespraechs-Programm
+    var lauf = 0;           // zaehlt Starts: ein alter Start darf nichts mehr aendern
+    var takt = 0;           // laufende Pegel-Schleife (requestAnimationFrame oder setTimeout)
+    var lautZuletzt = 0;    // wann das Mikrofon zuletzt etwas gehoert hat
+    var rauschen = -1;      // Grundrauschen des Mikrofons (0 bis 1), -1: noch nicht gemessen
+    var gezeigt = null;     // Stelle der Seite, die gerade eingerahmt ist
+    var marke = null;       // das Schild am Rahmen
+    var FEHLER = "Die Verbindung kam nicht zustande. Schreiben Sie mir gern eine E-Mail.";
+    var MIKROFON = "Ohne Mikrofon geht es nicht. Bitte erlauben Sie das Mikrofon im Browser und starten Sie noch einmal.";
+    var SPRICHT = "Die KI spricht.";
+    var WARTET = "Die KI wartet auf Ihre Antwort.";
+    var HOERT = "Die KI hört Ihnen zu.";
+    var DENKT = "Die KI verarbeitet gerade, was Sie gesagt haben.";
+    var SCHILD = "KI redet gerade darüber";
+    var ZIELE = ["vorrunde", "zodiacally", "outava", "afuku", "hoerbuch", "youtube", "agenten", "proteinvergleich",
+                 "geschenkideen", "arbeitsweise", "ueber-mich", "kontakt"];
+    var REIHE = [3, 2, 4, 1, 5, 0, 6];   // Balken von der Mitte nach aussen: tiefe Toene in der Mitte
+
+    function melde(zustand, text) {
+      if (zustand) { dialog.setAttribute("data-zustand", zustand); } else { dialog.removeAttribute("data-zustand"); }
+      if (stand.textContent !== text) { stand.textContent = text; }
+    }
+    function knoepfe(laeuft, wartet) {
+      start.hidden = laeuft; ende.hidden = !laeuft; start.disabled = wartet;
+      // Im Gespraech wird das Fenster zur schmalen Leiste am unteren Rand (CSS: [data-laeuft]).
+      if (laeuft) { dialog.setAttribute("data-laeuft", ""); } else { dialog.removeAttribute("data-laeuft"); }
+      // Waehrend des Gespraechs wechselt die Zeile oft: dann nicht jedes Mal vorlesen lassen.
+      stand.setAttribute("aria-live", laeuft ? "off" : "polite");
+      if (!laeuft) { pegelAus(); zeige(""); }
+    }
+    function programm() {
+      if (window.ElevenLabsClient) { return Promise.resolve(); }
+      if (!laedt) {
+        laedt = new Promise(function (ja, nein) {
+          var s = document.createElement("script");
+          s.src = ordner + "elevenlabs-client.js";
+          s.onload = function () { ja(); };
+          s.onerror = function () { laedt = null; nein(new Error("programm")); };
+          document.head.appendChild(s);
+        });
+      }
+      return laedt;
+    }
+    function zeile(wer, text) {
+      var li = document.createElement("li");
+      var b = document.createElement("b");
+      b.textContent = wer;
+      li.appendChild(b);
+      li.appendChild(document.createTextNode(text));
+      verlauf.appendChild(li);
+      verlauf.hidden = false;
+      verlauf.scrollTop = verlauf.scrollHeight;
+    }
+
+    // Rahmen "KI redet gerade darueber": Der Agent ruft dafuer sein Werkzeug zeige_auf_seite auf.
+    function zeige(ziel) {
+      if (gezeigt) {
+        gezeigt.classList.remove("ki-zeigt", "ki-zeigt--breit");
+        if (marke && marke.parentNode) { marke.parentNode.removeChild(marke); }
+        gezeigt = null;
+      }
+      if (ZIELE.indexOf(ziel) < 0) { return; }
+      var stelle = document.getElementById(ziel);
+      if (!stelle) { return; }
+      if (!marke) {
+        marke = document.createElement("p");
+        marke.className = "ki-marke";
+        marke.setAttribute("aria-hidden", "true");
+        marke.textContent = SCHILD;
+      }
+      stelle.classList.add("ki-zeigt");
+      // Reicht die Stelle von Rand zu Rand (grosse Karten, Abschnitte), sitzt der Rahmen innen, sonst waere er nicht zu sehen.
+      if (stelle.getBoundingClientRect().width >= document.documentElement.clientWidth - 2) { stelle.classList.add("ki-zeigt--breit"); }
+      stelle.appendChild(marke);
+      gezeigt = stelle;
+      // Unter der festen Leiste bleibt Platz fuer das Schild. Selbst gerechnet, weil die Karten eigene scroll-margin-Werte haben.
+      var leiste = document.querySelector(".leiste");
+      var frei = leiste ? Math.max(0, leiste.getBoundingClientRect().bottom) : 0;
+      var ziely = Math.max(0, stelle.getBoundingClientRect().top + window.pageYOffset - frei - 52);
+      try { window.scrollTo({ top: ziely, behavior: ruhig.matches ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, ziely); }
+    }
+
+    // Balken: schlagen mit der Stimme der KI aus (gruen) und mit der des Besuchers (dunkel).
+    function staerken(daten) {
+      var werte = [0, 0, 0, 0, 0, 0, 0];
+      if (!daten || !daten.length) { return werte; }
+      var bis = Math.max(14, Math.floor(daten.length * 0.45));   // Sprache liegt im unteren Teil
+      var breite = Math.max(1, Math.floor((bis - 1) / 7));
+      for (var i = 0; i < 7; i++) {
+        var summe = 0;
+        for (var j = 0; j < breite; j++) { summe += daten[1 + i * breite + j] || 0; }
+        werte[i] = summe / breite / 255;
+      }
+      return werte;
+    }
+    function pegel() {
+      takt = 0;
+      var g = gespraech;
+      if (!g) { return; }
+      var z = dialog.getAttribute("data-zustand");
+      var werte = null;
+      try {
+        if (z === "spricht") {
+          // Die Werte kommen in Dezibel-Stufen und liegen beim Sprechen fast alle hoch: Quadrat macht Lautes und Leises sichtbar.
+          werte = staerken(g.getOutputByteFrequencyData());
+          for (var q = 0; q < 7; q++) { werte[q] = Math.min(1, werte[q] * werte[q] * 1.5); }
+        }
+        else if (z === "wartet" || z === "hoert") { werte = staerken(g.getInputByteFrequencyData()); }
+      } catch (e) { werte = null; }
+      if (werte && (z === "wartet" || z === "hoert")) {
+        // Grundrauschen des Mikrofons mitfuehren: Es sinkt sofort und steigt nur langsam. Laut ist, was deutlich darueber liegt.
+        var jetzt = Date.now();
+        var mitte = 0;
+        for (var k = 0; k < 7; k++) { mitte += werte[k] / 7; }
+        rauschen = rauschen < 0 ? mitte : Math.min(mitte, rauschen + 0.0015);
+        for (k = 0; k < 7; k++) { werte[k] = Math.min(1, Math.max(0, werte[k] - rauschen) * 2.4); }
+        if (mitte - rauschen > 0.1) { lautZuletzt = jetzt; if (z === "wartet") { melde("hoert", HOERT); } }
+        else if (z === "hoert" && jetzt - lautZuletzt > 2500) { melde("wartet", WARTET); }
+      }
+      if (!ruhig.matches) {
+        for (var i = 0; i < balken.length; i++) {
+          var w = werte && z !== "wartet" ? werte[REIHE.indexOf(i)] : 0;
+          balken[i].style.setProperty("--h", String(Math.max(0.12, w || 0).toFixed(2)));
+        }
+        takt = window.requestAnimationFrame(pegel);
+      } else {
+        takt = -window.setTimeout(pegel, 250);
+      }
+    }
+    function pegelAus() {
+      if (takt > 0) { window.cancelAnimationFrame(takt); } else if (takt < 0) { window.clearTimeout(-takt); }
+      takt = 0;
+      for (var i = 0; i < balken.length; i++) { balken[i].style.removeProperty("--h"); }
+    }
+
+    function beenden() {
+      lauf += 1;
+      var g = gespraech;
+      gespraech = null;
+      pegelAus();
+      if (g) { try { g.endSession(); } catch (e) { /* schon beendet */ } }
+    }
+    function starten() {
+      var meiner = ++lauf;
+      var kam = false;
+      knoepfe(false, true);
+      verlauf.textContent = ""; verlauf.hidden = true;
+      melde("verbindet", "Verbinde …");
+      programm().then(function () {
+        return window.ElevenLabsClient.Conversation.startSession({
+          agentId: agent,
+          connectionType: "websocket",
+          libsampleratePath: new URL(ordner + "libsamplerate.worklet.js", document.baseURI).href,
+          clientTools: {
+            zeige_auf_seite: function (p) {
+              if (meiner === lauf) { zeige(p && typeof p.ziel === "string" ? p.ziel : ""); }
+              return "angezeigt";
+            }
+          },
+          onConnect: function () { if (meiner === lauf) { melde("verbindet", "Verbunden. Die KI begrüßt Sie gleich."); } },
+          onDisconnect: function (d) {
+            if (meiner !== lauf) { return; }
+            gespraech = null; knoepfe(false, false);
+            if (!kam || (d && d.reason === "error")) { melde("fehler", FEHLER); }
+            else { melde("", "Das Gespräch ist beendet."); }
+          },
+          onError: function () { if (meiner === lauf) { melde("fehler", FEHLER); } },
+          onModeChange: function (m) {
+            if (meiner !== lauf || !gespraech) { return; }
+            if (m && m.mode === "speaking") { melde("spricht", SPRICHT); }
+            else { lautZuletzt = 0; melde("wartet", WARTET); }
+          },
+          onMessage: function (m) {
+            if (meiner !== lauf || !m || !m.message) { return; }
+            kam = true;
+            zeile(m.source === "user" ? "Sie" : "KI", String(m.message));
+            // Der Besucher ist fertig, die Antwort ist noch nicht da: Die KI arbeitet.
+            if (m.source === "user" && dialog.getAttribute("data-zustand") !== "spricht") { melde("denkt", DENKT); }
+          }
+        });
+      }).then(function (g) {
+        if (meiner !== lauf || !dialog.open) { try { g.endSession(); } catch (e) { /* nichts */ } return; }
+        gespraech = g;
+        rauschen = -1;
+        knoepfe(true, false);
+        if (dialog.getAttribute("data-zustand") === "verbindet") { melde("wartet", WARTET); }
+        pegel();
+        ende.focus();
+      }).catch(function (f) {
+        if (meiner !== lauf) { return; }
+        var name = f && f.name;
+        knoepfe(false, false);
+        melde("fehler", name === "NotAllowedError" || name === "NotFoundError" || name === "NotReadableError" ? MIKROFON : FEHLER);
+      });
+    }
+
+    auf.addEventListener("click", function () {
+      if (dialog.open) { start.hidden ? ende.focus() : start.focus(); return; }
+      knoepfe(false, false); melde("", "");
+      dialog.show();   // nicht als Sperrfenster: Die Seite bleibt sichtbar und bedienbar
+      start.focus();
+    });
+    function schliessen() {
+      var drin = dialog.contains(document.activeElement);
+      dialog.close();
+      if (drin) { auf.focus(); }
+    }
+    zu.addEventListener("click", schliessen);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && dialog.open && !e.defaultPrevented && !document.querySelector("dialog:modal")) { schliessen(); }
+    });
+    dialog.addEventListener("close", function () {
+      beenden(); knoepfe(false, false);
+      if (gespraechWar()) { melde("", "Das Gespräch ist beendet."); }
+    });
+    function gespraechWar() { return !verlauf.hidden; }
+    start.addEventListener("click", starten);
+    ende.addEventListener("click", function () {
+      beenden(); knoepfe(false, false);
+      melde("", "Das Gespräch ist beendet.");
+      start.focus();
+    });
+    window.addEventListener("pagehide", beenden);
+  }
+
+  function los() { leiste(); videos(); stift(); lupe(); falten(); kopieren(); weich(); galerien(); assistent(); }
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", los);

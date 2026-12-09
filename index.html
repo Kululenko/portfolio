@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aleks Paramonov, AI Developer in Hamburg</title>
-<meta name="description" content="Portfolio von Aleks Paramonov, AI Developer in Hamburg. Web-Anwendungen, Apps und KI-Funktionen, gebaut mit Coding-Agenten. Acht Projekte, vier live.">
+<meta name="description" content="Portfolio von Aleks Paramonov, AI Developer in Hamburg. Web-Anwendungen, Apps und KI-Funktionen, gebaut mit Coding-Agenten. Neun Projekte, vier live.">
 <meta property="og:title" content="Aleks Paramonov, AI Developer in Hamburg">
-<meta property="og:description" content="Portfolio von Aleks Paramonov, AI Developer in Hamburg. Web-Anwendungen, Apps und KI-Funktionen, gebaut mit Coding-Agenten. Acht Projekte, vier live.">
+<meta property="og:description" content="Portfolio von Aleks Paramonov, AI Developer in Hamburg. Web-Anwendungen, Apps und KI-Funktionen, gebaut mit Coding-Agenten. Neun Projekte, vier live.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:image" content="https://aleksparamonov.de/assets/kopf/teilen.jpg">
@@ -141,6 +141,130 @@ if (location.protocol !== "file:") {
   #oben .kopf__werdegang li:first-child { position: relative; font-size: .98rem; padding: 0; border-left: 0; }
   #oben .kopf__werdegang li::before { content: ""; position: absolute; top: 0; bottom: 0; left: -12px; border-left: 1px solid var(--linie); }
 }
+#oben .assistent-auf { cursor: pointer; }
+html:not(.js) #oben .assistent-auf { display: none; }
+#oben .assistent-auf::before {
+  content: ""; flex: none; width: .7em; height: .7em; border-radius: 50%;
+  background: var(--gruen); box-shadow: 0 0 0 2px var(--zettel), 0 0 0 3.5px var(--tinte);
+}
+#oben .assistent {
+  position: fixed; z-index: 50; inset: auto var(--rand) 18px auto;
+  width: min(27rem, calc(100vw - 2 * var(--rand))); max-width: none;
+  max-height: calc(100dvh - var(--leiste-h) - 48px);
+  margin: 0; padding: 0; border: 2px solid var(--tinte);
+  background: var(--zettel); color: var(--tinte); box-shadow: 8px 8px 0 var(--tinte);
+}
+#oben .assistent[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+#oben .assistent__leiste {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 6px 6px 6px 18px; background: var(--tinte); color: var(--zettel);
+}
+#oben .assistent__titel { font-family: var(--f-plakat); font-weight: 900; font-size: 1.5rem; line-height: 1.05; }
+#oben .assistent__zu {
+  min-width: 44px; min-height: 44px; padding: 8px 14px; cursor: pointer;
+  background: var(--zettel); color: var(--tinte); border: 2px solid var(--zettel);
+  font-family: var(--f-etikett); font-weight: 700; font-size: var(--t-etikett-gross); line-height: 1;
+}
+#oben .assistent__zu:focus-visible { outline: 3px solid var(--zettel); outline-offset: 2px; }
+#oben .assistent__inhalt { overflow: auto; overscroll-behavior: contain; padding: 18px 18px 14px; }
+#oben .assistent__text { font-size: var(--t-text); line-height: 1.4; text-wrap: pretty; }
+#oben .assistent__knoepfe { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+#oben .assistent__knoepfe .knopf { flex: 1 1 auto; cursor: pointer; }
+#oben .assistent__knoepfe .knopf:disabled { cursor: progress; opacity: .6; }
+#oben .assistent__lage { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+#oben .assistent__lage:has(.assistent__stand:empty) { display: none; }
+#oben .assistent__stand {
+  display: flex; align-items: center; gap: .6em; min-height: 1.6rem;
+  font-family: var(--f-etikett); font-weight: 700; font-size: var(--t-etikett-gross); line-height: 1.3;
+}
+#oben .assistent__stand::before {
+  content: ""; flex: none; width: .82em; height: .82em; border-radius: 50%;
+  border: 2px solid var(--tinte); background: var(--zettel);
+}
+#oben .assistent[data-zustand="fehler"] .assistent__stand::before { border-radius: 0; background: var(--tinte); }
+#oben .assistent__pegel { display: none; flex: none; align-items: center; gap: 3px; height: 36px; }
+#oben .assistent__pegel span {
+  display: block; width: 5px; height: 100%; background: var(--tinte-2);
+  transform: scaleY(var(--h, .12)); transform-origin: 50% 50%;
+}
+#oben .assistent[data-laeuft] .assistent__pegel { display: flex; }
+#oben .assistent[data-laeuft] .assistent__stand::before { content: none; }
+#oben .assistent[data-zustand="spricht"] .assistent__pegel span { background: var(--gruen); }
+#oben .assistent[data-zustand="hoert"] .assistent__pegel span { background: var(--tinte); }
+#oben .assistent__verlauf {
+  max-height: min(38vh, 17rem); overflow: auto; overscroll-behavior: contain;
+  margin-top: 10px; padding: 2px 12px; border: 1px solid var(--linie); background: var(--papier);
+}
+#oben .assistent__verlauf li { padding: 8px 0; font-size: var(--t-klein); line-height: 1.4; }
+#oben .assistent__verlauf li + li { border-top: 1px solid var(--linie); }
+#oben .assistent__verlauf b {
+  display: block; font-family: var(--f-etikett); font-weight: 700; font-size: var(--t-etikett); line-height: 1.3; letter-spacing: .01em;
+}
+#oben .assistent__hinweis {
+  margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--linie);
+  font-size: var(--t-klein); line-height: 1.4; color: var(--tinte-2);
+}
+#oben .assistent__recht { margin-top: 2px; }
+#oben .assistent[data-laeuft] { left: var(--rand); width: auto; grid-template-rows: minmax(0, 1fr); box-shadow: 6px 6px 0 var(--tinte); }
+#oben .assistent[data-laeuft] .assistent__leiste,
+#oben .assistent[data-laeuft] .assistent__text,
+#oben .assistent[data-laeuft] .assistent__hinweis,
+#oben .assistent[data-laeuft] .assistent__recht { display: none; }
+#oben .assistent[data-laeuft] .assistent__inhalt {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 14px;
+  padding: 10px 12px; overflow: visible;
+}
+#oben .assistent[data-laeuft] .assistent__lage { order: 1; margin: 0; }
+#oben .assistent[data-laeuft] .assistent__knoepfe { order: 2; margin: 0; flex-wrap: nowrap; }
+#oben .assistent[data-laeuft] .assistent__verlauf { order: 3; grid-column: 1 / -1; margin: 0; max-height: 4.6rem; }
+#oben .assistent[data-laeuft] .assistent__verlauf li { padding: 5px 0; }
+@media (max-width: 699px) {
+  #oben .assistent[data-laeuft] { left: 8px; right: 8px; bottom: 8px; box-shadow: 4px 4px 0 var(--tinte); }
+  #oben .assistent[data-laeuft] .assistent__inhalt { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 8px 10px 10px; }
+  #oben .assistent[data-laeuft] .assistent__verlauf { display: none; }
+  #oben .assistent[data-laeuft] .assistent__pegel { height: 30px; }
+  #oben .assistent[data-laeuft] .assistent__knoepfe .knopf { min-height: 44px; padding-block: 8px; }
+  body:has(#assistent[data-laeuft]) { padding-bottom: 8.5rem; }
+}
+@media (min-width: 900px) {
+  #oben .assistent[data-laeuft] .assistent__inhalt { grid-template-columns: minmax(15rem, auto) minmax(0, 1fr) auto; gap: 18px; padding: 10px 12px 10px 16px; }
+  #oben .assistent[data-laeuft] .assistent__knoepfe { order: 3; }
+  #oben .assistent[data-laeuft] .assistent__verlauf { order: 2; grid-column: auto; max-height: 4.5rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #oben .assistent[data-zustand="verbindet"] .assistent__stand::before { animation: assistent-puls 1s ease-in-out infinite alternate; }
+  #oben .assistent__pegel span { transition: transform .08s linear; }
+  #oben .assistent[data-zustand="denkt"] .assistent__pegel span { animation: assistent-welle 1.1s ease-in-out infinite; }
+  #oben .assistent[data-zustand="denkt"] .assistent__pegel span:nth-child(2) { animation-delay: .1s; }
+  #oben .assistent[data-zustand="denkt"] .assistent__pegel span:nth-child(3) { animation-delay: .2s; }
+  #oben .assistent[data-zustand="denkt"] .assistent__pegel span:nth-child(4) { animation-delay: .3s; }
+  #oben .assistent[data-zustand="denkt"] .assistent__pegel span:nth-child(5) { animation-delay: .4s; }
+  #oben .assistent[data-zustand="denkt"] .assistent__pegel span:nth-child(6) { animation-delay: .5s; }
+  #oben .assistent[data-zustand="denkt"] .assistent__pegel span:nth-child(7) { animation-delay: .6s; }
+  .ki-zeigt { animation: ki-rahmen .5s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #oben .assistent[data-zustand="spricht"] .assistent__pegel span,
+  #oben .assistent[data-zustand="hoert"] .assistent__pegel span { transform: scaleY(.6); }
+  #oben .assistent[data-zustand="denkt"] .assistent__pegel span { transform: scaleY(.35); }
+}
+@keyframes assistent-puls { from { background: var(--zettel); } to { background: var(--gruen); } }
+@keyframes assistent-welle { 0%, 100% { transform: scaleY(.14); } 40% { transform: scaleY(.62); } }
+@keyframes ki-rahmen { from { outline-color: transparent; } }
+.ki-zeigt { position: relative; outline: 4px solid var(--gruen); outline-offset: 12px; }
+.ki-marke {
+  position: absolute; z-index: 3; left: -16px; top: -16px; transform: translateY(-100%);
+  display: flex; align-items: center; gap: .55em; margin: 0; padding: .5em .75em; white-space: nowrap;
+  background: var(--tinte); color: var(--zettel); border: 2px solid var(--gruen);
+  font-family: var(--f-etikett); font-weight: 700; font-size: var(--t-etikett-gross); line-height: 1; letter-spacing: .01em;
+}
+.ki-marke::before { content: ""; flex: none; width: .7em; height: .7em; border-radius: 50%; background: var(--gruen-hell); }
+.ki-zeigt--breit { outline-offset: -4px; }
+.ki-zeigt--breit > .ki-marke { left: var(--rand); top: -6px; }
+.arbeit.ki-zeigt { outline-color: var(--tinte); }
+.arbeit.ki-zeigt > .ki-marke { border-color: var(--tinte); }
+body:has(#assistent[data-laeuft]) { padding-bottom: 7.5rem; }
+@media print { #oben .assistent-auf, #oben .assistent, .ki-marke { display: none; } .ki-zeigt { outline: 0; } }
 </style>
 <style>
 #projekte { padding-top: var(--abschnitt); }
@@ -591,6 +715,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
   <p class="kopf__knoepfe">
     <a class="knopf knopf--haupt" href="#projekte">Projekte ansehen</a>
     <a class="knopf" href="assets/Aleks_Paramonov_Lebenslauf.pdf" target="_blank" rel="noopener">Lebenslauf als PDF (2&nbsp;Seiten)</a>
+    <button type="button" class="knopf assistent-auf" data-assistent-auf aria-haspopup="dialog">Sprach-Assistent fragen</button>
     <a class="kopf__link" href="mailto:alex.pmail1110@gmail.com?subject=AI%20Developer%2C%20Aleks%20Paramonov">E-Mail schreiben</a>
     <a class="kopf__link" href="https://github.com/Kululenko/zodiacally-ephemeris" rel="noopener">Code der Rechenengine (GitHub)</a>
   </p>
@@ -602,19 +727,118 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
     <div><dt>Arbeits&shy;erlaubnis</dt><dd>unbefristet</dd></div>
     <div><dt>Sprachen</dt><dd>Deutsch, Russisch, Ukrainisch (Muttersprachen), Englisch B2</dd></div>
   </dl>
+
+  <dialog class="assistent" id="assistent" aria-labelledby="assistent-titel" aria-describedby="assistent-text" data-agent="agent_7501m9dqj31qfa3s02xv9fa3dwh8" data-sdk="js/assistent/">
+    <div class="assistent__leiste">
+      <p class="assistent__titel" id="assistent-titel">Sprach-Assistent</p>
+      <button type="button" class="assistent__zu">Schließen</button>
+    </div>
+    <div class="assistent__inhalt">
+      <p class="assistent__text" id="assistent-text">Stellen Sie Ihre Fragen zu meinen Projekten laut. Es antwortet ein KI-Sprach-Agent, nicht ich selbst. Er kennt den Text dieser Seite und je Projekt eine Zusammenfassung aus dem Code. Die Seite fährt dabei zu dem Projekt, über das die KI gerade spricht. Die Bilder blättern Sie selbst durch.</p>
+      <p class="assistent__knoepfe">
+        <button type="button" class="knopf knopf--haupt assistent__start">Gespräch starten</button>
+        <button type="button" class="knopf assistent__ende" hidden>Gespräch beenden</button>
+      </p>
+      <div class="assistent__lage">
+        <p class="assistent__pegel" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></p>
+        <p class="assistent__stand" role="status" aria-live="polite"></p>
+      </div>
+      <ol class="assistent__verlauf" aria-label="Mitschrift" tabindex="0" hidden></ol>
+      <p class="assistent__hinweis">Das Gespräch läuft über den Dienst ElevenLabs. Ihr Mikrofon wird erst eingeschaltet, wenn Sie auf „Gespräch starten“ klicken. Der Ton wird nicht aufgezeichnet, die Mitschrift wird nach 30&nbsp;Tagen gelöscht. Ein Gespräch dauert höchstens 8&nbsp;Minuten. Eine KI kann sich irren: Es gilt, was auf dieser Seite steht.</p>
+      <p class="assistent__recht"><a class="kopf__link" href="datenschutz.html#sprach-assistent">Datenschutz zum Sprach-Assistenten</a></p>
+    </div>
+  </dialog>
 </section>
 
 <section class="projekte" id="projekte" aria-labelledby="projekte-titel">
   <div class="blatt projekte__kopf">
     <h2 class="projekte__titel" id="projekte-titel">Projekte</h2>
-    <p class="projekte__vorspann">Acht Projekte aus den Jahren 2025 und 2026, alle mit Coding-Agenten gebaut, sechs davon allein.</p>
+    <p class="projekte__vorspann">Neun Projekte aus den Jahren 2025 und 2026, alle mit Coding-Agenten gebaut, sieben davon allein.</p>
   </div>
 
-  <article class="karte karte--gross blatt" id="zodiacally" aria-labelledby="zodiacally-karte">
+  <article class="karte karte--gross blatt" id="vorrunde" aria-labelledby="vorrunde-karte">
     <figure class="abzug karte__bild galerie" data-galerie>
       <div class="abzug__flaeche">
         <div class="abzug__rahmen">
-          <div class="galerie__band" tabindex="0" role="group" aria-label="4 Bilder zu Zodiacally, seitlich blättern">
+          <div class="galerie__band" tabindex="0" role="group" aria-label="4 Bilder zu Vorrunde, seitlich blättern">
+            <div class="galerie__bild" data-name="Vorrunde, Rangliste">
+              <p class="abzug__kopf"><span>Vorrunde, lokale Fassung</span><span>Rangliste mit erfundenen Demo-Bewerbungen</span></p>
+              <div class="galerie__flaeche galerie__flaeche--hell">
+                <a class="abzug__bild" href="vorrunde.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/projekte/vorrunde-900.webp"
+                       srcset="assets/projekte/vorrunde-900.webp 900w, assets/projekte/vorrunde.webp 1800w"
+                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
+                       width="1800" height="1125" loading="lazy" decoding="async"
+                       alt="Tabelle mit Platz, Bewerbung, sechs Balken für die Punkte je Frage, Gesamtpunkten und Stand. Drei Bewerbungen mit 96, 88 und 79 von 100 Punkten stehen über einem gelben Balken mit der Aufschrift „Bis hier einladen: 3 Gespräche“.">
+                </a>
+              </div>
+            </div>
+            <div class="galerie__bild" data-name="Vorrunde, Einzelansicht">
+              <p class="abzug__kopf"><span>Einzelansicht</span><span>Testbewerbung mit erfundenen Antworten</span></p>
+              <div class="galerie__flaeche galerie__flaeche--hell">
+                <a class="abzug__bild" href="vorrunde.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/vorrunde/bewertung-900.webp"
+                       srcset="assets/vorrunde/bewertung-900.webp 900w, assets/vorrunde/bewertung.webp 1800w"
+                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
+                       width="1800" height="1158" loading="lazy" decoding="async"
+                       alt="Kopf einer Bewerbung mit Name, Beruf und 88 von 100 Punkten, Platz 2 von 10. Darunter die Antwort zu „Dein Projekt“ mit einer gelb markierten Stelle und einer grauen Begründung, rechts ein Kasten mit den Knöpfen Einladen, Warteliste und Absagen.">
+                </a>
+              </div>
+            </div>
+            <div class="galerie__bild" data-name="Vorrunde, Einweisung">
+              <p class="abzug__kopf"><span>Einweisung per Sprache</span><span>nachgestellt, ohne Gespräch</span></p>
+              <div class="galerie__flaeche galerie__flaeche--hell">
+                <a class="abzug__bild" href="vorrunde.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/vorrunde/einweisung-900.webp"
+                       srcset="assets/vorrunde/einweisung-900.webp 900w, assets/vorrunde/einweisung.webp 1800w"
+                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
+                       width="1800" height="1125" loading="lazy" decoding="async"
+                       alt="Rangliste mit dem gelben Balken „Bis hier einladen: 3 Gespräche“, schwarz eingerahmt, darüber das Schild „Darüber spricht die KI gerade“. Unten rechts ein Kasten „Die KI hört dir zu“ mit einer Stimmwelle und dem Knopf „Einweisung beenden“.">
+                </a>
+              </div>
+            </div>
+            <div class="galerie__bild" data-name="Vorrunde, Morgenmail">
+              <p class="abzug__kopf"><span>Morgenmail</span><span>Vorschau, noch nicht verschickt</span></p>
+              <div class="galerie__flaeche galerie__flaeche--hell">
+                <a class="abzug__bild" href="vorrunde.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/vorrunde/morgenmail-900.webp"
+                       srcset="assets/vorrunde/morgenmail-900.webp 744w, assets/vorrunde/morgenmail.webp 1224w"
+                       sizes="(min-width: 1024px) 24vw, (min-width: 700px) 22vw, 50vw"
+                       width="1224" height="1480" loading="lazy" decoding="async"
+                       alt="E-Mail mit dem Betreff „Vorrunde: 1 neue Bewerbung · 1 Vorschlag wartet auf dich“. Darin „Guten Morgen.“, der Abschnitt „Vorschläge fürs Gespräch“ mit einer Bewerbung auf Platz 2 mit 88 Punkten und der Knopf „Zur Rangliste“.">
+                </a>
+              </div>
+            </div>
+          </div>
+          <p class="galerie__leiste" hidden>
+            <button class="galerie__knopf" type="button" data-richtung="-1" aria-label="Zurück, voriges Bild zu Vorrunde"><span aria-hidden="true">←</span> Zurück</button>
+            <span class="galerie__zahl" aria-live="polite">1 / 4</span>
+            <button class="galerie__knopf" type="button" data-richtung="1" aria-label="Weiter, nächstes Bild zu Vorrunde">Weiter <span aria-hidden="true">→</span></button>
+          </p>
+        </div>
+      </div>
+    </figure>
+    <div class="karte__text">
+      <p class="karte__nr" aria-hidden="true">1</p>
+      <h3 class="karte__titel" id="vorrunde-karte"><a href="vorrunde.html">Vorrunde</a></h3>
+      <p class="karte__kurz">Vorauswahl von Bewerbungen mit KI-Bewertung nach festem Raster und zwei Sprach-Agenten</p>
+      <p class="karte__stand"><span class="stand stand--test">Arbeitsprobe, nicht öffentlich</span> <span>· seit 12/2026</span></p>
+      <ul class="karte__punkte">
+        <li>Eine KI bewertet jede Antwort nach einem festen Raster und belegt die Punkte mit einem wörtlichen Zitat, das der Code gegen den Originaltext prüft</li>
+        <li>Gleich nach dem Formular folgt ein Kurzgespräch mit einem Sprach-Agenten, mit bis zu drei Nachfragen zu den eigenen Antworten</li>
+        <li>Die KI schlägt nur vor: Einladen, Warteliste oder Absagen entscheidet ein Mensch im Dashboard</li>
+      </ul>
+      <p class="karte__knoepfe">
+        <a class="knopf knopf--klein" href="vorrunde.html">Fallstudie lesen<span class="unsichtbar">: Vorrunde</span></a>
+      </p>
+    </div>
+  </article>
+
+  <article class="karte karte--gross karte--bild-rechts blatt" id="zodiacally" aria-labelledby="zodiacally-karte">
+    <figure class="abzug karte__bild galerie" data-galerie>
+      <div class="abzug__flaeche">
+        <div class="abzug__rahmen">
+          <div class="galerie__band" tabindex="0" role="group" aria-label="5 Bilder zu Zodiacally, seitlich blättern">
             <div class="galerie__bild" data-name="Zodiacally, Tageskarte">
               <p class="abzug__kopf"><span>zodiacally.com, Beispiel-Horoskop</span><span>App, Vorschau aus dem Testlauf</span></p>
               <div class="galerie__flaeche galerie__flaeche--frei">
@@ -660,6 +884,18 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
                 </a>
               </div>
             </div>
+            <div class="galerie__bild" data-name="Zodiacally, Geburtshoroskop">
+              <p class="abzug__kopf"><span>zodiacally.com</span><span>Geburtshoroskop, erfundenes Profil</span></p>
+              <div class="galerie__flaeche galerie__flaeche--dunkel">
+                <a class="abzug__bild" href="zodiacally.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/zodiacally/chart-900.webp"
+                       srcset="assets/zodiacally/chart-900.webp 900w, assets/zodiacally/chart.webp 1560w"
+                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
+                       width="1560" height="1508" loading="lazy" decoding="async"
+                       alt="Kreisförmiges Geburtshoroskop mit den zwölf Tierkreiszeichen, Planetensymbolen mit Gradangaben und farbigen Aspektlinien. Unten steht der Hinweis auf die Zodiacally-Ephemeride.">
+                </a>
+              </div>
+            </div>
             <div class="galerie__bild" data-name="Zodiacally, Himmelsansicht">
               <p class="abzug__kopf"><span>Android-App</span><span>Testlauf</span></p>
               <div class="galerie__flaeche galerie__flaeche--dunkel">
@@ -675,14 +911,14 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
           </div>
           <p class="galerie__leiste" hidden>
             <button class="galerie__knopf" type="button" data-richtung="-1" aria-label="Zurück, voriges Bild zu Zodiacally"><span aria-hidden="true">←</span> Zurück</button>
-            <span class="galerie__zahl" aria-live="polite">1 / 4</span>
+            <span class="galerie__zahl" aria-live="polite">1 / 5</span>
             <button class="galerie__knopf" type="button" data-richtung="1" aria-label="Weiter, nächstes Bild zu Zodiacally">Weiter <span aria-hidden="true">→</span></button>
           </p>
         </div>
       </div>
     </figure>
     <div class="karte__text">
-      <p class="karte__nr" aria-hidden="true">1</p>
+      <p class="karte__nr" aria-hidden="true">2</p>
       <h3 class="karte__titel" id="zodiacally-karte"><a href="zodiacally.html">Zodiacally</a></h3>
       <p class="karte__kurz">Astrologie-Plattform als Website und Android-App, mit eigener Rechenengine und KI-Texten</p>
       <p class="karte__stand"><span class="stand stand--live">Website live, App bei Google Play</span> <span>· seit 07/2025, nach einer Pause wieder seit 04/2026</span></p>
@@ -699,7 +935,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
     </div>
   </article>
 
-  <article class="karte karte--gross karte--bild-rechts blatt" id="outava" aria-labelledby="outava-karte">
+  <article class="karte karte--gross blatt" id="outava" aria-labelledby="outava-karte">
     <figure class="abzug karte__bild galerie" data-galerie>
       <div class="abzug__flaeche">
         <div class="abzug__rahmen">
@@ -753,7 +989,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
       </div>
     </figure>
     <div class="karte__text">
-      <p class="karte__nr" aria-hidden="true">2</p>
+      <p class="karte__nr" aria-hidden="true">3</p>
       <h3 class="karte__titel" id="outava-karte"><a href="outava.html">Outava</a></h3>
       <p class="karte__kurz">Event-App für Hamburg mit Kartenstapel, Suche und KI-Guide</p>
       <p class="karte__stand"><span class="stand stand--test">Testversion, nicht im Store</span> <span>· seit 05/2026, letzter Stand 10/2026</span></p>
@@ -769,11 +1005,11 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
     </div>
   </article>
 
-  <article class="karte karte--gross blatt" id="afuku" aria-labelledby="afuku-karte">
+  <article class="karte karte--gross karte--bild-rechts blatt" id="afuku" aria-labelledby="afuku-karte">
     <figure class="abzug karte__bild galerie" data-galerie>
       <div class="abzug__flaeche">
         <div class="abzug__rahmen">
-          <div class="galerie__band" tabindex="0" role="group" aria-label="4 Bilder zu Afuku, seitlich blättern">
+          <div class="galerie__band" tabindex="0" role="group" aria-label="5 Bilder zu Afuku, seitlich blättern">
             <div class="galerie__bild" data-name="Afuku, Kräuterhain">
               <p class="abzug__kopf"><span>Afuku, Entwicklungsfassung</span><span>Kräuterhain, Testlauf</span></p>
               <div class="galerie__flaeche galerie__flaeche--dunkel">
@@ -810,6 +1046,18 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
                 </a>
               </div>
             </div>
+            <div class="galerie__bild" data-name="Afuku, Tor">
+              <p class="abzug__kopf"><span>Afuku, Entwicklungsfassung</span><span>Tor, Testlauf</span></p>
+              <div class="galerie__flaeche galerie__flaeche--dunkel">
+                <a class="abzug__bild" href="afuku.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/afuku/hof-tor-900.webp"
+                       srcset="assets/afuku/hof-tor-900.webp 900w, assets/afuku/hof-tor.webp 1800w"
+                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
+                       width="1800" height="1013" loading="lazy" decoding="async"
+                       alt="Blick von schräg oben auf einen gepflasterten Weg unter einem steinernen Torbogen mit Ziegeldach. Kael mit rotem Schal steht im Tor, daneben Wiese, Blumen, ein Holzkarren und ein Baum. Oben links die Leiste mit Leben, oben rechts Holz, Schrott, Lumen und Nahtsplitter.">
+                </a>
+              </div>
+            </div>
             <div class="galerie__bild" data-name="Afuku, Titelbild">
               <p class="abzug__kopf"><span>Afuku, Entwicklungsfassung</span><span>Titelbild</span></p>
               <div class="galerie__flaeche galerie__flaeche--dunkel">
@@ -825,14 +1073,14 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
           </div>
           <p class="galerie__leiste" hidden>
             <button class="galerie__knopf" type="button" data-richtung="-1" aria-label="Zurück, voriges Bild zu Afuku"><span aria-hidden="true">←</span> Zurück</button>
-            <span class="galerie__zahl" aria-live="polite">1 / 4</span>
+            <span class="galerie__zahl" aria-live="polite">1 / 5</span>
             <button class="galerie__knopf" type="button" data-richtung="1" aria-label="Weiter, nächstes Bild zu Afuku">Weiter <span aria-hidden="true">→</span></button>
           </p>
         </div>
       </div>
     </figure>
     <div class="karte__text">
-      <p class="karte__nr" aria-hidden="true">3</p>
+      <p class="karte__nr" aria-hidden="true">4</p>
       <h3 class="karte__titel" id="afuku-karte"><a href="afuku.html">Afuku</a></h3>
       <p class="karte__kurz">Actionspiel für den PC in Unreal Engine&nbsp;5</p>
       <p class="karte__stand"><span class="stand stand--bau">in Entwicklung</span> <span>· seit 09/2026</span></p>
@@ -903,7 +1151,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
         </div>
       </figure>
       <div class="karte__text">
-        <h3 class="karte__titel" id="hoerbuch-karte"><a href="hoerbuch.html"><span class="karte__nr" aria-hidden="true">4</span> Hörbuch-Shop</a></h3>
+        <h3 class="karte__titel" id="hoerbuch-karte"><a href="hoerbuch.html"><span class="karte__nr" aria-hidden="true">5</span> Hörbuch-Shop</a></h3>
         <p class="karte__kurz">Mein Hörbuch mit KI-Stimmen und der Shop dazu, unter meinem Autorennamen</p>
         <p class="karte__stand"><span class="stand stand--live">live</span> <span>· seit 10/2026</span></p>
         <ul class="karte__punkte">
@@ -969,7 +1217,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
         </div>
       </figure>
       <div class="karte__text">
-        <h3 class="karte__titel" id="youtube-karte"><a href="youtube.html"><span class="karte__nr" aria-hidden="true">5</span> YouTube-Kanäle</a></h3>
+        <h3 class="karte__titel" id="youtube-karte"><a href="youtube.html"><span class="karte__nr" aria-hidden="true">6</span> YouTube-Kanäle</a></h3>
         <p class="karte__kurz">Hörgeschichten und Astrologie-Erklärvideos auf Deutsch, produziert von KI-Agenten</p>
         <p class="karte__stand"><span class="stand stand--live">öffentlich</span> <span>· seit 08/2026</span></p>
         <p class="karte__kennzeile">Bei Zodiacally entsteht jede Folge in einem geplanten Lauf, von der Recherche bis zum eingeplanten Upload.</p>
@@ -999,7 +1247,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
         </div>
       </figure>
       <div class="karte__text">
-        <h3 class="karte__titel" id="agenten-karte"><a href="agenten.html"><span class="karte__nr" aria-hidden="true">6</span> Agenten-Orchestrierung</a></h3>
+        <h3 class="karte__titel" id="agenten-karte"><a href="agenten.html"><span class="karte__nr" aria-hidden="true">7</span> Agenten-Orchestrierung</a></h3>
         <p class="karte__kurz">Abläufe mit KI-Agenten für meine Projekte, zu mir kommt nur, was mich braucht</p>
         <p class="karte__stand"><span class="stand stand--bau">in Arbeit</span> <span>· seit 09/2026</span></p>
         <p class="karte__kennzeile">Erst ein Versuch mit 35&nbsp;Rollen, am 05.10.2026 angehalten. Heute laufen einzelne, feste Abläufe je Projekt.</p>
@@ -1013,7 +1261,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
       <figure class="abzug karte__bild galerie" data-galerie>
         <div class="abzug__flaeche">
           <div class="abzug__rahmen">
-            <div class="galerie__band" tabindex="0" role="group" aria-label="3 Bilder zu Proteinvergleich, seitlich blättern">
+            <div class="galerie__band" tabindex="0" role="group" aria-label="5 Bilder zu Proteinvergleich, seitlich blättern">
               <div class="galerie__bild" data-name="Proteinvergleich, Tabelle">
                 <p class="abzug__kopf"><span>proteinvergleich.com, Vergleichstabelle, gefiltert, 12.11.2026</span></p>
                 <div class="galerie__flaeche galerie__flaeche--hell">
@@ -1050,17 +1298,41 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
                   </a>
                 </div>
               </div>
+              <div class="galerie__bild" data-name="Proteinvergleich, Vergleich">
+                <p class="abzug__kopf"><span>proteinvergleich.com, Vergleich von drei Pulvern, 12.11.2026</span></p>
+                <div class="galerie__flaeche galerie__flaeche--hell">
+                  <a class="abzug__bild" href="proteinvergleich.html" tabindex="-1" aria-hidden="true">
+                    <img src="assets/proteinvergleich/vergleich-900.webp"
+                         srcset="assets/proteinvergleich/vergleich-900.webp 900w, assets/proteinvergleich/vergleich.webp 1800w"
+                         sizes="(min-width: 1024px) 30vw, (min-width: 700px) 44vw, 92vw"
+                         width="1800" height="1125" loading="lazy" decoding="async"
+                         alt="Drei Proteinpulver nebeneinander mit Preisschildern, Preis pro Gramm Protein und Nährwerten. Die besseren Werte sind grün mit Haken markiert.">
+                  </a>
+                </div>
+              </div>
+              <div class="galerie__bild" data-name="Proteinvergleich, Preisverlauf">
+                <p class="abzug__kopf"><span>proteinvergleich.com, Preisverlauf, 12.11.2026</span></p>
+                <div class="galerie__flaeche galerie__flaeche--hell">
+                  <a class="abzug__bild" href="proteinvergleich.html" tabindex="-1" aria-hidden="true">
+                    <img src="assets/proteinvergleich/preisverlauf-900.webp"
+                         srcset="assets/proteinvergleich/preisverlauf-900.webp 900w, assets/proteinvergleich/preisverlauf.webp 1800w"
+                         sizes="(min-width: 1024px) 30vw, (min-width: 700px) 44vw, 92vw"
+                         width="1800" height="1058" loading="lazy" decoding="async"
+                         alt="Stufenlinie eines Preises, der von 68,99 Euro auf 66,99 Euro fällt. Darunter eine Liste mit fünf Preisänderungen für verschiedene Packungsgrößen.">
+                  </a>
+                </div>
+              </div>
             </div>
             <p class="galerie__leiste" hidden>
               <button class="galerie__knopf" type="button" data-richtung="-1" aria-label="Zurück, voriges Bild zu Proteinvergleich"><span aria-hidden="true">←</span> Zurück</button>
-              <span class="galerie__zahl" aria-live="polite">1 / 3</span>
+              <span class="galerie__zahl" aria-live="polite">1 / 5</span>
               <button class="galerie__knopf" type="button" data-richtung="1" aria-label="Weiter, nächstes Bild zu Proteinvergleich">Weiter <span aria-hidden="true">→</span></button>
             </p>
           </div>
         </div>
       </figure>
       <div class="karte__text">
-        <h3 class="karte__titel" id="proteinvergleich-karte"><a href="proteinvergleich.html"><span class="karte__nr" aria-hidden="true">7</span> Protein&shy;vergleich</a></h3>
+        <h3 class="karte__titel" id="proteinvergleich-karte"><a href="proteinvergleich.html"><span class="karte__nr" aria-hidden="true">8</span> Protein&shy;vergleich</a></h3>
         <p class="karte__kurz">Preisvergleich für 439&nbsp;Proteinpulver von 79&nbsp;Marken</p>
         <p class="karte__stand"><span class="stand stand--live">live</span> <span>· seit 11/2026</span></p>
         <p class="karte__kennzeile">Am 01.11.2026 um 11:26&nbsp;Uhr angelegt, um 13:50&nbsp;Uhr online, 1.000&nbsp;Besucher am ersten Tag.</p>
@@ -1075,7 +1347,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
       <figure class="abzug karte__bild galerie" data-galerie>
         <div class="abzug__flaeche">
           <div class="abzug__rahmen">
-            <div class="galerie__band" tabindex="0" role="group" aria-label="3 Bilder zu Geschenkideengenerator, seitlich blättern">
+            <div class="galerie__band" tabindex="0" role="group" aria-label="4 Bilder zu Geschenkideengenerator, seitlich blättern">
               <div class="galerie__bild" data-name="Geschenkideengenerator, Vorschläge">
                 <p class="abzug__kopf"><span>geschenkideen<wbr>generator.com, KI-Suche, 12.11.2026</span></p>
                 <div class="galerie__flaeche galerie__flaeche--hell">
@@ -1112,17 +1384,29 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
                   </a>
                 </div>
               </div>
+              <div class="galerie__bild" data-name="Geschenkideengenerator, Suchprofil">
+                <p class="abzug__kopf"><span>geschenkideen<wbr>generator.com, Wunsch und Suchprofil</span></p>
+                <div class="galerie__flaeche galerie__flaeche--hell">
+                  <a class="abzug__bild" href="geschenkideen.html" tabindex="-1" aria-hidden="true">
+                    <img src="assets/geschenkideen/wunsch-profil-900.webp"
+                         srcset="assets/geschenkideen/wunsch-profil-900.webp 900w, assets/geschenkideen/wunsch-profil.webp 1800w"
+                         sizes="(min-width: 1024px) 30vw, (min-width: 700px) 44vw, 92vw"
+                         width="1800" height="950" loading="lazy" decoding="async"
+                         alt="Suchfeld mit dem Text „Mein Neffe wird 8 und liebt Brettspiele. Zum Geburtstag, bis 25 Euro.“ Darunter die Zeile mit dem erkannten Profil und der Anfang von drei Produktkarten.">
+                  </a>
+                </div>
+              </div>
             </div>
             <p class="galerie__leiste" hidden>
               <button class="galerie__knopf" type="button" data-richtung="-1" aria-label="Zurück, voriges Bild zu Geschenkideengenerator"><span aria-hidden="true">←</span> Zurück</button>
-              <span class="galerie__zahl" aria-live="polite">1 / 3</span>
+              <span class="galerie__zahl" aria-live="polite">1 / 4</span>
               <button class="galerie__knopf" type="button" data-richtung="1" aria-label="Weiter, nächstes Bild zu Geschenkideengenerator">Weiter <span aria-hidden="true">→</span></button>
             </p>
           </div>
         </div>
       </figure>
       <div class="karte__text">
-        <h3 class="karte__titel" id="geschenkideen-karte"><a href="geschenkideen.html"><span class="karte__nr" aria-hidden="true">8</span> Geschenkideen&shy;generator</a></h3>
+        <h3 class="karte__titel" id="geschenkideen-karte"><a href="geschenkideen.html"><span class="karte__nr" aria-hidden="true">9</span> Geschenkideen&shy;generator</a></h3>
         <p class="karte__kurz">Geschenkideen-Website mit KI-Suche</p>
         <p class="karte__stand"><span class="stand stand--live">live</span> <span>· seit 06/2025</span></p>
         <p class="karte__kennzeile">Kostenbremse: höchstens 1&nbsp;US-Dollar am Tag für die KI-Aufrufe, danach läuft die Suche ohne KI.</p>
@@ -1161,7 +1445,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
     <h2 class="abschnitt__titel" id="ueber-titel">Über mich</h2>
     <div class="fliesstext">
       <p>Ich bin Aleks, lebe in Hamburg und bin Quereinsteiger aus der Gastronomie. Im Team gearbeitet habe ich im Restaurant-Service, bei Outava mit einem Geschäftspartner und bei Afuku mit einem zweiten Entwickler.</p>
-      <p>Vier meiner acht Projekte sind live. Wirtschaftlich getragen hat sich bisher keines davon.</p>
+      <p>Vier meiner neun Projekte sind live. Wirtschaftlich getragen hat sich bisher keines davon.</p>
       <p>Jetzt suche ich eine Festanstellung in einem Team, von dem ich lernen kann. Mitbringen kann ich meine Arbeitsweise mit Coding-Agenten.</p>
     </div>
   </div>
