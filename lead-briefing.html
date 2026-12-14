@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead-Briefing mit n8n. Aleks Paramonov, AI Developer in Hamburg</title>
+<meta name="description" content="Ablauf in n8n, der zu jeder neuen Anfrage ein geprüftes Briefing für den Vertrieb baut. Fallstudie von Aleks Paramonov, AI Developer in Hamburg.">
+<meta property="og:title" content="Lead-Briefing mit n8n. Aleks Paramonov, AI Developer in Hamburg">
+<meta property="og:description" content="Ablauf in n8n, der zu jeder neuen Anfrage ein geprüftes Briefing für den Vertrieb baut. Fallstudie von Aleks Paramonov, AI Developer in Hamburg.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://aleksparamonov.de/assets/kopf/teilen.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2F2EC">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<script>
+document.documentElement.className += " js";
+if (location.protocol !== "file:") {
+  ["archivo-schmal-900", "archivo-breit-700", "newsreader-text"].forEach(function (n) {
+    var l = document.createElement("link");
+    l.rel = "preload"; l.as = "font"; l.type = "font/woff2"; l.crossOrigin = "anonymous";
+    l.href = "assets/fonts/" + n + ".woff2";
+    document.head.appendChild(l);
+  });
+}
+</script>
+<link rel="stylesheet" href="css/werkbuch.css">
+<style>
+#lead-briefing .projekt__kopf > .einstieg__tut { margin-top: 28px; }
+#lead-briefing .einstieg__tut > p { text-wrap: pretty; }
+#lead-briefing .einstieg__tut > .wort { margin-top: 20px; }
+#lead-briefing .lead__zettel { margin-top: 40px; row-gap: 28px; }
+#lead-briefing .lead__zettel .zettel { max-width: none; }
+#lead-briefing .lead__spalte > .wort { margin-top: 20px; }
+#lead-briefing .lead__editor { margin-top: 40px; }
+@media (min-width: 700px) {
+  #lead-briefing .projekt__kopf > .einstieg__tut { grid-column: 1 / -1; margin-top: 40px; }
+  #lead-briefing .einstieg__tut > p { max-width: 38em; }
+  #lead-briefing .lead__zettel { align-items: start; }
+}
+@media (min-width: 700px) and (max-width: 1023.98px) {
+  #lead-briefing .lead__zettel { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  #lead-briefing .lead__zettel > * { grid-column: auto; }
+}
+@media (min-width: 1024px) {
+  #lead-briefing .projekt__kopf > .abzug--buehne { grid-row: 6; margin-top: 32px; }
+  #lead-briefing .projekt__kopf > .einstieg__tut { grid-column: 2 / -2; grid-row: 7; margin-top: 40px; position: static;
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+  #lead-briefing .einstieg__tut > .rubrik { grid-column: 1 / -1; }
+  #lead-briefing .einstieg__tut > p:not(.wort) { grid-column: 1 / 8; max-width: none; }
+  #lead-briefing .einstieg__tut > .wort { grid-column: 9 / -1; margin-top: 0; }
+  #lead-briefing .lead__zettel { margin-top: 64px; }
+  #lead-briefing .lead__zettel > :first-child { grid-column: 2 / 8; }
+  #lead-briefing .lead__zettel > :last-child { grid-column: 8 / -2; }
+  #lead-briefing .lead__editor { grid-column: 2 / -2; margin-top: 64px; }
+}
+</style>
+<script src="js/werkbuch.js" defer></script>
+</head>
+<body id="oben" class="fallstudie">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<nav class="leiste leiste--fall" aria-label="Fallstudie">
+  <div class="leiste__innen">
+    <a class="leiste__marke" href="index.html#oben">Aleks Paramonov</a>
+    <a class="leiste__zurueck" href="index.html#lead-briefing"><span aria-hidden="true">←</span> <span class="leiste__lang">Alle </span>Projekte</a>
+    <p class="leiste__projekt"><b>2</b> <span>Lead-Briefing mit n8n</span></p>
+    <a class="leiste__weiter" href="zodiacally.html" aria-label="Weiter: Zodiacally">Weiter<span class="leiste__lang">: Zodiacally</span> <span aria-hidden="true">→</span></a>
+    <a class="leiste__kontakt" href="index.html#kontakt">Kontakt</a>
+    <a class="leiste__pdf" href="assets/Aleks_Paramonov_Lebenslauf.pdf" target="_blank" rel="noopener">Lebenslauf<span class="leiste__lang"> (PDF)</span></a>
+  </div>
+  <div class="leiste__fortschritt" aria-hidden="true"><span></span></div>
+</nav>
+
+<main id="inhalt">
+
+<article class="projekt" id="lead-briefing" aria-labelledby="lead-briefing-titel">
+
+  <header class="projekt__kopf blatt">
+    <p class="kapitelzeile"><span>Projekt 2&nbsp;von 10<span class="kapitelzeile__name"><span class="kapitelzeile__trenner">&nbsp;· </span>Aleks&nbsp;Paramonov</span></span></p>
+    <p class="projekt__nr" aria-hidden="true">2</p>
+    <div class="projekt__titelfeld">
+      <h1 class="projekt__titel" id="lead-briefing-titel">Lead-Briefing mit n8n</h1>
+    </div>
+    <p class="projekt__kurz">Ablauf in n8n, der zu jeder neuen Anfrage ein geprüftes Briefing für den Vertrieb baut</p>
+    <p class="projekt__tor">
+      <span class="stand stand--pille stand--test">Arbeitsprobe, läuft im eigenen n8n</span>
+    </p>
+
+    <dl class="steckbrief">
+      <div>
+        <dt>Status</dt>
+        <dd>
+          <ul class="standliste">
+            <li class="stand--test">Arbeitsprobe mit n8n und Datenbank, getestet mit 15&nbsp;echten Websites.</li>
+            <li class="stand--test">Die Übergabe an HubSpot (Kontakt, Notiz mit Briefing, Aufgabe für den Vertrieb) ist gebaut und lässt sich zuschalten.</li>
+            <li class="stand--test">Im Gespräch führe ich den Ablauf in n8n vor.</li>
+          </ul>
+        </dd>
+      </div>
+      <div><dt>Zeitraum</dt><dd>seit 11/2026</dd></div>
+      <div><dt>Online</dt><dd>nicht öffentlich</dd></div>
+      <div><dt>Mein Anteil</dt><dd>Allein gebaut, umgesetzt mit Coding-Agenten.</dd></div>
+      <div class="steckbrief__stack"><dt>Stack</dt><dd><ul class="stackliste">
+          <li>n8n</li>
+          <li>JavaScript</li>
+          <li>Supabase</li>
+          <li>OpenAI API</li>
+          <li>Webhooks</li>
+          <li>HubSpot API</li>
+        </ul></dd></div>
+    </dl>
+
+    <figure class="abzug abzug--buehne abzug--voll">
+      <div class="abzug__flaeche">
+        <div class="abzug__rahmen">
+          <p class="abzug__kopf"><span>n8n</span><span>Workflow Anreicherung</span></p>
+          <a class="abzug__bild" href="assets/lead-briefing/arbeitsflaeche.webp" data-lupe>
+            <img src="assets/lead-briefing/arbeitsflaeche-900.webp" srcset="assets/lead-briefing/arbeitsflaeche-900.webp 900w, assets/lead-briefing/arbeitsflaeche.webp 1800w" sizes="(min-width: 1024px) 90vw, 94vw" width="1800" height="629" loading="eager" fetchpriority="high" decoding="async" alt="Arbeitsfläche in n8n mit fünf farbigen Abschnitten: 1 Lead holen, 2 Website lesen, 3 KI liest in ein festes Formular, 4 Nachprüfen und einstufen (Code, keine KI), 5 Speichern und ans CRM. Im letzten Abschnitt führen drei Knoten zu HubSpot: Kontakt, Notiz mit Briefing und Aufgabe für den Vertrieb.">
+          </a>
+        </div>
+      </div>
+      <figcaption><b>2.1</b> Der Workflow Anreicherung in n8n, in fünf Abschnitten. Grün ist die Prüfung: Nachprüfen und Einstufen macht Programmcode, keine KI. Rechts unten die drei Aufrufe für HubSpot.</figcaption>
+    </figure>
+
+    <div class="einstieg__tut">
+      <h2 class="rubrik">Was es tut</h2>
+      <p>Eine Anfrage über ein Kontaktformular bringt nur wenige Felder mit: Name, Firma, Mailadresse, Telefon. Das Lead-Briefing macht daraus in n8n ein Briefing für den Vertrieb. Es liest die Website der anfragenden Firma, eine KI füllt ein festes Formular aus, und Programmcode prüft jede Angabe gegen den gelesenen Text. Dann stuft der Code die Anfrage als A, B oder C ein. Das Briefing nennt Standorte, offene Stellen mit Link, den Bewerbungsweg, die Gründe für die Einstufung und Fragen für den Einstieg ins Erstgespräch. In einer Übersicht sieht der Vertrieb alle Anfragen, A zuerst.</p>
+      <p class="wort"><b>Workflow</b> ein fester Ablauf aus einzelnen Schritten, die n8n nacheinander ausführt, ausgelöst etwa durch eine neue Anfrage oder einen Zeitplan.</p>
+    </div>
+  </header>
+
+  <section class="punkte" aria-labelledby="lead-briefing-punkte">
+    <h2 class="punkte__titel blatt" id="lead-briefing-punkte"><span>Was daran schwierig war</span></h2>
+
+    <div class="punkte--kurz blatt">
+      <div class="punkt" id="lead-briefing-punkt-1">
+        <h3><span class="punkt__nr" aria-hidden="true">1</span>Die KI darf nichts erfinden</h3>
+        <div class="punkt__text">
+          <p>An die KI geht nur der öffentliche Text der Website, kein Name, keine Mailadresse, keine Telefonnummer. Sie füllt ein festes Formular nach JSON-Schema und nennt zu jeder Angabe die Seite, auf der sie steht. Danach prüft Programmcode jede Angabe gegen den Text, der wirklich geladen wurde. Was dort nicht steht, streicht er, und das Briefing sagt, wie viele Stellenangaben gestrichen wurden. Text von fremden Websites ist Material, keine Anweisung. Ein Härtetest mit einer Website, die der KI Anweisungen unterschieben wollte, ist bestanden: Die KI folgte nicht, und einen falschen Standort hat die Prüfung gestrichen.</p>
+        </div>
+      </div>
+
+      <div class="punkt" id="lead-briefing-punkt-2">
+        <h3><span class="punkt__nr" aria-hidden="true">2</span>Eine Einstufung, die man nachlesen kann</h3>
+        <div class="punkt__text">
+          <p>Die Einstufung macht nicht die KI, sondern Programmcode nach festen Punkten. Punkte gibt es etwa für offene Stellen in Kernberufen, für mehrere Standorte oder für eine zweite Anfrage derselben Firma. Ab 6&nbsp;Punkten ist eine Anfrage A, ab 3&nbsp;Punkten B. Jedes Briefing zeigt, warum es A, B oder C wurde, und die Regeln lassen sich in wenigen Minuten ändern. Liegen die Stellen in einem Bewerber-Portal und sind nicht lesbar, wird die Anfrage nicht abgestuft: Keine Stelle gelesen heißt nicht keine Stelle offen. Die Fragen für den Gesprächseinstieg setzt der Code aus Textbausteinen zusammen.</p>
+        </div>
+      </div>
+
+      <div class="punkt" id="lead-briefing-punkt-3">
+        <h3><span class="punkt__nr" aria-hidden="true">3</span>Wenn etwas schiefgeht</h3>
+        <div class="punkt__text">
+          <p>Jede Anfrage wird zuerst gespeichert und erst dann angereichert. So geht keine verloren, auch wenn später etwas ausfällt. Fehler beim Laden einer Seite stoppen den Ablauf nicht, sie stehen als Hinweis im Briefing.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lead__zettel blatt">
+      <div class="lead__spalte">
+        <div class="zettel">
+          <p class="zettel__titel">Eingebaute Sicherungen</p>
+          <ul>
+            <li>Feste Zeitlimits: 15&nbsp;Sekunden je Seite, 120&nbsp;Sekunden für die KI, 300&nbsp;Sekunden für den ganzen Ablauf. Seiten und KI haben drei Versuche</li>
+            <li>Fehlerwächter: Scheitert ein Workflow, landet der Fehler in einer Tabelle, und die Übersicht zeigt offene Fehler an</li>
+            <li>Nachzügler: Alle 10&nbsp;Minuten holt ein zweiter Workflow hängende Anfragen nach, mit bis zu drei Versuchen, danach steht die Anfrage in der Fehlerliste</li>
+            <li>Eine kaputte oder abgeschnittene Antwort der KI gilt als Ausfall, nicht als leeres Ergebnis</li>
+            <li>Ohne den richtigen Schlüssel weist der Webhook jede Anfrage ab (Antwort 403)</li>
+            <li>Versteckte Anweisungen auf einer Website befolgt die KI nicht (Härtetest bestanden)</li>
+          </ul>
+          <p class="zettel__fuss">Eingebaut in die Workflows. Geprüft im Testlauf vom 27.11.2026 und mit Tests für den Code der Knoten: Schlüssel, Härtetest und kaputte KI-Antwort.</p>
+        </div>
+        <p class="wort"><b>Webhook</b> eine Adresse, an die ein anderes System Daten schickt, sobald etwas passiert, hier die Website bei jeder neuen Anfrage.</p>
+      </div>
+      <div class="zettel">
+        <p class="zettel__titel">Zahlen aus den Testläufen</p>
+        <ul>
+          <li>15&nbsp;echte Websites und 6&nbsp;Sonderfälle, etwa private Mailadresse, Website nicht erreichbar, Spam</li>
+          <li>im Median 28&nbsp;Sekunden je Anfrage, die längste 69&nbsp;Sekunden</li>
+          <li>im Schnitt rund 5&nbsp;US-Cent KI-Kosten je Anfrage</li>
+          <li>Bei 2&nbsp;von 15&nbsp;Websites waren die Stellen nicht lesbar, bei einer lagen sie in einem Bewerber-Portal</li>
+          <li>Die Einstufung blieb bei vier Websites in je vier Läufen gleich</li>
+        </ul>
+        <p class="zettel__fuss">Median heißt: Die Hälfte der Anfragen war schneller, die andere Hälfte langsamer. Die Kontaktpersonen im Testlauf waren erfunden, an die Firmen ging keine Mail und kein Anruf.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="projekt__ende blatt">
+    <div class="technik">
+      <h2 class="rubrik">Technik</h2>
+      <p>n8n (fünf Workflows), JavaScript in Code-Knoten, Supabase (PostgreSQL, Region Frankfurt), OpenAI API mit festem JSON-Schema, HubSpot API, Webhooks</p>
+      <details class="aufbau">
+        <summary>Für Entwickler: Aufbau</summary>
+        <ol class="ablauf">
+          <li>Eingang: Webhook mit Schlüssel im Header, dazu ein Formular in n8n zum Vorführen</li>
+          <li>Anreicherung in fünf Abschnitten: Lead holen, Website lesen, KI liest in ein festes Formular, Nachprüfen und einstufen, Speichern und ans CRM</li>
+          <li>Nachzügler: alle 10&nbsp;Minuten, bis zu drei Versuche</li>
+          <li>Fehlerwächter: schreibt eine Zeile in eine Tabelle, wenn ein Workflow scheitert</li>
+          <li>Übersicht: eine Seite, die n8n selbst ausliefert, mit Login</li>
+        </ol>
+        <p>Der Code der Knoten liegt in einzelnen Dateien neben den Workflows. Ein Bauskript setzt daraus die fünf Workflow-Dateien zusammen, von Hand werden sie nie geändert. So lässt sich der Code ohne n8n testen. In der Datenbank ist Zeilensicherheit an, n8n arbeitet mit einem Datenbank-Nutzer, der nichts löschen darf. Dieselbe Mailadresse ergibt keinen zweiten Eintrag. Zugänge stehen nie im Code, und die Übersicht maskiert alles, was von fremden Websites kommt.</p>
+        <p>Das größere Sprachmodell ist mit Absicht gewählt: Mit dem kleineren schwankte die Einstufung bei zwei der vier Websites, wenn man sie mehrmals las. Ist HubSpot zugeschaltet, legt der Ablauf einen Kontakt an oder aktualisiert ihn, hängt das Briefing als Notiz an und legt eine Aufgabe für den Vertrieb an, bei A mit hoher Priorität. Jeder dieser Aufrufe hat drei Versuche und ein Zeitlimit von 20&nbsp;Sekunden.</p>
+      </details>
+    </div>
+  </div>
+
+  <nav class="fall-ende blatt" aria-label="Weiter">
+    <p class="fall-ende__kapitel">Weiter: Projekt 3&nbsp;von 10</p>
+    <a class="fall-ende__naechstes" href="zodiacally.html">
+      <span class="fall-ende__ziffer" aria-hidden="true">3</span>
+      <span class="fall-ende__name">Zodiacally</span>
+      <span class="fall-ende__kurz">Astrologie-Plattform als Website und Android-App, mit eigener Rechenengine und KI-Texten</span>
+      <img class="fall-ende__bild" src="assets/projekte/zodiacally-900.webp" alt="" width="842" height="900" loading="lazy">
+    </a>
+    <p class="fall-ende__kontakt"><span class="kontakt__art">E-Mail</span> <a href="mailto:alex.pmail1110@gmail.com?subject=AI%20Developer%2C%20Aleks%20Paramonov">alex.pmail1110@gmail.com</a>
+      <button class="knopf knopf--klein kontakt__kopieren" type="button" data-kopieren="alex.pmail1110@gmail.com" hidden>Adresse kopieren</button></p>
+    <p class="fall-ende__wege"><a href="index.html#lead-briefing">Alle Projekte</a> <a href="assets/Aleks_Paramonov_Lebenslauf.pdf" target="_blank" rel="noopener">Lebenslauf als PDF</a></p>
+  </nav>
+</article>
+
+</main>
+
+<footer class="fuss blatt">
+  <p>Aleks Paramonov, Hamburg. Stand Dezember 2026.</p>
+  <p class="fuss__links"><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a> <a href="#inhalt">Nach oben</a></p>
+</footer>
+
+</body>
+</html>

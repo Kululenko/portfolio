@@ -81,6 +81,15 @@
   src: local("Georgia");
   size-adjust: 96%; ascent-override: 77%; descent-override: 28%; line-gap-override: 0%;
 }
+/* Pruefung Runde 11 (14.12.2026): eigener Ersatz fuer den Kopfsatz. Mit "Text Ersatz A" (96 %) brach der laengere
+   Kopfsatz bei 1024 px in vier statt fuenf Zeilen, bis Newsreader geladen war, und Knoepfe und Fakten rutschten
+   um 26 px (CLS 0,012). Mit 97,5 % hat der Satz zwischen 320 und 1700 px fast ueberall dieselbe Zeilenzahl wie mit
+   Newsreader (3 von 345 gemessenen Breiten weichen ab, keine der Pruefbreiten). Nur fuer .kopf__satz. */
+@font-face {
+  font-family: "Kopfsatz Ersatz";
+  src: local("Georgia");
+  size-adjust: 97.5%; ascent-override: 77%; descent-override: 28%; line-gap-override: 0%;
+}
 @font-face {
   font-family: "Text Ersatz B";
   src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("Noto Serif");
@@ -394,7 +403,8 @@ a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 
 }
 .kopf__portrait img { width: 100%; aspect-ratio: 435 / 580; object-fit: cover; }
 
-.kopf__satz { font-size: 1.125rem; line-height: 1.3; font-weight: 500; margin-top: 16px; text-wrap: pretty; }
+.kopf__satz { font-family: "Newsreader", "Kopfsatz Ersatz", "Text Ersatz B", Georgia, "Times New Roman", serif;
+  font-size: 1.125rem; line-height: 1.3; font-weight: 500; margin-top: 16px; text-wrap: pretty; }
 
 .kopf__fakten {
   display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px;
@@ -476,12 +486,20 @@ a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 
 #afuku            { --titel-em: 2.1; }
 #agenten          { --titel-em: 8.31; --titel-em-schmal: 5.2; }
 #youtube          { --titel-em: 5.56; --titel-em-schmal: 3.15; }   /* Runde 6: "YouTube-Kanäle", schmal "YouTube-" */
+#lead-briefing    { --titel-em: 8.3;  --titel-em-schmal: 5.3; }    /* Runde 11: "Lead-Briefing mit n8n", schmal "Lead-Briefing" */
 
 .steckbrief { margin-top: 26px; border-bottom: 2px solid var(--tinte); }
 .steckbrief > div { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); column-gap: 10px; padding: 10px 0 11px; border-top: 1px solid var(--tinte); }
 .steckbrief > div:first-child { border-top-width: 3px; }
 .steckbrief dt { font-family: var(--f-etikett); font-weight: 700; font-size: var(--t-etikett); line-height: 1.3; padding-top: .28em; }
 .steckbrief dd { font-size: 1rem; line-height: 1.4; }
+/* Stack im Steckbrief der Fallstudie (Runde 10, 14.12.2026): ganze Breite, Kaestchen wie auf der Karte */
+.steckbrief > .steckbrief__stack { grid-column: 1 / -1; }
+.stackliste { display: flex; flex-wrap: wrap; gap: 6px; }
+.stackliste li {
+  font-family: var(--f-etikett); font-weight: 700; font-size: var(--t-etikett); line-height: 1.2; letter-spacing: .01em;
+  border: 1.5px solid var(--tinte); border-radius: 3px; padding: .3em .55em; background: var(--zettel); white-space: nowrap;
+}
 .steckbrief a { overflow-wrap: anywhere; padding-block: 14px; margin-block: -14px; }   /* 44 px hoch zum Tippen, ohne die Zeile zu verschieben (G12) */
 /* Am Handy: Etikett ueber der Angabe, Zeitraum und Online nebeneinander. Lange Angaben ("Mein Anteil")
    laufen so ueber die ganze Breite statt in einer schmalen Spalte neben dem Etikett.

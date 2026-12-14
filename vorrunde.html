@@ -52,6 +52,9 @@ if (location.protocol !== "file:") {
   #vorrunde .punkte > .blatt > .abzugreihe { grid-column: 2 / -2; }
   #vorrunde .vorrunde__reihe--eins { margin-top: 56px; }
 }
+@media (min-width: 1024px) {
+  #vorrunde .fall-ende__name { grid-column: 2 / 10; }
+}
 </style>
 <script src="js/werkbuch.js" defer></script>
 </head>
@@ -62,7 +65,7 @@ if (location.protocol !== "file:") {
     <a class="leiste__marke" href="index.html#oben">Aleks Paramonov</a>
     <a class="leiste__zurueck" href="index.html#vorrunde"><span aria-hidden="true">←</span> <span class="leiste__lang">Alle </span>Projekte</a>
     <p class="leiste__projekt"><b>1</b> <span>Vorrunde</span></p>
-    <a class="leiste__weiter" href="zodiacally.html" aria-label="Weiter: Zodiacally">Weiter<span class="leiste__lang">: Zodiacally</span> <span aria-hidden="true">→</span></a>
+    <a class="leiste__weiter" href="lead-briefing.html" aria-label="Weiter: Lead-Briefing mit n8n">Weiter<span class="leiste__lang">: Lead-Briefing mit n8n</span> <span aria-hidden="true">→</span></a>
     <a class="leiste__kontakt" href="index.html#kontakt">Kontakt</a>
     <a class="leiste__pdf" href="assets/Aleks_Paramonov_Lebenslauf.pdf" target="_blank" rel="noopener">Lebenslauf<span class="leiste__lang"> (PDF)</span></a>
   </div>
@@ -74,7 +77,7 @@ if (location.protocol !== "file:") {
 <article class="projekt" id="vorrunde" aria-labelledby="vorrunde-titel">
 
   <header class="projekt__kopf blatt">
-    <p class="kapitelzeile"><span>Projekt 1&nbsp;von 9<span class="kapitelzeile__name"><span class="kapitelzeile__trenner">&nbsp;· </span>Aleks&nbsp;Paramonov</span></span></p>
+    <p class="kapitelzeile"><span>Projekt 1&nbsp;von 10<span class="kapitelzeile__name"><span class="kapitelzeile__trenner">&nbsp;· </span>Aleks&nbsp;Paramonov</span></span></p>
     <p class="projekt__nr" aria-hidden="true">1</p>
     <div class="projekt__titelfeld">
       <h1 class="projekt__titel" id="vorrunde-titel">Vorrunde</h1>
@@ -99,6 +102,15 @@ if (location.protocol !== "file:") {
       <div><dt>Zeitraum</dt><dd>seit 12/2026</dd></div>
       <div><dt>Online</dt><dd><a href="https://vorrunde-demo.vercel.app/?demo=gast" target="_blank" rel="noopener">vorrunde-demo.<wbr>vercel.app</a></dd></div>
       <div><dt>Mein Anteil</dt><dd>Allein gebaut, umgesetzt mit Coding-Agenten.</dd></div>
+      <div class="steckbrief__stack"><dt>Stack</dt><dd><ul class="stackliste">
+          <li>Next.js</li>
+          <li>TypeScript</li>
+          <li>Supabase</li>
+          <li>Claude API</li>
+          <li>ElevenLabs</li>
+          <li>Webhooks</li>
+          <li>Vercel</li>
+        </ul></dd></div>
     </dl>
 
     <figure class="abzug abzug--buehne">
@@ -212,19 +224,19 @@ if (location.protocol !== "file:") {
           <li>Kurzgespräch und Einweisung über ElevenLabs</li>
           <li>Zeitpläne auf Vercel für Morgenmail und Löschfrist</li>
         </ol>
-        <p>Die Anbindungen sind im Code der App gebaut. n8n, Make oder Zapier braucht es dafür nicht, sie können die Ergebnisse aber empfangen. Nach jeder Bewertung, jedem Kurzgespräch und jeder Entscheidung schickt Vorrunde den ganzen Stand per Webhook an ein anderes System, signiert mit HMAC-SHA256. Bewerbungen aus einem Jobportal meldet ein anderes System über POST /api/eingang an und bekommt einen persönlichen Link zurück, verschlüsselt mit AES-256-GCM und 30&nbsp;Tage gültig.</p>
+        <p>Die Anbindungen sind im Code der App gebaut. Nach jeder Bewertung, jedem Kurzgespräch und jeder Entscheidung schickt Vorrunde den ganzen Stand per Webhook an n8n, Make, Zapier oder ein anderes System, signiert mit HMAC-SHA256. Bewerbungen aus einem Jobportal kann ein Ablauf in n8n über POST /api/eingang anmelden. Er bekommt einen persönlichen Link zurück, verschlüsselt mit AES-256-GCM und 30&nbsp;Tage gültig.</p>
         <p>Jede Bewerbung wird nach einer einstellbaren Frist ab Eingang automatisch gelöscht, Standard sind 180&nbsp;Tage, auch das Gespräch bei ElevenLabs. Tagesgrenzen für Bewerbungen und Gesprächsstarts zählt die Datenbank, und jedes Kurzgespräch endet nach acht Minuten.</p>
       </details>
     </div>
   </div>
 
   <nav class="fall-ende blatt" aria-label="Weiter">
-    <p class="fall-ende__kapitel">Weiter: Projekt 2&nbsp;von 9</p>
-    <a class="fall-ende__naechstes" href="zodiacally.html">
+    <p class="fall-ende__kapitel">Weiter: Projekt 2&nbsp;von 10</p>
+    <a class="fall-ende__naechstes" href="lead-briefing.html">
       <span class="fall-ende__ziffer" aria-hidden="true">2</span>
-      <span class="fall-ende__name">Zodiacally</span>
-      <span class="fall-ende__kurz">Astrologie-Plattform als Website und Android-App, mit eigener Rechenengine und KI-Texten</span>
-      <img class="fall-ende__bild" src="assets/projekte/zodiacally-900.webp" alt="" width="842" height="900" loading="lazy">
+      <span class="fall-ende__name">Lead-Briefing mit n8n</span>
+      <span class="fall-ende__kurz">Ablauf in n8n, der zu jeder neuen Anfrage ein geprüftes Briefing für den Vertrieb baut</span>
+      <img class="fall-ende__bild" src="assets/projekte/lead-briefing-900.webp" alt="" width="900" height="563" loading="lazy">
     </a>
     <p class="fall-ende__kontakt"><span class="kontakt__art">E-Mail</span> <a href="mailto:alex.pmail1110@gmail.com?subject=AI%20Developer%2C%20Aleks%20Paramonov">alex.pmail1110@gmail.com</a>
       <button class="knopf knopf--klein kontakt__kopieren" type="button" data-kopieren="alex.pmail1110@gmail.com" hidden>Adresse kopieren</button></p>
@@ -235,7 +247,7 @@ if (location.protocol !== "file:") {
 </main>
 
 <footer class="fuss blatt">
-  <p>Aleks Paramonov, Hamburg. Stand November 2026.</p>
+  <p>Aleks Paramonov, Hamburg. Stand Dezember 2026.</p>
   <p class="fuss__links"><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a> <a href="#inhalt">Nach oben</a></p>
 </footer>
 

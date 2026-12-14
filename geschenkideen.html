@@ -87,7 +87,7 @@ if (location.protocol !== "file:") {
   <div class="leiste__innen">
     <a class="leiste__marke" href="index.html#oben">Aleks Paramonov</a>
     <a class="leiste__zurueck" href="index.html#geschenkideen"><span aria-hidden="true">←</span> <span class="leiste__lang">Alle </span>Projekte</a>
-    <p class="leiste__projekt"><b>9</b> <span>Geschenkideengenerator</span></p>
+    <p class="leiste__projekt"><b>10</b> <span>Geschenkideengenerator</span></p>
     <a class="leiste__weiter" href="index.html#ueber-mich" aria-label="Weiter: Über mich und Kontakt">Weiter<span class="leiste__lang">: Über mich und Kontakt</span> <span aria-hidden="true">→</span></a>
     <a class="leiste__kontakt" href="index.html#kontakt">Kontakt</a>
     <a class="leiste__pdf" href="assets/Aleks_Paramonov_Lebenslauf.pdf" target="_blank" rel="noopener">Lebenslauf<span class="leiste__lang"> (PDF)</span></a>
@@ -100,8 +100,8 @@ if (location.protocol !== "file:") {
 <article class="projekt" id="geschenkideen" aria-labelledby="geschenkideen-titel">
 
   <header class="projekt__kopf blatt">
-    <p class="kapitelzeile"><span>Projekt 9&nbsp;von 9<span class="kapitelzeile__name"><span class="kapitelzeile__trenner">&nbsp;· </span>Aleks&nbsp;Paramonov</span></span></p>
-    <p class="projekt__nr" aria-hidden="true">9</p>
+    <p class="kapitelzeile"><span>Projekt 10&nbsp;von 10<span class="kapitelzeile__name"><span class="kapitelzeile__trenner">&nbsp;· </span>Aleks&nbsp;Paramonov</span></span></p>
+    <p class="projekt__nr" aria-hidden="true">10</p>
     <div class="projekt__titelfeld">
       <h1 class="projekt__titel" id="geschenkideen-titel">Geschenkideen&shy;generator</h1>
     </div>
@@ -117,13 +117,21 @@ if (location.protocol !== "file:") {
         <dd>
           <ul class="standliste">
             <li class="stand--live">Seit dem 04.11.2026 ist die KI-Suche freigeschaltet.</li>
-            <li class="stand--live">Am selben Tag wurde der Katalog zuletzt ergänzt.</li>
+            <li class="stand--live">Seit dem 09.12.2026 läuft sie mit Claude und sucht zusätzlich direkt bei Amazon.</li>
           </ul>
         </dd>
       </div>
       <div><dt>Zeitraum</dt><dd>seit 06/2025</dd></div>
       <div><dt>Online</dt><dd><a href="https://geschenkideengenerator.com/" rel="noopener">geschenkideen<wbr>generator.com</a></dd></div>
       <div><dt>Mein Anteil</dt><dd>Allein entwickelt, mit Coding-Agenten als Werkzeug: Website, Produktkatalog mit Datenpflege, Geschenkfinder ohne KI und die KI-Suche.</dd></div>
+      <div class="steckbrief__stack"><dt>Stack</dt><dd><ul class="stackliste">
+          <li>JavaScript</li>
+          <li>Node.js</li>
+          <li>Netlify Functions</li>
+          <li>Netlify Blobs</li>
+          <li>Sprachmodell mit JSON-Schema</li>
+          <li>Amazon Creators API</li>
+        </ul></dd></div>
     </dl>
 
     <figure class="abzug abzug--buehne">
@@ -140,12 +148,12 @@ if (location.protocol !== "file:") {
           </div>
         </div>
       </div>
-      <figcaption><b>9.1</b> Bildschirmaufnahme der Live-Seite vom 12.11.2026: eine KI-Suche in Echtzeit, mit einem erfundenen Beispielwunsch.</figcaption>
+      <figcaption><b>10.1</b> Bildschirmaufnahme der Live-Seite vom 12.11.2026: eine KI-Suche in Echtzeit, mit einem erfundenen Beispielwunsch.</figcaption>
     </figure>
 
     <div class="einstieg__tut">
       <h2 class="rubrik">Was es tut</h2>
-      <p>Man beschreibt die Person in ein bis zwei Sätzen, zum Beispiel Alter, Hobbys, Anlass und Budget. Eine KI macht daraus ein festes Suchprofil, und ein Programm wählt bis zu drei Vorschläge aus dem Katalog der Seite. Wer keine KI nutzen möchte, nimmt den Geschenkfinder ohne KI und klickt sich in vier Schritten zum Ergebnis.</p>
+      <p>Man beschreibt die Person in ein bis zwei Sätzen, zum Beispiel Alter, Hobbys, Anlass und Budget. Eine KI macht daraus ein festes Suchprofil mit Suchbegriffen. Damit sucht ein Programm live bei Amazon bis zu fünf gefragte Artikel und wählt bis zu drei Vorschläge aus dem Katalog der Seite. Wer keine KI nutzen möchte, nimmt den Geschenkfinder ohne KI und klickt sich in vier Schritten zum Ergebnis.</p>
     </div>
   </header>
 
@@ -154,8 +162,8 @@ if (location.protocol !== "file:") {
 
     <div class="beleg blatt" id="geschenkideen-punkt-1">
       <div class="beleg__text">
-        <h3><span class="beleg__nr" aria-hidden="true">1</span>Die KI füllt nur ein festes Suchprofil aus</h3>
-        <p>Aus dem Wunsch liest das Sprachmodell nur feste Angaben heraus, etwa Alter, Budget, Anlass, Empfänger, Interessen und Ausschlüsse. Ist der Wunsch unklar, stellt es eine kurze Rückfrage. Die Produkte wählt danach ein Programm aus dem Katalog. So kann die KI keine Produkte erfinden.</p>
+        <h3><span class="beleg__nr" aria-hidden="true">1</span>Die KI liefert nur Suchprofil und Suchbegriffe</h3>
+        <p>Aus dem Wunsch liest das Sprachmodell nur feste Angaben heraus, etwa Alter, Budget, Anlass, Empfänger, Interessen und Ausschlüsse, dazu zwei bis drei Suchbegriffe. Ist der Wunsch unklar, stellt es eine kurze Rückfrage. Produkte und Links nennt es nie: Ein Programm sucht mit den Begriffen bei Amazon, prüft Budget, Ausschlüsse und Alter und wählt dazu Produkte aus dem Katalog. So kann die KI keine Produkte erfinden.</p>
         <p class="wort"><b>Sprachmodell</b> Die Art von KI, die Texte liest und schreibt.</p>
       </div>
       <figure class="abzug" data-kreis="40.63,73.68,25.69,7.57" data-notiz-lage="unten-rechts">
@@ -169,7 +177,7 @@ if (location.protocol !== "file:") {
           <span class="abzug__ausschnitt"><img src="assets/geschenkideen/wunsch-profil-ausschnitt.webp" width="667" height="52" loading="lazy" decoding="async" alt="Vergrößerte Stelle aus der Zeile mit dem erkannten Profil: 8 Jahre, bis 25 Euro, Gesellschaftsspiele."></span>
           <p class="abzug__notiz">Nur diese Zeile kommt von der KI.</p>
         </div>
-        <figcaption><b>9.2</b> Der Wunsch im Suchfeld und darunter das Suchprofil, das die KI daraus gemacht hat.</figcaption>
+        <figcaption><b>10.2</b> Der Wunsch im Suchfeld und darunter das Suchprofil, das die KI daraus gemacht hat.</figcaption>
       </figure>
     </div>
 
@@ -194,7 +202,7 @@ if (location.protocol !== "file:") {
       <div class="punkt" id="geschenkideen-punkt-3">
         <h3><span class="punkt__nr" aria-hidden="true">3</span>Testlauf mit 100&nbsp;erfundenen Wünschen</h3>
         <div class="punkt__text">
-          <p>Am 04.11.2026 habe ich die Suche mit 100&nbsp;erfundenen Geschenkwünschen am echten Sprachmodell testen lassen. Das Modell hat 95&nbsp;von 95&nbsp;eindeutigen Altersangaben richtig erkannt. Gemessen an den gespeicherten Preisen und Altersangaben im Katalog lag kein Vorschlag über dem Budget oder außerhalb der Altersgrenze. Die häufigsten groben Fehlgriffe entstanden nicht beim Modell, sondern in der Auswahl danach: „Probier mal“ wurde als Malbedarf gelesen, „Buchenholz“ als Buch, und derselbe Tee wurde 20-mal vorgeschlagen. Danach habe ich die Auswahl strenger einstellen und für die Lücken 23&nbsp;Produkte in den Katalog aufnehmen lassen. Ob die neuen Treffer gut passen, ist noch nicht geprüft. Die 100&nbsp;Modellaufrufe kosteten zusammen geschätzt 0,0122&nbsp;US-Dollar.</p>
+          <p>Am 04.11.2026 habe ich die Suche mit 100&nbsp;erfundenen Geschenkwünschen am damals eingesetzten Sprachmodell testen lassen. Das Modell hat 95&nbsp;von 95&nbsp;eindeutigen Altersangaben richtig erkannt. Gemessen an den gespeicherten Preisen und Altersangaben im Katalog lag kein Vorschlag über dem Budget oder außerhalb der Altersgrenze. Die häufigsten groben Fehlgriffe entstanden nicht beim Modell, sondern in der Auswahl danach: „Probier mal“ wurde als Malbedarf gelesen, „Buchenholz“ als Buch, und derselbe Tee wurde 20-mal vorgeschlagen. Danach habe ich die Auswahl strenger einstellen und für die Lücken 23&nbsp;Produkte in den Katalog aufnehmen lassen. Ob die neuen Treffer gut passen, ist noch nicht geprüft. Die 100&nbsp;Modellaufrufe kosteten zusammen geschätzt 0,0122&nbsp;US-Dollar. Der Test galt dem früheren Modell und der Auswahl aus dem Katalog, die Live-Suche bei Amazon kam erst danach.</p>
           <div class="zettel">
             <table class="zahlen zahlen--tabelle">
               <caption>100&nbsp;Wünsche, drei Läufe</caption>
@@ -224,7 +232,7 @@ if (location.protocol !== "file:") {
               </a>
             </div>
           </div>
-          <figcaption><b>9.3</b> Die drei Vorschläge aus dem Katalog mit Begründung, gespeichertem Preisstand und Altersangabe. Dieselbe Suche wie im Video, am 12.11.2026 als Standbild aufgenommen.</figcaption>
+          <figcaption><b>10.3</b> Die drei Vorschläge aus dem Katalog mit Begründung, gespeichertem Preisstand und Altersangabe. Dieselbe Suche wie im Video, am 12.11.2026 als Standbild aufgenommen.</figcaption>
         </figure>
         <figure class="abzug">
           <div class="abzug__flaeche">
@@ -235,7 +243,7 @@ if (location.protocol !== "file:") {
               </a>
             </div>
           </div>
-          <figcaption><b>9.4</b> Der Geschenkfinder ohne KI, Schritt 2&nbsp;von 4.</figcaption>
+          <figcaption><b>10.4</b> Der Geschenkfinder ohne KI, Schritt 2&nbsp;von 4.</figcaption>
         </figure>
         <figure class="abzug">
           <div class="abzug__flaeche">
@@ -246,7 +254,7 @@ if (location.protocol !== "file:") {
               </a>
             </div>
           </div>
-          <figcaption><b>9.5</b> Startseite am 12.11.2026. Das Foto ist ein KI-generiertes Symbolbild und auf der Seite so beschriftet.</figcaption>
+          <figcaption><b>10.5</b> Startseite am 12.11.2026. Das Foto ist ein KI-generiertes Symbolbild und auf der Seite so beschriftet.</figcaption>
         </figure>
       </div>
     </div>
@@ -255,17 +263,17 @@ if (location.protocol !== "file:") {
   <div class="projekt__ende blatt">
     <div class="technik">
       <h2 class="rubrik">Technik</h2>
-      <p>HTML, CSS und JavaScript ohne Framework, Node.js, Python, OpenAI API, Netlify, GitHub Actions</p>
+      <p>HTML, CSS und JavaScript ohne Framework, Node.js, Python, Claude API von Anthropic, Amazon Creators API, Netlify, GitHub Actions</p>
       <details class="aufbau">
         <summary>Für Entwickler: Aufbau</summary>
         <ol class="ablauf">
           <li>Browser, Eingabe höchstens 800&nbsp;Zeichen</li>
           <li>Server-Funktion bei Netlify mit Vorfilter: 10&nbsp;Anfragen pro Minute</li>
-          <li>Kostenbremse mit Zählern in Netlify Blobs: je Aufruf 0,003&nbsp;US-Dollar reserviert, genug für den teuersten möglichen Aufruf, ohne Rückbuchung (im Test kostete ein Aufruf rund 0,0001), also höchstens 333&nbsp;KI-Suchen am Tag</li>
-          <li>OpenAI Responses API mit fester Ausgabe nach JSON-Schema (zum Beispiel Alter, Budget, Anlass, Empfänger, Interessen, Ausschlüsse und eine Rückfrage), Option store:&nbsp;false</li>
-          <li>Modell gpt-6-luna</li>
-          <li>Auswahl im Katalog per Programmcode</li>
-          <li>bis zu drei Vorschläge</li>
+          <li>Kostenbremse mit Zählern in Netlify Blobs: vor jedem Aufruf wird der teuerste mögliche Fall reserviert (bei Opus 6&nbsp;US-Cent), nach der Antwort auf den echten Verbrauch abgerechnet</li>
+          <li>Claude API von Anthropic mit fester Ausgabe nach JSON-Schema (zum Beispiel Alter, Budget, Anlass, Empfänger, Interessen, Ausschlüsse, eine Rückfrage und Suchbegriffe), ein Aufruf ohne Wiederholung</li>
+          <li>Modell Claude Opus 5.5, im Code voreingestellt</li>
+          <li>Live-Suche über die Amazon Creators API: höchstens drei Suchen, Treffer nach Verkaufsrang, bis zu fünf Vorschläge</li>
+          <li>dazu Auswahl im Katalog per Programmcode, bis zu drei Vorschläge</li>
         </ol>
       </details>
     </div>
@@ -291,7 +299,7 @@ if (location.protocol !== "file:") {
 </main>
 
 <footer class="fuss blatt">
-  <p>Aleks Paramonov, Hamburg. Stand November 2026.</p>
+  <p>Aleks Paramonov, Hamburg. Stand Dezember 2026.</p>
   <p class="fuss__links"><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a> <a href="#inhalt">Nach oben</a></p>
 </footer>
 

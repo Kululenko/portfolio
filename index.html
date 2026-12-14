@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aleks Paramonov, AI Developer in Hamburg</title>
-<meta name="description" content="Portfolio von Aleks Paramonov, AI Developer in Hamburg. Web-Anwendungen, Apps und KI-Funktionen, gebaut mit Coding-Agenten. Neun Projekte, vier live.">
+<meta name="description" content="Portfolio von Aleks Paramonov, AI Developer in Hamburg. Web-Anwendungen, Apps und Abläufe mit KI und n8n. Zehn Projekte, vier live.">
 <meta property="og:title" content="Aleks Paramonov, AI Developer in Hamburg">
-<meta property="og:description" content="Portfolio von Aleks Paramonov, AI Developer in Hamburg. Web-Anwendungen, Apps und KI-Funktionen, gebaut mit Coding-Agenten. Neun Projekte, vier live.">
+<meta property="og:description" content="Portfolio von Aleks Paramonov, AI Developer in Hamburg. Web-Anwendungen, Apps und Abläufe mit KI und n8n. Zehn Projekte, vier live.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:image" content="https://aleksparamonov.de/assets/kopf/teilen.jpg">
@@ -361,6 +361,13 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
 #projekte .karte__kurz { font-size: 1.2rem; line-height: 1.3; font-weight: 500; margin-top: 12px; text-wrap: pretty; }
 #projekte .karte__stand { margin-top: 12px; font-family: var(--f-etikett); font-weight: 700; font-size: var(--t-etikett); line-height: 1.35; letter-spacing: .01em; }
 #projekte .karte__stand .stand { display: inline-flex; vertical-align: baseline; }
+#projekte .karte__stack { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; }
+#projekte .karte__stack-titel { font-family: var(--f-etikett); font-weight: 700; font-size: var(--t-etikett); line-height: 1.2; color: var(--gruen-tief); margin-right: 4px; }
+#projekte .karte__stack ul { display: contents; }
+#projekte .karte__stack li {
+  font-family: var(--f-etikett); font-weight: 700; font-size: var(--t-etikett); line-height: 1.2; letter-spacing: .01em;
+  border: 1.5px solid var(--tinte); border-radius: 3px; padding: .3em .55em; background: var(--zettel); white-space: nowrap;
+}
 #projekte .karte__anteil { font-size: 1rem; line-height: 1.4; margin-top: 6px; }
 #projekte .karte--gross .karte__anteil { margin-top: 12px; color: var(--tinte-2); max-width: 36em; text-wrap: pretty; }
 #projekte .projekte__weitere { margin-top: 72px; }
@@ -492,6 +499,8 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
   #projekte .karten--drei > .karte--klein:not(:last-child) .karte__knoepfe { align-content: flex-start; }
   @container (max-width: 333px) { #projekte .karten--drei > .karte--klein:not(:last-child) .karte__knoepfe { min-height: 112px; } }
 }
+#projekte .leitstand__karte .zettel { max-width: none; height: 100%; }
+#projekte .leitstand__karte .zettel ul { margin: 0; }
 </style>
 <style>
 #arbeitsweise { margin-top: 48px; padding-block: 32px 36px; }
@@ -719,7 +728,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
     <img src="assets/kopf/portrait.webp" width="435" height="580" alt="Porträt von Aleks Paramonov: dunkles Sakko, weißes Hemd, im Hintergrund ein Regal und eine Schreibtischlampe" fetchpriority="high">
   </figure>
 
-  <p class="kopf__satz">Ich baue Web-Anwendungen, Apps und KI-Funktionen und betreue sie auch nach dem Start. Dazu gehören eine Rechenengine für Planetenpositionen, ein Empfehlungssystem für eine Event-App und ein Actionspiel in Unreal Engine&nbsp;5.</p>
+  <p class="kopf__satz">Ich baue Web-Anwendungen, Apps und KI-Funktionen und automatisiere Abläufe mit KI und n8n. Dazu gehören ein Lead-Briefing in n8n, das jede neue Anfrage mit der Website der Firma anreichert, eine Rechenengine für Planetenpositionen und ein Empfehlungssystem für eine Event-App.</p>
 
   <p class="kopf__knoepfe">
     <a class="knopf knopf--haupt" href="#projekte">Projekte ansehen</a>
@@ -732,7 +741,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
   <dl class="kopf__fakten">
     <div><dt>Verfügbar</dt><dd>ab sofort, Vollzeit oder Teilzeit</dd></div>
     <div><dt>Arbeitsort</dt><dd>Hamburg vor Ort, hybrid oder remote</dd></div>
-    <div><dt>Einstieg als</dt><dd>Junior oder Quereinsteiger</dd></div>
+    <div><dt>Erfahrung</dt><dd>Software seit 2022, eigene Produkte seit 2025</dd></div>
     <div><dt>Arbeits&shy;erlaubnis</dt><dd>unbefristet</dd></div>
     <div><dt>Sprachen</dt><dd>Deutsch, Russisch, Ukrainisch (Muttersprachen), Englisch B2</dd></div>
   </dl>
@@ -762,7 +771,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
 <section class="projekte" id="projekte" aria-labelledby="projekte-titel">
   <div class="blatt projekte__kopf">
     <h2 class="projekte__titel" id="projekte-titel">Projekte</h2>
-    <p class="projekte__vorspann">Neun Projekte aus den Jahren 2025 und 2026, alle mit Coding-Agenten gebaut, sieben davon allein.</p>
+    <p class="projekte__vorspann">Zehn Projekte aus den Jahren 2025 und 2026, alle mit Coding-Agenten gebaut, acht davon allein.</p>
   </div>
 
   <article class="karte karte--gross blatt" id="vorrunde" aria-labelledby="vorrunde-karte">
@@ -832,19 +841,106 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
       <h3 class="karte__titel" id="vorrunde-karte"><a href="vorrunde.html">Vorrunde</a></h3>
       <p class="karte__kurz">Vorauswahl von Bewerbungen mit KI-Bewertung nach festem Raster und zwei Sprach-Agenten</p>
       <p class="karte__stand"><span class="stand stand--test">Arbeitsprobe, Demo online</span> <span>· seit 12/2026</span></p>
+      <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
+        <ul>
+          <li>Next.js</li>
+          <li>TypeScript</li>
+          <li>Supabase</li>
+          <li>Claude API</li>
+          <li>ElevenLabs</li>
+          <li>Webhooks</li>
+          <li>Vercel</li>
+        </ul>
+      </div>
       <ul class="karte__punkte">
-        <li>Eine KI bewertet jede Antwort nach einem festen Raster und belegt die Punkte mit einem wörtlichen Zitat, das der Code gegen den Originaltext prüft</li>
-        <li>Gleich nach dem Formular folgt ein Kurzgespräch mit einem Sprach-Agenten, mit bis zu drei Nachfragen zu den eigenen Antworten</li>
-        <li>Die KI schlägt nur vor: Einladen, Warteliste oder Absagen entscheidet ein Mensch im Dashboard</li>
+        <li>KI-Bewertung nach festem Raster, jeder Punkt mit einem wörtlichen Zitat, das der Code gegen den Originaltext prüft</li>
+        <li>Anbindungen im Code gebaut: Webhook nach jeder Bewertung und Entscheidung, signiert mit HMAC-SHA256, und Eingang per API</li>
+        <li>Die KI schlägt nur vor, ein Mensch entscheidet im Dashboard</li>
       </ul>
       <p class="karte__knoepfe">
-        <a class="knopf knopf--klein" href="vorrunde.html">Fallstudie lesen<span class="unsichtbar">: Vorrunde</span></a>
+        <a class="knopf knopf--klein" href="vorrunde.html">Details und Technik<span class="unsichtbar">: Vorrunde</span></a>
         <a class="knopf knopf--klein" href="https://vorrunde-demo.vercel.app/?demo=gast" target="_blank" rel="noopener">Demo ausprobieren<span class="unsichtbar">: Rangliste von Vorrunde</span></a>
       </p>
     </div>
   </article>
 
-  <article class="karte karte--gross karte--bild-rechts blatt" id="zodiacally" aria-labelledby="zodiacally-karte">
+  <article class="karte karte--gross karte--bild-rechts blatt" id="lead-briefing" aria-labelledby="lead-briefing-karte">
+    <figure class="abzug karte__bild galerie" data-galerie>
+      <div class="abzug__flaeche">
+        <div class="abzug__rahmen">
+          <div class="galerie__band" tabindex="0" role="group" aria-label="3 Bilder zu Lead-Briefing mit n8n, seitlich blättern">
+            <div class="galerie__bild" data-name="Lead-Briefing, KI und Prüfung">
+              <p class="abzug__kopf"><span>n8n</span><span>Workflow Anreicherung</span></p>
+              <div class="galerie__flaeche galerie__flaeche--hell">
+                <a class="abzug__bild" href="lead-briefing.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/projekte/lead-briefing-900.webp"
+                       srcset="assets/projekte/lead-briefing-900.webp 900w, assets/projekte/lead-briefing.webp 1220w"
+                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
+                       width="1220" height="763" loading="lazy" decoding="async"
+                       alt="Ausschnitt aus einer Arbeitsfläche in n8n mit zwei farbigen Abschnitten: 3 KI liest in ein festes Formular, mit den Knoten Texte sammeln, KI-Auftrag und KI liest Seiten, und 4 Nachprüfen und einstufen (Code, keine KI), mit den Knoten Nachprüfen und Einstufen.">
+                </a>
+              </div>
+            </div>
+            <div class="galerie__bild" data-name="Lead-Briefing, Speichern und ans CRM">
+              <p class="abzug__kopf"><span>n8n</span><span>Speichern und ans CRM</span></p>
+              <div class="galerie__flaeche galerie__flaeche--hell">
+                <a class="abzug__bild" href="lead-briefing.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/lead-briefing/crm-900.webp"
+                       srcset="assets/lead-briefing/crm-900.webp 900w, assets/lead-briefing/crm.webp 1005w"
+                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
+                       width="1005" height="628" loading="lazy" decoding="async"
+                       alt="Ausschnitt aus n8n, Abschnitt 5 Speichern und ans CRM: die Weiche CRM verbunden?, danach CRM-Texte bauen und drei Knoten zu HubSpot: Kontakt, Notiz mit Briefing und Aufgabe für den Vertrieb. Ohne CRM geht es zu Fertig.">
+                </a>
+              </div>
+            </div>
+            <div class="galerie__bild" data-name="Lead-Briefing, Website lesen">
+              <p class="abzug__kopf"><span>n8n</span><span>Website lesen</span></p>
+              <div class="galerie__flaeche galerie__flaeche--hell">
+                <a class="abzug__bild" href="lead-briefing.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/lead-briefing/website-lesen-900.webp"
+                       srcset="assets/lead-briefing/website-lesen-900.webp 900w, assets/lead-briefing/website-lesen.webp 1154w"
+                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
+                       width="1154" height="721" loading="lazy" decoding="async"
+                       alt="Ausschnitt aus n8n, Abschnitt 2 Website lesen, mit dem Text des Abschnitts und den Knoten Startadressen, Startseite laden, Seiten auswählen, Startseite erreichbar?, Ziele aufteilen und Unterseiten laden.">
+                </a>
+              </div>
+            </div>
+          </div>
+          <p class="galerie__leiste" hidden>
+            <button class="galerie__knopf" type="button" data-richtung="-1" aria-label="Zurück, voriges Bild zu Lead-Briefing mit n8n"><span aria-hidden="true">←</span> Zurück</button>
+            <span class="galerie__zahl" aria-live="polite">1 / 3</span>
+            <button class="galerie__knopf" type="button" data-richtung="1" aria-label="Weiter, nächstes Bild zu Lead-Briefing mit n8n">Weiter <span aria-hidden="true">→</span></button>
+          </p>
+        </div>
+      </div>
+    </figure>
+    <div class="karte__text">
+      <p class="karte__nr" aria-hidden="true">2</p>
+      <h3 class="karte__titel" id="lead-briefing-karte"><a href="lead-briefing.html">Lead-Briefing mit n8n</a></h3>
+      <p class="karte__kurz">Ablauf in n8n, der zu jeder neuen Anfrage ein geprüftes Briefing für den Vertrieb baut</p>
+      <p class="karte__stand"><span class="stand stand--test">Arbeitsprobe, läuft im eigenen n8n</span> <span>· seit 11/2026</span></p>
+      <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
+        <ul>
+          <li>n8n</li>
+          <li>JavaScript</li>
+          <li>Supabase</li>
+          <li>OpenAI API</li>
+          <li>Webhooks</li>
+          <li>HubSpot API</li>
+        </ul>
+      </div>
+      <ul class="karte__punkte">
+        <li>Die KI füllt ein festes Formular, Programmcode prüft jede Angabe gegen die gelesene Website und streicht, was dort nicht steht</li>
+        <li>Einstufung A, B oder C nach festen Regeln im Code, Übergabe an HubSpot gebaut und zuschaltbar</li>
+        <li>Im Median 28&nbsp;Sekunden und rund 5&nbsp;US-Cent KI-Kosten je Anfrage, getestet mit 15&nbsp;echten Websites und 6&nbsp;Sonderfällen</li>
+      </ul>
+      <p class="karte__knoepfe">
+        <a class="knopf knopf--klein" href="lead-briefing.html">Details und Technik<span class="unsichtbar">: Lead-Briefing mit n8n</span></a>
+      </p>
+    </div>
+  </article>
+
+  <article class="karte karte--gross blatt" id="zodiacally" aria-labelledby="zodiacally-karte">
     <figure class="abzug karte__bild galerie" data-galerie>
       <div class="abzug__flaeche">
         <div class="abzug__rahmen">
@@ -928,17 +1024,27 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
       </div>
     </figure>
     <div class="karte__text">
-      <p class="karte__nr" aria-hidden="true">2</p>
+      <p class="karte__nr" aria-hidden="true">3</p>
       <h3 class="karte__titel" id="zodiacally-karte"><a href="zodiacally.html">Zodiacally</a></h3>
       <p class="karte__kurz">Astrologie-Plattform als Website und Android-App, mit eigener Rechenengine und KI-Texten</p>
       <p class="karte__stand"><span class="stand stand--live">Website live, App bei Google Play</span> <span>· seit 07/2025, nach einer Pause wieder seit 04/2026</span></p>
+      <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
+        <ul>
+          <li>Node.js</li>
+          <li>Express</li>
+          <li>Astro</li>
+          <li>React</li>
+          <li>Flutter/Dart</li>
+          <li>Supabase</li>
+          <li>Stripe</li>
+        </ul>
+      </div>
       <ul class="karte__punkte">
-        <li>Eigene Rechenengine für Planetenpositionen: bei Sonne und Mond weniger als ein Hunderttausendstel Grad Abweichung von der Rechenbibliothek Swiss Ephemeris</li>
-        <li>Messbericht und Code der Rechenengine sind öffentlich einsehbar</li>
-        <li>In der App zieht man jeden Tag eine Karte: Welche es ist, folgt aus dem berechneten Himmel, ohne Zufall</li>
+        <li>Eigene Rechenengine für Planetenpositionen: bei Sonne und Mond weniger als ein Hunderttausendstel Grad Abweichung von Swiss Ephemeris</li>
+        <li>Die Tageskarte der App folgt aus dem berechneten Himmel, ohne Zufall</li>
       </ul>
       <p class="karte__knoepfe">
-        <a class="knopf knopf--klein" href="zodiacally.html">Fallstudie lesen<span class="unsichtbar">: Zodiacally</span></a>
+        <a class="knopf knopf--klein" href="zodiacally.html">Details und Technik<span class="unsichtbar">: Zodiacally</span></a>
         <a class="knopf knopf--klein" href="https://www.zodiacally.com/de/" rel="noopener">Website öffnen<span class="unsichtbar">: zodiacally.com</span></a>
         <a class="karte__link" href="https://www.zodiacally.com/de/ephemeris/" rel="noopener">Messseite auf zodiacally.com</a>
         <a class="karte__link" href="https://github.com/Kululenko/zodiacally-ephemeris" rel="noopener">Rechenengine auf GitHub</a>
@@ -946,7 +1052,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
     </div>
   </article>
 
-  <article class="karte karte--gross blatt" id="outava" aria-labelledby="outava-karte">
+  <article class="karte karte--gross karte--bild-rechts blatt" id="outava" aria-labelledby="outava-karte">
     <figure class="abzug karte__bild galerie" data-galerie>
       <div class="abzug__flaeche">
         <div class="abzug__rahmen">
@@ -1000,23 +1106,32 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
       </div>
     </figure>
     <div class="karte__text">
-      <p class="karte__nr" aria-hidden="true">3</p>
+      <p class="karte__nr" aria-hidden="true">4</p>
       <h3 class="karte__titel" id="outava-karte"><a href="outava.html">Outava</a></h3>
       <p class="karte__kurz">Event-App für Hamburg mit Kartenstapel, Suche und KI-Guide</p>
       <p class="karte__stand"><span class="stand stand--test">Testversion, nicht im Store</span> <span>· seit 05/2026, letzter Stand 10/2026</span></p>
+      <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
+        <ul>
+          <li>Flutter/Dart</li>
+          <li>Supabase</li>
+          <li>TypeScript</li>
+          <li>Python</li>
+          <li>GitHub Actions</li>
+          <li>Gemma&nbsp;4 (Scaleway)</li>
+        </ul>
+      </div>
       <ul class="karte__punkte">
-        <li>Empfehlungssystem von Grund auf gebaut: Mit Einwilligung lernt der Kartenstapel aus jedem Wisch</li>
-        <li>Jede Veranstaltung bekommt 0&nbsp;bis 100&nbsp;Punkte aus Interessen, Zeitpunkt, Nachfrage, Trend und vollständigen Angaben</li>
+        <li>Empfehlungssystem von Grund auf: 0&nbsp;bis 100&nbsp;Punkte je Veranstaltung aus Interessen, Zeitpunkt, Nachfrage, Trend und vollständigen Angaben</li>
         <li>KI-Guide: Das Sprachmodell füllt nur ein festes Schema aus, die Vorschläge ordnet der Server</li>
       </ul>
       <p class="karte__anteil">Gemeinsames Projekt mit einem Geschäftspartner. Mein Teil: die gesamte Technik.</p>
       <p class="karte__knoepfe">
-        <a class="knopf knopf--klein" href="outava.html">Fallstudie lesen<span class="unsichtbar">: Outava</span></a>
+        <a class="knopf knopf--klein" href="outava.html">Details und Technik<span class="unsichtbar">: Outava</span></a>
       </p>
     </div>
   </article>
 
-  <article class="karte karte--gross karte--bild-rechts blatt" id="afuku" aria-labelledby="afuku-karte">
+  <article class="karte karte--gross blatt" id="afuku" aria-labelledby="afuku-karte">
     <figure class="abzug karte__bild galerie" data-galerie>
       <div class="abzug__flaeche">
         <div class="abzug__rahmen">
@@ -1091,18 +1206,26 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
       </div>
     </figure>
     <div class="karte__text">
-      <p class="karte__nr" aria-hidden="true">4</p>
+      <p class="karte__nr" aria-hidden="true">5</p>
       <h3 class="karte__titel" id="afuku-karte"><a href="afuku.html">Afuku</a></h3>
       <p class="karte__kurz">Actionspiel für den PC in Unreal Engine&nbsp;5</p>
       <p class="karte__stand"><span class="stand stand--bau">in Entwicklung</span> <span>· seit 09/2026</span></p>
+      <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
+        <ul>
+          <li>Unreal Engine&nbsp;5</li>
+          <li>C++</li>
+          <li>Blender</li>
+          <li>Python</li>
+          <li>MCP-Server</li>
+        </ul>
+      </div>
       <ul class="karte__punkte">
         <li>Eine Stadt und vier Dungeon-Ebenen laufen als Entwicklungsfassung</li>
         <li>Coding-Agenten arbeiten über MCP-Server direkt im Unreal-Editor und in Blender, Levels und 3D-Modelle entstehen per Skript</li>
-        <li>Neu seit November 2026: der Verwachsene Hof, ein Erkundungsgebiet</li>
       </ul>
-      <p class="karte__anteil">Zu zweit entwickelt. Mein Teil: Projektleitung und Entscheidungen, der Dungeon und das heutige Aussehen der Hauptfigur.</p>
+      <p class="karte__anteil">Zu zweit entwickelt. Mein Teil: Projektleitung, Dungeon, Aussehen der Hauptfigur.</p>
       <p class="karte__knoepfe">
-        <a class="knopf knopf--klein" href="afuku.html">Fallstudie lesen<span class="unsichtbar">: Afuku</span></a>
+        <a class="knopf knopf--klein" href="afuku.html">Details und Technik<span class="unsichtbar">: Afuku</span></a>
       </p>
     </div>
   </article>
@@ -1162,16 +1285,26 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
         </div>
       </figure>
       <div class="karte__text">
-        <h3 class="karte__titel" id="hoerbuch-karte"><a href="hoerbuch.html"><span class="karte__nr" aria-hidden="true">5</span> Hörbuch-Shop</a></h3>
+        <h3 class="karte__titel" id="hoerbuch-karte"><a href="hoerbuch.html"><span class="karte__nr" aria-hidden="true">6</span> Hörbuch-Shop</a></h3>
         <p class="karte__kurz">Mein Hörbuch mit KI-Stimmen und der Shop dazu, unter meinem Autorennamen</p>
         <p class="karte__stand"><span class="stand stand--live">live</span> <span>· seit 10/2026</span></p>
+        <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
+          <ul>
+            <li>Next.js</li>
+            <li>TypeScript</li>
+            <li>ElevenLabs API</li>
+            <li>Stripe</li>
+            <li>Cloudflare R2</li>
+            <li>Upstash Redis</li>
+            <li>Vercel</li>
+          </ul>
+        </div>
         <ul class="karte__punkte">
-          <li>Ein ganzer Roman als Hörbuch: mit KI geschrieben und komplett vertont, 8&nbsp;Stunden 18&nbsp;Minuten, ungekürzt</li>
-          <li>13&nbsp;KI-Stimmen für 16&nbsp;Rollen, erzeugt über die ElevenLabs-API, dazu Musik und Geräusche</li>
+          <li>Ganzer Roman mit KI geschrieben und vertont: 8&nbsp;Stunden 18&nbsp;Minuten, 13&nbsp;KI-Stimmen für 16&nbsp;Rollen über die ElevenLabs-API, mit Musik und Geräuschen</li>
           <li>Verkauf im eigenen Shop: Kaufablauf mit echter Kartenzahlung am 23.10.2026 geprüft</li>
         </ul>
         <p class="karte__knoepfe">
-          <a class="knopf knopf--klein" href="hoerbuch.html">Fallstudie lesen<span class="unsichtbar">: Hörbuch-Shop</span></a>
+          <a class="knopf knopf--klein" href="hoerbuch.html">Details und Technik<span class="unsichtbar">: Hörbuch-Shop</span></a>
           <a class="knopf knopf--klein" href="https://alekskavalenko.de/hoerbuch" rel="noopener">Shop öffnen</a>
         </p>
       </div>
@@ -1228,12 +1361,21 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
         </div>
       </figure>
       <div class="karte__text">
-        <h3 class="karte__titel" id="youtube-karte"><a href="youtube.html"><span class="karte__nr" aria-hidden="true">6</span> YouTube-Kanäle</a></h3>
+        <h3 class="karte__titel" id="youtube-karte"><a href="youtube.html"><span class="karte__nr" aria-hidden="true">7</span> YouTube-Kanäle</a></h3>
         <p class="karte__kurz">Hörgeschichten und Astrologie-Erklärvideos auf Deutsch, produziert von KI-Agenten</p>
         <p class="karte__stand"><span class="stand stand--live">öffentlich</span> <span>· seit 08/2026</span></p>
+        <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
+          <ul>
+            <li>Claude Code</li>
+            <li>ElevenLabs</li>
+            <li>HyperFrames</li>
+            <li>FFmpeg</li>
+            <li>DaVinci Resolve (MCP)</li>
+          </ul>
+        </div>
         <p class="karte__kennzeile">Bei Zodiacally entsteht jede Folge in einem geplanten Lauf, von der Recherche bis zum eingeplanten Upload.</p>
         <p class="karte__knoepfe">
-          <a class="knopf knopf--klein" href="youtube.html">Fallstudie lesen<span class="unsichtbar">: YouTube-Kanäle</span></a>
+          <a class="knopf knopf--klein" href="youtube.html">Details und Technik<span class="unsichtbar">: YouTube-Kanäle</span></a>
           <a class="knopf knopf--klein" href="https://www.youtube.com/@truecrimemysteryDE" target="_blank" rel="noopener">Kanal Hörgeschichten</a>
           <a class="knopf knopf--klein" href="https://www.youtube.com/@ZodiacallyDE" target="_blank" rel="noopener">Kanal Zodiacally</a>
         </p>
@@ -1245,27 +1387,35 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
   <div class="karten karten--drei blatt">
 
     <article class="karte karte--klein" id="agenten" aria-labelledby="agenten-karte">
-      <figure class="abzug karte__bild">
-        <div class="abzug__flaeche">
-          <div class="abzug__rahmen">
-            <p class="abzug__kopf"><span>Aufgaben-Board, erster Versuch</span><span>Stand 29.09.2026</span></p>
-            <a class="abzug__bild" href="agenten.html" tabindex="-1" aria-hidden="true">
-              <img src="assets/projekte/agenten-900.webp"
-                   srcset="assets/projekte/agenten-900.webp 900w, assets/projekte/agenten.webp 1400w"
-                   sizes="(min-width: 1024px) 30vw, (min-width: 700px) 44vw, 92vw"
-                   width="1400" height="875" loading="lazy" decoding="async"
-                   alt="Board mit den Spalten Wartet, Läuft, Zur Prüfung, Blockiert und Erledigt. Der Filter Afuku ist gewählt. In den Spalten liegen sieben Aufgabenkarten mit Titel und zuständiger Rolle.">
-            </a>
-          </div>
+      <div class="karte__bild leitstand__karte">
+        <div class="zettel leitstand__tag">
+          <p class="zettel__titel">So läuft ein Tag, geplant</p>
+          <ul>
+            <li><b>ca. 7:45</b> Morgenrunde: höchstens fünf Fragen aufs Handy</li>
+            <li><b>8:00</b> To-do-Liste für den Tag, Anleitung für eine weitere Website</li>
+            <li><b>9:00</b> Anfragen an den Support von Zodiacally prüfen</li>
+            <li><b>10:00</b> Folge für den Kanal Zodiacally</li>
+            <li><b>ca. 18:30</b> Abendrunde: höchstens drei Fragen</li>
+          </ul>
         </div>
-      </figure>
+      </div>
       <div class="karte__text">
-        <h3 class="karte__titel" id="agenten-karte"><a href="agenten.html"><span class="karte__nr" aria-hidden="true">7</span> Agenten-Orchestrierung</a></h3>
-        <p class="karte__kurz">Abläufe mit KI-Agenten für meine Projekte, zu mir kommt nur, was mich braucht</p>
+        <h3 class="karte__titel" id="agenten-karte"><a href="agenten.html"><span class="karte__nr" aria-hidden="true">8</span> KI-Leitstand</a></h3>
+        <p class="karte__kurz">Tägliche Abläufe mit KI-Agenten, zu mir kommt nur, was eine Entscheidung braucht</p>
         <p class="karte__stand"><span class="stand stand--bau">in Arbeit</span> <span>· seit 09/2026</span></p>
-        <p class="karte__kennzeile">Erst ein Versuch mit 35&nbsp;Rollen, am 05.10.2026 angehalten. Heute laufen einzelne, feste Abläufe je Projekt.</p>
+        <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
+          <ul>
+            <li>Claude Code</li>
+            <li>Codex</li>
+            <li>Geplante Aufgaben</li>
+            <li>Subagenten</li>
+            <li>Prüfskripte</li>
+            <li>Pull Requests</li>
+          </ul>
+        </div>
+        <p class="karte__kennzeile">Morgens stellt mir eine Runde höchstens fünf Fragen zu vier Projekten aufs Handy, abends höchstens drei. Neuer Code der Projekt-Agenten wartet als Pull Request auf mein Ja.</p>
         <p class="karte__knoepfe">
-          <a class="knopf knopf--klein" href="agenten.html">Fallstudie lesen<span class="unsichtbar">: Agenten-Orchestrierung</span></a>
+          <a class="knopf knopf--klein" href="agenten.html">Details und Technik<span class="unsichtbar">: KI-Leitstand</span></a>
         </p>
       </div>
     </article>
@@ -1345,12 +1495,21 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
         </div>
       </figure>
       <div class="karte__text">
-        <h3 class="karte__titel" id="proteinvergleich-karte"><a href="proteinvergleich.html"><span class="karte__nr" aria-hidden="true">8</span> Protein&shy;vergleich</a></h3>
+        <h3 class="karte__titel" id="proteinvergleich-karte"><a href="proteinvergleich.html"><span class="karte__nr" aria-hidden="true">9</span> Protein&shy;vergleich</a></h3>
         <p class="karte__kurz">Preisvergleich für 439&nbsp;Proteinpulver von 79&nbsp;Marken</p>
         <p class="karte__stand"><span class="stand stand--live">live</span> <span>· seit 11/2026</span></p>
+        <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
+          <ul>
+            <li>Next.js</li>
+            <li>TypeScript</li>
+            <li>Tailwind CSS</li>
+            <li>GitHub Actions</li>
+            <li>Vercel</li>
+          </ul>
+        </div>
         <p class="karte__kennzeile">Am 01.11.2026 um 11:26&nbsp;Uhr angelegt, um 13:50&nbsp;Uhr online, 1.000&nbsp;Besucher am ersten Tag.</p>
         <p class="karte__knoepfe">
-          <a class="knopf knopf--klein" href="proteinvergleich.html">Fallstudie lesen<span class="unsichtbar">: Proteinvergleich</span></a>
+          <a class="knopf knopf--klein" href="proteinvergleich.html">Details und Technik<span class="unsichtbar">: Proteinvergleich</span></a>
           <a class="knopf knopf--klein" href="https://www.proteinvergleich.com/" rel="noopener">Live-Seite öffnen<span class="unsichtbar">: proteinvergleich.com</span></a>
         </p>
       </div>
@@ -1419,12 +1578,22 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
         </div>
       </figure>
       <div class="karte__text">
-        <h3 class="karte__titel" id="geschenkideen-karte"><a href="geschenkideen.html"><span class="karte__nr" aria-hidden="true">9</span> Geschenkideen&shy;generator</a></h3>
+        <h3 class="karte__titel" id="geschenkideen-karte"><a href="geschenkideen.html"><span class="karte__nr" aria-hidden="true">10</span> Geschenkideen&shy;generator</a></h3>
         <p class="karte__kurz">Geschenkideen-Website mit KI-Suche</p>
         <p class="karte__stand"><span class="stand stand--live">live</span> <span>· seit 06/2025</span></p>
+        <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
+          <ul>
+            <li>JavaScript</li>
+            <li>Node.js</li>
+            <li>Netlify Functions</li>
+            <li>Netlify Blobs</li>
+            <li>Sprachmodell mit JSON-Schema</li>
+            <li>Amazon Creators API</li>
+          </ul>
+        </div>
         <p class="karte__kennzeile">Kostenbremse: höchstens 1&nbsp;US-Dollar am Tag für die KI-Aufrufe, danach läuft die Suche ohne KI.</p>
         <p class="karte__knoepfe">
-          <a class="knopf knopf--klein" href="geschenkideen.html">Fallstudie lesen<span class="unsichtbar">: Geschenkideengenerator</span></a>
+          <a class="knopf knopf--klein" href="geschenkideen.html">Details und Technik<span class="unsichtbar">: Geschenkideengenerator</span></a>
           <a class="knopf knopf--klein" href="https://geschenkideengenerator.com/" rel="noopener">Live-Seite öffnen<span class="unsichtbar">: geschenkideengenerator.com</span></a>
         </p>
       </div>
@@ -1438,7 +1607,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
     <h2 class="rubrik" id="arbeit-titel">So arbeite ich</h2>
     <p class="leitsatz"><span>Ich plane,</span> <span>Agenten bauen,</span> <span>ich</span> <span class="leitsatz__tests">reviewe.</span></p>
     <div class="arbeit__neben">
-      <p class="arbeit__absatz">Ich teile die Arbeit in Aufgaben und steuere mehrere Agenten parallel. Ich schreibe Code nicht mehr von Hand. Lesen, prüfen und Fehler eingrenzen kann ich selbst.</p>
+      <p class="arbeit__absatz">Ich teile die Arbeit in Aufgaben und steuere mehrere Agenten parallel. Den Code schreiben die Agenten. Architektur, Review und Fehlersuche liegen bei mir.</p>
       <p class="wort arbeit__wort"><b>Coding-Agenten</b> KI-Programme, die nach Anweisung Code schreiben und ändern.</p>
     </div>
 
@@ -1449,7 +1618,8 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
       <li><b>Live</b> <span>Dann geht es online, und ich kümmere mich weiter um Server, Bezahlung, Datenbank und Fehlersuche.</span></li>
     </ol>
 
-    <p class="arbeit__fall"><b>KI in meinen Produkten:</b> Das Sprachmodell liest und schreibt nur Text. Was ausgewählt, sortiert und berechnet wird, entscheidet fester Programmcode.</p>
+    <p class="arbeit__fall"><b>KI in meinen Produkten und Abläufen:</b> Das Sprachmodell liest und schreibt nur Text. Was ausgewählt, sortiert und berechnet wird, entscheidet fester Programmcode. Bei Vorrunde und beim Lead-Briefing füllt die KI ein festes Formular, und Programmcode prüft jede Angabe gegen die Quelle. Bei Vorrunde entscheidet am Ende ein Mensch.</p>
+    <p class="arbeit__fall"><b>Automatisierung:</b> Wiederkehrende Aufgaben laufen als feste Abläufe, nach Zeitplan wie der Preislauf jeden Morgen beim Proteinvergleich und die Folgen des Kanals Zodiacally, oder bei jedem neuen Eingang wie das Lead-Briefing in n8n.</p>
   </div>
 </section>
 
@@ -1457,19 +1627,19 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
   <div class="ueber__kurz" id="kurz-zu-mir">
     <h2 class="abschnitt__titel" id="ueber-titel">Über mich</h2>
     <div class="fliesstext">
-      <p>Ich bin Aleks, lebe in Hamburg und bin Quereinsteiger aus der Gastronomie. Im Team gearbeitet habe ich im Restaurant-Service, bei Outava mit einem Geschäftspartner und bei Afuku mit einem zweiten Entwickler.</p>
-      <p>Vier meiner neun Projekte sind live. Wirtschaftlich getragen hat sich bisher keines davon.</p>
-      <p>Jetzt suche ich eine Festanstellung in einem Team, von dem ich lernen kann. Mitbringen kann ich meine Arbeitsweise mit Coding-Agenten.</p>
+      <p>Ich bin Aleks und lebe in Hamburg. Seit 2022 entwickle ich Software, seit 2025 betreibe ich eigene Produkte am Markt. Im Team gearbeitet habe ich im Restaurant-Service, bei Outava mit einem Geschäftspartner und bei Afuku mit einem zweiten Entwickler.</p>
+      <p>Vier meiner zehn Projekte sind live. Zodiacally, der Geschenkideengenerator und der Hörbuch-Shop machen inzwischen Umsatz.</p>
+      <p>Jetzt suche ich eine Festanstellung in einem Team. Ich löse Probleme und ziehe durch: Was hakt, packe ich an und bleibe dran, bis es läuft. Mitbringen kann ich meine Arbeitsweise mit Coding-Agenten.</p>
     </div>
   </div>
 
   <div class="ueber__werdegang" id="werdegang">
     <h3 class="rubrik">Werdegang</h3>
     <dl class="zeitleiste">
-      <div><dt>Seit 06/2025</dt><dd>Selbstständiger Softwareentwickler (eigene Produkte), Hamburg</dd></div>
-      <div><dt>11/2023 bis 05/2025</dt><dd>Lernprojekte in Python und Datenanalyse, ab 12/2024 die erste eigene App. Daneben Bewerbungen als Junior-Entwickler.</dd></div>
+      <div><dt>Seit 06/2025</dt><dd>Gründer und Entwickler eigener KI-Produkte, Hamburg</dd></div>
+      <div><dt>11/2023 bis 05/2025</dt><dd>Eigene Softwareprojekte in Python und Datenanalyse, ab 12/2024 die erste eigene App, danach der Schritt in die Selbstständigkeit.</dd></div>
       <div><dt>09/2022 bis 10/2023</dt><dd>Weiterbildung zum Python-Programmierer, DCI Digital Career Institute. Einjährig in Vollzeit auf Englisch, 1.440&nbsp;Unterrichtseinheiten, darunter Python, Datenbanken und PostgreSQL, Django, APIs, Cloud-Dienste und ein Abschlussprojekt. Abschluss mit Zertifikat vom 12.10.2023.</dd></div>
-      <div><dt>03/2022 bis 09/2022</dt><dd>Wartezeit auf den Beginn der Weiterbildung</dd></div>
+      <div><dt>03/2022 bis 09/2022</dt><dd>Berufliche Neuorientierung</dd></div>
       <div><dt>06/2018 bis 02/2022</dt><dd>Servicekraft, Restaurant Il Nonnino, Hamburg. Service und Gästebetreuung, zuletzt mit Verantwortung für das Team im Service.</dd></div>
       <div><dt>07/2017</dt><dd>Allgemeine Hochschulreife, Privates Abendgymnasium Brecht, Hamburg</dd></div>
     </dl>
@@ -1479,12 +1649,13 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
     <h3 class="rubrik">Kenntnisse</h3>
     <dl class="ueber__liste">
       <div><dt>Mit Coding-Agenten</dt><dd>Claude Code, Codex, mehrere Agenten parallel, Regelwerke für Agenten (AGENTS.md), Agenten über MCP an Unreal und Blender angebunden, Prüfläufe mit Tests und Prüfskripten</dd></div>
-      <div><dt>KI in Produkten</dt><dd>Sprachmodelle über die OpenAI API, Ausgaben nach festem JSON-Schema, Kosten- und Ratenlimits, Testläufe mit erfundenen Fällen (Evals), Modell auf einem EU-Server (Gemma&nbsp;4)</dd></div>
-      <div><dt>Aus der Weiterbildung</dt><dd>Python, Django, SQL/PostgreSQL, REST-APIs, Git, Linux/Bash, HTML/CSS</dd></div>
+      <div><dt>KI in Produkten</dt><dd>Sprachmodelle über die OpenAI API und die Claude API, Stimmen über die ElevenLabs API, Ausgaben nach festem JSON-Schema, Kosten- und Ratenlimits, Testläufe mit erfundenen Fällen (Evals), Modell auf einem EU-Server (Gemma&nbsp;4)</dd></div>
+      <div><dt>Automatisierung</dt><dd>Abläufe in n8n mit Webhooks, Code-Knoten und Fehler-Workflow, CI/CD mit GitHub Actions für Tests, Datenimport und Prüfläufe</dd></div>
+      <div><dt>Grundlagen</dt><dd>Python, Django, SQL/PostgreSQL, REST-APIs, Git, Linux/Bash, HTML/CSS</dd></div>
     </dl>
     <div class="ueber__technik">
       <h3 class="rubrik">Technik in den Projekten</h3>
-      <p>Python, TypeScript, JavaScript, Node.js, React, Next.js, Astro, Flutter/Dart, PostgreSQL (Supabase), OpenAI API, Stripe, GitHub Actions, Vercel, Netlify, Cloudflare R2, Unreal Engine&nbsp;5, MCP-Server anderer Anbieter</p>
+      <p>Python, TypeScript, JavaScript, Node.js, React, Next.js, Astro, Flutter/Dart, PostgreSQL (Supabase), OpenAI API, Claude API, ElevenLabs API, Stripe, GitHub Actions, n8n, Vercel, Netlify, Cloudflare R2, Unreal Engine&nbsp;5, MCP-Server anderer Anbieter</p>
     </div>
   </div>
 
@@ -1502,7 +1673,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
   <div class="blatt">
     <h2 class="kontakt__titel" id="kontakt-titel">Kontakt</h2>
     <p class="kontakt__text"><span>Ich kann sofort anfangen.</span> <span>Schreiben Sie mir, ich antworte gern.</span></p>
-    <p class="kontakt__angebot">Im Gespräch führe ich die Testversion von Outava vor.</p>
+    <p class="kontakt__angebot">Im Gespräch führe ich die Testversion von Outava und den Ablauf in n8n vor.</p>
     <ul class="kontakt__wege">
       <li>
         <span class="kontakt__art">E-Mail</span>
@@ -1526,7 +1697,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
 </main>
 
 <footer class="fuss blatt">
-  <p>Aleks Paramonov, Hamburg. Stand November 2026.</p>
+  <p>Aleks Paramonov, Hamburg. Stand Dezember 2026.</p>
   <p class="fuss__links"><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a> <a href="#inhalt">Nach oben</a></p>
 </footer>
 

@@ -716,7 +716,7 @@
     var HOERT = "Die KI hört Ihnen zu.";
     var DENKT = "Die KI verarbeitet gerade, was Sie gesagt haben.";
     var SCHILD = "KI redet gerade darüber";
-    var ZIELE = ["vorrunde", "zodiacally", "outava", "afuku", "hoerbuch", "youtube", "agenten", "proteinvergleich",
+    var ZIELE = ["vorrunde", "lead-briefing", "zodiacally", "outava", "afuku", "hoerbuch", "youtube", "agenten", "proteinvergleich",
                  "geschenkideen", "arbeitsweise", "ueber-mich", "kontakt"];
     var REIHE = [3, 2, 4, 1, 5, 0, 6];   // Balken von der Mitte nach aussen: tiefe Toene in der Mitte
 

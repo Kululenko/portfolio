@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agenten-Orchestrierung. Aleks Paramonov, AI Developer in Hamburg</title>
-<meta name="description" content="Abläufe mit KI-Agenten für meine Projekte, zu mir kommt nur, was mich braucht. Fallstudie von Aleks Paramonov, AI Developer in Hamburg.">
-<meta property="og:title" content="Agenten-Orchestrierung. Aleks Paramonov, AI Developer in Hamburg">
-<meta property="og:description" content="Abläufe mit KI-Agenten für meine Projekte, zu mir kommt nur, was mich braucht. Fallstudie von Aleks Paramonov, AI Developer in Hamburg.">
+<title>KI-Leitstand. Aleks Paramonov, AI Developer in Hamburg</title>
+<meta name="description" content="Tägliche Abläufe mit KI-Agenten, zu mir kommt nur, was eine Entscheidung braucht. Fallstudie von Aleks Paramonov, AI Developer in Hamburg.">
+<meta property="og:title" content="KI-Leitstand. Aleks Paramonov, AI Developer in Hamburg">
+<meta property="og:description" content="Tägliche Abläufe mit KI-Agenten, zu mir kommt nur, was eine Entscheidung braucht. Fallstudie von Aleks Paramonov, AI Developer in Hamburg.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:image" content="https://aleksparamonov.de/assets/kopf/teilen.jpg">
@@ -30,30 +30,10 @@ if (location.protocol !== "file:") {
 </script>
 <link rel="stylesheet" href="css/werkbuch.css">
 <style>
-#agenten .projekt__kopf .abzug__bild { max-height: 400px; overflow: hidden; }
-#agenten .agenten__team {
-  display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); column-gap: 16px; align-items: end;
-}
-#agenten .agenten__team figcaption { margin-top: 0; }
-@media (min-width: 700px) {
-  #agenten .einstieg > .einstieg__tut { grid-column: 1 / 6; }
-  #agenten .einstieg > .agenten__team { grid-column: 6 / -1; display: block; }
-  #agenten .agenten__team figcaption { margin-top: 14px; }
-}
+#agenten .leitstand__tag { margin-top: 26px; }
 @media (min-width: 1024px) {
   #agenten .einstieg > .einstieg__tut { grid-column: 2 / 9; }
   #agenten .einstieg__tut > p { max-width: 34em; }
-  #agenten .einstieg > .agenten__team { grid-column: 10 / -2; }
-  #agenten .punkte--kurz > .punkt:first-child { grid-column: 2 / 8; }
-  #agenten .punkte--kurz > .punkt:nth-child(2) { grid-column: 8 / -2; }
-}
-@media (min-width: 1280px) {
-  #agenten .einstieg > .einstieg__tut { grid-column: 2 / 8; }
-  #agenten .einstieg > .agenten__team {
-    grid-column: 9 / -2; display: grid; grid-template-columns: minmax(0, 1fr) 280px; column-gap: 24px; align-items: end;
-  }
-  #agenten .agenten__team > .abzug__flaeche { grid-column: 2; grid-row: 1; }
-  #agenten .agenten__team figcaption { grid-column: 1; grid-row: 1; margin-top: 0; }
 }
 </style>
 <script src="js/werkbuch.js" defer></script>
@@ -64,7 +44,7 @@ if (location.protocol !== "file:") {
   <div class="leiste__innen">
     <a class="leiste__marke" href="index.html#oben">Aleks Paramonov</a>
     <a class="leiste__zurueck" href="index.html#agenten"><span aria-hidden="true">←</span> <span class="leiste__lang">Alle </span>Projekte</a>
-    <p class="leiste__projekt"><b>7</b> <span>Agenten-Orchestrierung</span></p>
+    <p class="leiste__projekt"><b>8</b> <span>KI-Leitstand</span></p>
     <a class="leiste__weiter" href="proteinvergleich.html" aria-label="Weiter: Proteinvergleich">Weiter<span class="leiste__lang">: Proteinvergleich</span> <span aria-hidden="true">→</span></a>
     <a class="leiste__kontakt" href="index.html#kontakt">Kontakt</a>
     <a class="leiste__pdf" href="assets/Aleks_Paramonov_Lebenslauf.pdf" target="_blank" rel="noopener">Lebenslauf<span class="leiste__lang"> (PDF)</span></a>
@@ -77,12 +57,12 @@ if (location.protocol !== "file:") {
 <article class="projekt" id="agenten" aria-labelledby="agenten-titel">
 
   <header class="projekt__kopf blatt">
-    <p class="kapitelzeile"><span>Projekt 7&nbsp;von 9<span class="kapitelzeile__name"><span class="kapitelzeile__trenner">&nbsp;· </span>Aleks&nbsp;Paramonov</span></span></p>
-    <p class="projekt__nr" aria-hidden="true">7</p>
+    <p class="kapitelzeile"><span>Projekt 8&nbsp;von 10<span class="kapitelzeile__name"><span class="kapitelzeile__trenner">&nbsp;· </span>Aleks&nbsp;Paramonov</span></span></p>
+    <p class="projekt__nr" aria-hidden="true">8</p>
     <div class="projekt__titelfeld">
-      <h1 class="projekt__titel" id="agenten-titel">Agenten-Orchestrierung</h1>
+      <h1 class="projekt__titel" id="agenten-titel">KI-Leitstand</h1>
     </div>
-    <p class="projekt__kurz">Abläufe mit KI-Agenten für meine Projekte, zu mir kommt nur, was mich braucht</p>
+    <p class="projekt__kurz">Tägliche Abläufe mit KI-Agenten, zu mir kommt nur, was eine Entscheidung braucht</p>
     <p class="projekt__tor">
       <span class="stand stand--pille stand--bau">in Arbeit</span>
     </p>
@@ -92,64 +72,65 @@ if (location.protocol !== "file:") {
         <dt>Status</dt>
         <dd>
           <ul class="standliste">
-            <li class="stand--bau">Ziel ist eine Zentrale, mit der ich spreche und die alle Aufgaben verteilt.</li>
-            <li class="stand--bau">Bisher sind es einzelne Abläufe je Projekt, die ich im Chat mit Codex und Claude steuere, meist per Diktat.</li>
+            <li class="stand--bau">Seit 01.12.2026 läuft der Leitstand mit Morgen- und Abendrunde für vier Projekte.</li>
+            <li class="stand--bau">Die Runden laufen, solange mein Rechner und die Claude-App an sind.</li>
+            <li class="stand--bau">Ziel ist eine Zentrale, die alle Aufgaben verteilt.</li>
           </ul>
         </dd>
       </div>
       <div><dt>Zeitraum</dt><dd>seit 09/2026</dd></div>
       <div><dt>Online</dt><dd>nicht öffentlich</dd></div>
       <div><dt>Mein Anteil</dt><dd>Allein aufgebaut und gesteuert, umgesetzt mit Coding-Agenten. Paperclip, die Plattform des ersten Versuchs, ist freie Software, die andere entwickelt haben.</dd></div>
+      <div class="steckbrief__stack"><dt>Stack</dt><dd><ul class="stackliste">
+          <li>Claude Code</li>
+          <li>Codex</li>
+          <li>Geplante Aufgaben</li>
+          <li>Subagenten</li>
+          <li>Prüfskripte</li>
+          <li>Pull Requests</li>
+        </ul></dd></div>
     </dl>
 
-    <figure class="abzug abzug--buehne">
-      <div class="abzug__flaeche">
-        <div class="abzug__rahmen">
-          <p class="abzug__kopf"><span>Cockpit</span></p>
-          <a class="abzug__bild" href="assets/agenten/aufgaben-afuku.webp" data-lupe>
-            <img src="assets/agenten/aufgaben-afuku-900.webp" srcset="assets/agenten/aufgaben-afuku-900.webp 900w, assets/agenten/aufgaben-afuku.webp 1800w" sizes="(min-width: 1024px) 1100px, 94vw" width="1800" height="835" loading="eager" fetchpriority="high" decoding="async" alt="Board mit den Spalten Wartet, Läuft, Zur Prüfung, Blockiert und Erledigt. Der Filter Afuku ist gewählt. In den Spalten liegen sieben Aufgabenkarten mit Titel und zuständiger Rolle.">
-          </a>
-        </div>
-      </div>
-      <figcaption><b>7.1</b> Vorgeschichte: der Versuch mit 35&nbsp;Rollen. Das Aufgaben-Board, gefiltert auf Afuku, Datenstand 29.09.2026, am 12.11.2026 neu angezeigt. Daher stehen dort Angaben wie „vor 45&nbsp;Tagen“.</figcaption>
-    </figure>
+    <div class="zettel leitstand__tag">
+      <p class="zettel__titel">So läuft ein Tag, geplant</p>
+      <ul>
+        <li><b>ca. 7:45</b> Morgenrunde: höchstens fünf Fragen aufs Handy</li>
+        <li><b>8:00</b> To-do-Liste für den Tag und eine Anleitung zur KI-Nutzung für eine weitere eigene Website</li>
+        <li><b>9:00</b> Anfragen an den Support von Zodiacally prüfen, alle zwei Tage ein Artikel für Zodiacally</li>
+        <li><b>10:00</b> Folge für den Kanal Zodiacally</li>
+        <li><b>ca. 18:30</b> Abendrunde: höchstens drei Fragen</li>
+      </ul>
+      <p class="zettel__fuss">Die Abläufe starten nur, wenn mein Rechner an ist. War er zur geplanten Zeit aus, laufen sie nach, sobald er wieder an ist.</p>
+    </div>
   </header>
 
   <div class="einstieg blatt">
     <div class="einstieg__tut">
       <h2 class="rubrik">Was es tut</h2>
-      <p>Die Abläufe melden sich per Telegram bei Fehlern oder mit einer Vorschau. Beiträge für Reddit und Facebook kommen als fertiges Paket aufs Handy, und ich veröffentliche sie selbst. Weitere tägliche Routinen beantworten Support-Mails und schicken mir morgens eine To-do-Liste. Wenn es nichts Neues gibt, bleiben sie still. Auch die Folgen meiner YouTube-Kanäle entstehen in solchen Abläufen.</p>
+      <p>An jedem Tag, an dem mein Rechner an ist, läuft morgens und abends eine Runde. Sie liest den Stand von vier Projekten und die Berichte der Abläufe, die allein arbeiten. Morgens stellt sie mir höchstens fünf Fragen aufs Handy, abends höchstens drei, jede mit einer Empfehlung. Ein Ja gibt die Runde an den Agenten des Projekts weiter. Daneben laufen feste Abläufe: jeden Morgen eine To-do-Liste und die Prüfung der Anfragen an den Support von Zodiacally, alle zwei Tage ein Artikel für Zodiacally. Auch die Folgen des Kanals Zodiacally entstehen so.</p>
     </div>
-    <figure class="abzug agenten__team">
-      <div class="abzug__flaeche">
-        <div class="abzug__rahmen">
-          <p class="abzug__kopf"><span>Cockpit</span></p>
-          <a class="abzug__bild" href="assets/agenten/team-gesamt.webp" data-lupe>
-            <img src="assets/agenten/team-gesamt-900.webp" srcset="assets/agenten/team-gesamt-900.webp 548w, assets/agenten/team-gesamt.webp 1097w" sizes="(min-width: 1280px) 280px, (min-width: 1024px) 26vw, (min-width: 700px) 32vw, 52vw" width="1097" height="1800" loading="lazy" decoding="async" alt="Hohes Organigramm: oben der Portfolioleiter, darunter die Projektleitungen mit ihren Fachrollen. Jede Rolle trägt ein Statusetikett.">
-          </a>
-        </div>
-      </div>
-      <figcaption><b>7.2</b> Vorgeschichte: der Versuch mit 35&nbsp;Rollen. Alle Rollen in einem Bild, Datenstand 29.09.2026. Vier Aufgabenzeilen sind abgedeckt.</figcaption>
-    </figure>
   </div>
 
   <section class="punkte" aria-labelledby="agenten-punkte">
-    <h2 class="punkte__titel blatt" id="agenten-punkte"><span>Was ich daraus gelernt habe</span></h2>
-    <div class="blatt">
-      <p class="punkte__leitsatz">Prüfen gehört in feste Skripte, nicht in weitere Agenten.</p>
-    </div>
+    <h2 class="punkte__titel blatt" id="agenten-punkte"><span>Was daran schwierig war</span></h2>
     <div class="punkte--kurz blatt">
       <div class="punkt" id="agenten-punkt-1">
-        <h3><span class="punkt__nr" aria-hidden="true">1</span>35&nbsp;Rollen waren zu viel Struktur</h3>
+        <h3><span class="punkt__nr" aria-hidden="true">1</span>Klare Regeln, was Agenten allein dürfen</h3>
         <div class="punkt__text">
-          <p>Im September 2026 habe ich 35&nbsp;KI-Agenten-Rollen für acht Projekte angelegt. Am 05.10.2026 habe ich den Versuch angehalten: Rund 200&nbsp;von 286&nbsp;Aufgaben waren Prüfen, Planen und Weiterleiten.</p>
-          <p class="wort"><b>Agenten-Rolle</b> Eine schriftliche Vorgabe mit Aufgabe und Regeln, nach der eine KI arbeitet.</p>
+          <p>Ohne Rückfrage dürfen Agenten lesen, recherchieren, Entwürfe und neuen Code getrennt vom fertigen Stand anlegen, Tests laufen lassen und Pull Requests mit Vorschau öffnen, aber nichts selbst übernehmen. Veröffentlichen, Löschen, alles mit Geld und Änderungen an Konten gehen nur mit meinem Ja. Antworte ich nicht, gilt das als „noch nicht“. Ausnahme sind feste Abläufe, die laut ihrem Auftrag selbst veröffentlichen dürfen.</p>
+          <p class="wort"><b>Pull Request</b> Ein Vorschlag für neuen Code, den man vor der Übernahme ansieht und ausprobiert.</p>
         </div>
       </div>
       <div class="punkt" id="agenten-punkt-2">
-        <h3><span class="punkt__nr" aria-hidden="true">2</span>Danach kleiner: feste Abläufe, Prüfskripte entscheiden</h3>
+        <h3><span class="punkt__nr" aria-hidden="true">2</span>Was live geht, prüft am Ende ein Skript</h3>
         <div class="punkt__text">
-          <p>Danach lief für Zodiacally ab dem 09.10.2026 ein kleinerer Aufbau: feste Abläufe in der Cloud schreiben Artikel und X-Posts, Prüfskripte entscheiden, was live geht. Den Artikel-Teil habe ich am 30.10.2026 wieder pausiert.</p>
+          <p>Ein Ablauf schreibt jeden Morgen eine Anleitung zur KI-Nutzung für eine weitere eigene Website. Ein zweiter Agent, der den Entwurf nicht mitgeschrieben hat, öffnet jede Quelle selbst noch einmal. Danach muss ein Prüfskript den Entwurf als gültig melden. Beim Proteinvergleich prüft eine geplante Aufgabe alle drei Tage die Preise der Shops, die der tägliche Preislauf nicht lesen kann. Veröffentlicht wird nur, wenn die Datenprüfung fehlerfrei ist und kein Preis unter 40&nbsp;oder über 250&nbsp;Prozent des alten liegt.</p>
+        </div>
+      </div>
+      <div class="punkt" id="agenten-punkt-3">
+        <h3><span class="punkt__nr" aria-hidden="true">3</span>Erst zu groß, dann klein</h3>
+        <div class="punkt__text">
+          <p>Im September 2026 habe ich 35&nbsp;KI-Agenten-Rollen für acht Projekte angelegt. Am 05.10.2026 habe ich den Versuch angehalten: Rund 200&nbsp;von 286&nbsp;Aufgaben waren Prüfen, Planen und Weiterleiten. Seitdem gilt: Ob etwas live geht, entscheidet am Ende ein festes Skript, nicht ein weiterer Agent.</p>
         </div>
       </div>
     </div>
@@ -158,14 +139,14 @@ if (location.protocol !== "file:") {
   <div class="projekt__ende blatt">
     <div class="technik">
       <h2 class="rubrik">Technik</h2>
-      <p>Codex und Claude, geplante Abläufe in der Cloud und auf meinem Rechner, Prüfskripte, Telegram. Im ersten Versuch: Paperclip (freie Software) und ein Cockpit mit Node.js</p>
+      <p>Claude Code und Codex, geplante Aufgaben auf meinem Rechner, Subagenten, Prüfskripte, Git-Zweige mit Pull Request und Vorschau. Im ersten Versuch: Paperclip (freie Software) und ein Cockpit mit Node.js</p>
     </div>
   </div>
 
   <nav class="fall-ende blatt" aria-label="Weiter">
-    <p class="fall-ende__kapitel">Weiter: Projekt 8&nbsp;von 9</p>
+    <p class="fall-ende__kapitel">Weiter: Projekt 9&nbsp;von 10</p>
     <a class="fall-ende__naechstes" href="proteinvergleich.html">
-      <span class="fall-ende__ziffer" aria-hidden="true">8</span>
+      <span class="fall-ende__ziffer" aria-hidden="true">9</span>
       <span class="fall-ende__name">Proteinvergleich</span>
       <span class="fall-ende__kurz">Preisvergleich für Proteinpulver</span>
       <img class="fall-ende__bild" src="assets/projekte/proteinvergleich-900.webp" alt="" width="900" height="563" loading="lazy">
@@ -179,7 +160,7 @@ if (location.protocol !== "file:") {
 </main>
 
 <footer class="fuss blatt">
-  <p>Aleks Paramonov, Hamburg. Stand November 2026.</p>
+  <p>Aleks Paramonov, Hamburg. Stand Dezember 2026.</p>
   <p class="fuss__links"><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a> <a href="#inhalt">Nach oben</a></p>
 </footer>
 
