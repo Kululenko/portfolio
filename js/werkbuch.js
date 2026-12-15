@@ -853,7 +853,7 @@
       programm().then(function () {
         return window.ElevenLabsClient.Conversation.startSession({
           agentId: agent,
-          connectionType: "websocket",
+          connectionType: "webrtc",   // seit 15.12.2026: WebSocket schickte auf dem Handy keinen Mikrofon-Ton
           libsampleratePath: new URL(ordner + "libsamplerate.worklet.js", document.baseURI).href,
           clientTools: {
             zeige_auf_seite: function (p) {
