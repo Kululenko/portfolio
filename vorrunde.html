@@ -95,7 +95,7 @@ if (location.protocol !== "file:") {
           <ul class="standliste">
             <li class="stand--test">Prototyp mit erfundenen Demo-Bewerbungen.</li>
             <li class="stand--test">Morgenmail, Weitergabe und Eingang sind gebaut und werden bei der Einrichtung mit den Konten des Teams verbunden.</li>
-            <li class="stand--test">Die offene Demo führt in die Rangliste mit erfundenen Bewerbungen. Dort erklärt eine KI per Sprache, wie bewertet wird.</li>
+            <li class="stand--test">Die offene Demo führt in die Rangliste mit erfundenen Bewerbungen. Dort erklärt eine KI per Sprache, wie bewertet wird. Mit Testdaten kann man sich selbst bewerben und das Kurzgespräch führen.</li>
           </ul>
         </dd>
       </div>
@@ -225,7 +225,7 @@ if (location.protocol !== "file:") {
           <li>Zeitpläne auf Vercel für Morgenmail und Löschfrist</li>
         </ol>
         <p>Die Anbindungen sind im Code der App gebaut. Nach jeder Bewertung, jedem Kurzgespräch und jeder Entscheidung schickt Vorrunde den ganzen Stand per Webhook an n8n, Make, Zapier oder ein anderes System, signiert mit HMAC-SHA256. Bewerbungen aus einem Jobportal kann ein Ablauf in n8n über POST /api/eingang anmelden. Er bekommt einen persönlichen Link zurück, verschlüsselt mit AES-256-GCM und 30&nbsp;Tage gültig.</p>
-        <p>Jede Bewerbung wird nach einer einstellbaren Frist ab Eingang automatisch gelöscht, Standard sind 180&nbsp;Tage, auch das Gespräch bei ElevenLabs. Tagesgrenzen für Bewerbungen und Gesprächsstarts zählt die Datenbank, und jedes Kurzgespräch endet nach acht Minuten.</p>
+        <p>Jede Bewerbung wird nach einer einstellbaren Frist ab Eingang automatisch gelöscht, Standard sind 180&nbsp;Tage, auch das Gespräch bei ElevenLabs. Tagesgrenzen für Bewerbungen und Gesprächsstarts zählt die Datenbank, und jedes Kurzgespräch endet spätestens nach fünfzehn Minuten.</p>
       </details>
     </div>
   </div>
