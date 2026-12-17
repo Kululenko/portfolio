@@ -90,6 +90,15 @@
   src: local("Georgia");
   size-adjust: 97.5%; ascent-override: 77%; descent-override: 28%; line-gap-override: 0%;
 }
+/* Runde 15 (17.12.2026): Der Kopfsatz ist seit Runde 14 laenger ("Jetzt suche ich eine Festanstellung in einem Team.").
+   Mit 97,5 % brach er bei 768 px in acht statt neun Zeilen, bis Newsreader geladen war (Knoepfe und Fakten rutschten
+   um 32 px, CLS bis 0,012). 97,75 % passt bei 768 px, bricht dafuer bei 360 px anders. Deshalb gilt 97,75 % nur
+   zwischen 700 und 876 px (Regel bei .kopf__satz); in diesem Bereich weicht keine gemessene Breite ab. */
+@font-face {
+  font-family: "Kopfsatz Ersatz Mitte";
+  src: local("Georgia");
+  size-adjust: 97.75%; ascent-override: 77%; descent-override: 28%; line-gap-override: 0%;
+}
 @font-face {
   font-family: "Text Ersatz B";
   src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("Noto Serif");
@@ -405,6 +414,9 @@ a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 
 
 .kopf__satz { font-family: "Newsreader", "Kopfsatz Ersatz", "Text Ersatz B", Georgia, "Times New Roman", serif;
   font-size: 1.125rem; line-height: 1.3; font-weight: 500; margin-top: 16px; text-wrap: pretty; }
+@media (min-width: 700px) and (max-width: 876px) {
+  .kopf__satz { font-family: "Newsreader", "Kopfsatz Ersatz Mitte", "Text Ersatz B", Georgia, "Times New Roman", serif; }
+}
 
 .kopf__fakten {
   display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px;

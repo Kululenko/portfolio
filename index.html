@@ -506,7 +506,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
 #arbeitsweise { margin-top: 48px; padding-block: 32px 36px; }
 #arbeitsweise a { text-decoration-color: var(--tinte); }
 #arbeitsweise .leitsatz { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-items: end; }
-#arbeitsweise .leitsatz span { font-size: 7.6cqi; }
+#arbeitsweise .leitsatz span { font-size: 6.4cqi; }
 #arbeitsweise .leitsatz span:nth-child(1) { grid-column: 1; grid-row: 1; align-self: end; padding-right: 2.4cqi; }
 #arbeitsweise .leitsatz span:nth-child(2) { grid-column: 1; grid-row: 2; padding-right: 2.4cqi; align-self: start; margin-top: .9cqi; }
 #arbeitsweise .leitsatz span:nth-child(3) { grid-column: 2; grid-row: 1; align-self: end; }
@@ -721,27 +721,27 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
   <div class="kopf__rolle">
     <p class="kopf__beruf">AI Developer</p>
     <p class="kopf__ort">Hamburg</p>
-    <p class="kopf__zusatz">Softwareentwicklung mit KI-Coding-Agenten (Claude Code, Codex)</p>
+    <p class="kopf__zusatz">KI-Automatisierung und Softwareentwicklung</p>
   </div>
 
   <figure class="kopf__portrait">
     <img src="assets/kopf/portrait.webp" width="435" height="580" alt="Porträt von Aleks Paramonov: dunkles Sakko, weißes Hemd, im Hintergrund ein Regal und eine Schreibtischlampe" fetchpriority="high">
   </figure>
 
-  <p class="kopf__satz">Ich baue Web-Anwendungen, Apps und KI-Funktionen und automatisiere Abläufe mit KI und n8n. Dazu gehören ein Lead-Briefing in n8n, das jede neue Anfrage mit der Website der Firma anreichert, eine Rechenengine für Planetenpositionen und ein Empfehlungssystem für eine Event-App.</p>
+  <p class="kopf__satz">Ich baue Web-Anwendungen, Apps und KI-Funktionen und automatisiere Abläufe mit KI und n8n. Dazu gehören ein Lead-Briefing in n8n, das jede neue Anfrage mit der Website der Firma anreichert, eine Rechenengine für Planetenpositionen und ein Empfehlungssystem für eine Event-App. Jetzt suche ich eine Festanstellung in einem Team.</p>
 
   <p class="kopf__knoepfe">
     <a class="knopf knopf--haupt" href="#projekte">Projekte ansehen</a>
     <a class="knopf" href="assets/Aleks_Paramonov_Lebenslauf.pdf" target="_blank" rel="noopener">Lebenslauf als PDF (2&nbsp;Seiten)</a>
     <button type="button" class="knopf assistent-auf" data-assistent-auf aria-haspopup="dialog">Sprach-Assistent fragen</button>
     <a class="kopf__link" href="mailto:alex.pmail1110@gmail.com?subject=AI%20Developer%2C%20Aleks%20Paramonov">E-Mail schreiben</a>
-    <a class="kopf__link" href="https://github.com/Kululenko/zodiacally-ephemeris" rel="noopener">Code der Rechenengine (GitHub)</a>
+    <a class="kopf__link" href="https://vorrunde-demo.vercel.app/?demo=gast" target="_blank" rel="noopener">Demo von Vorrunde öffnen</a>
   </p>
 
   <dl class="kopf__fakten">
     <div><dt>Verfügbar</dt><dd>ab sofort, Vollzeit oder Teilzeit</dd></div>
     <div><dt>Arbeitsort</dt><dd>Hamburg vor Ort, hybrid oder remote</dd></div>
-    <div><dt>Erfahrung</dt><dd>Software seit 2022, eigene Produkte seit 2025</dd></div>
+    <div><dt>Erfahrung</dt><dd>Software seit 2022, selbstständig seit 2025</dd></div>
     <div><dt>Arbeits&shy;erlaubnis</dt><dd>unbefristet</dd></div>
     <div><dt>Sprachen</dt><dd>Deutsch, Russisch, Ukrainisch (Muttersprachen), Englisch B2</dd></div>
   </dl>
@@ -771,176 +771,89 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
 <section class="projekte" id="projekte" aria-labelledby="projekte-titel">
   <div class="blatt projekte__kopf">
     <h2 class="projekte__titel" id="projekte-titel">Projekte</h2>
-    <p class="projekte__vorspann">Zehn Projekte aus den Jahren 2025 und 2026, alle mit Coding-Agenten gebaut, acht davon allein.</p>
+    <p class="projekte__vorspann">Zehn Projekte aus den Jahren 2025 und 2026, alle mit Coding-Agenten gebaut. Drei davon machen Umsatz, der Geschenkideengenerator steht bei Google auf Platz 1.</p>
   </div>
 
-  <article class="karte karte--gross blatt" id="vorrunde" aria-labelledby="vorrunde-karte">
+  <article class="karte karte--gross blatt" id="outava" aria-labelledby="outava-karte">
     <figure class="abzug karte__bild galerie" data-galerie>
       <div class="abzug__flaeche">
         <div class="abzug__rahmen">
-          <div class="galerie__band" tabindex="0" role="group" aria-label="4 Bilder zu Vorrunde, seitlich blättern">
-            <div class="galerie__bild" data-name="Vorrunde, Rangliste">
-              <p class="abzug__kopf"><span>Vorrunde, lokale Fassung</span><span>Rangliste mit erfundenen Demo-Bewerbungen</span></p>
-              <div class="galerie__flaeche galerie__flaeche--hell">
-                <a class="abzug__bild" href="vorrunde.html" tabindex="-1" aria-hidden="true">
-                  <img src="assets/projekte/vorrunde-900.webp"
-                       srcset="assets/projekte/vorrunde-900.webp 900w, assets/projekte/vorrunde.webp 1800w"
-                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
-                       width="1800" height="1125" loading="lazy" decoding="async"
-                       alt="Tabelle mit Platz, Bewerbung, sechs Balken für die Punkte je Frage, Gesamtpunkten und Stand. Drei Bewerbungen mit 96, 88 und 79 von 100 Punkten stehen über einem gelben Balken mit der Aufschrift „Bis hier einladen: 3 Gespräche“.">
+          <div class="galerie__band" tabindex="0" role="group" aria-label="3 Bilder zu Outava, seitlich blättern">
+            <div class="galerie__bild" data-name="Outava, Kartenstapel">
+              <p class="abzug__kopf"><span>App, Bilder aus dem Testlauf</span><span>KI-Symbolbilder</span></p>
+              <div class="galerie__flaeche galerie__flaeche--frei">
+                <a class="abzug__bild" href="outava.html" tabindex="-1" aria-hidden="true">
+                  <span class="karte__paar">
+                    <img src="assets/outava/stapel-900.webp"
+                         width="416" height="900" loading="lazy" decoding="async"
+                         alt="Eine große Veranstaltungskarte mit dem Foto eines gedeckten Restauranttischs, darunter Titel, Stadtteil, Uhrzeit und Preis.">
+                    <img src="assets/outava/start-900.webp"
+                         width="416" height="900" loading="lazy" decoding="async"
+                         alt="App-Startseite „Heute in Hamburg“ mit einem Kasten „Stapel starten“, einem Suchfeld, Schnellfiltern wie Heute und Wochenende und einer großen Veranstaltungskarte.">
+                  </span>
                 </a>
               </div>
             </div>
-            <div class="galerie__bild" data-name="Vorrunde, Einzelansicht">
-              <p class="abzug__kopf"><span>Einzelansicht</span><span>Testbewerbung mit erfundenen Antworten</span></p>
+            <div class="galerie__bild" data-name="Outava, Wischgesten">
+              <p class="abzug__kopf"><span>Erklärvideo, Entwurf</span><span>KI-Symbolbilder</span></p>
               <div class="galerie__flaeche galerie__flaeche--hell">
-                <a class="abzug__bild" href="vorrunde.html" tabindex="-1" aria-hidden="true">
-                  <img src="assets/vorrunde/bewertung-900.webp"
-                       srcset="assets/vorrunde/bewertung-900.webp 900w, assets/vorrunde/bewertung.webp 1800w"
-                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
-                       width="1800" height="1158" loading="lazy" decoding="async"
-                       alt="Kopf einer Bewerbung mit Name, Beruf und 88 von 100 Punkten, Platz 2 von 10. Darunter die Antwort zu „Dein Projekt“ mit einer gelb markierten Stelle und einer grauen Begründung, rechts ein Kasten mit den Knöpfen Einladen, Warteliste und Absagen.">
-                </a>
+                <div class="clip" style="--ar: 1280 / 720">
+                  <img class="clip__poster" src="assets/outava/wischen-poster.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+                  <video muted playsinline loop preload="none" width="1280" height="720" aria-label="Video mit einem Handy-Rahmen, in dem Karten mit Veranstaltungen nacheinander nach links, nach rechts und nach oben gewischt werden. Daneben stehen kurze Erklärtexte.">
+                    <source src="assets/outava/wischen-720.mp4" type="video/mp4">
+                  </video>
+                  <noscript><a class="clip__knopf" href="assets/outava/wischen-720.mp4">Video öffnen</a></noscript>
+                </div>
               </div>
             </div>
-            <div class="galerie__bild" data-name="Vorrunde, Einweisung">
-              <p class="abzug__kopf"><span>Einweisung per Sprache</span><span>nachgestellt, ohne Gespräch</span></p>
+            <div class="galerie__bild" data-name="Outava, erster Start">
+              <p class="abzug__kopf"><span>Android-Emulator</span><span>Testlauf, 22.10.2026</span></p>
               <div class="galerie__flaeche galerie__flaeche--hell">
-                <a class="abzug__bild" href="vorrunde.html" tabindex="-1" aria-hidden="true">
-                  <img src="assets/vorrunde/einweisung-900.webp"
-                       srcset="assets/vorrunde/einweisung-900.webp 900w, assets/vorrunde/einweisung.webp 1800w"
-                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
-                       width="1800" height="1125" loading="lazy" decoding="async"
-                       alt="Rangliste mit dem gelben Balken „Bis hier einladen: 3 Gespräche“, schwarz eingerahmt, darüber das Schild „Darüber spricht die KI gerade“. Unten rechts ein Kasten „Die KI hört dir zu“ mit einer Stimmwelle und dem Knopf „Einweisung beenden“.">
-                </a>
-              </div>
-            </div>
-            <div class="galerie__bild" data-name="Vorrunde, Morgenmail">
-              <p class="abzug__kopf"><span>Morgenmail</span><span>Vorschau, noch nicht verschickt</span></p>
-              <div class="galerie__flaeche galerie__flaeche--hell">
-                <a class="abzug__bild" href="vorrunde.html" tabindex="-1" aria-hidden="true">
-                  <img src="assets/vorrunde/morgenmail-900.webp"
-                       srcset="assets/vorrunde/morgenmail-900.webp 744w, assets/vorrunde/morgenmail.webp 1224w"
-                       sizes="(min-width: 1024px) 24vw, (min-width: 700px) 22vw, 50vw"
-                       width="1224" height="1480" loading="lazy" decoding="async"
-                       alt="E-Mail mit dem Betreff „Vorrunde: 1 neue Bewerbung · 1 Vorschlag wartet auf dich“. Darin „Guten Morgen.“, der Abschnitt „Vorschläge fürs Gespräch“ mit einer Bewerbung auf Platz 2 mit 88 Punkten und der Knopf „Zur Rangliste“.">
+                <a class="abzug__bild" href="outava.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/outava/einwilligung-wahl-900.webp"
+                       srcset="assets/outava/einwilligung-wahl-900.webp 900w, assets/outava/einwilligung-wahl.webp 1080w"
+                       sizes="(min-width: 700px) 30vw, 60vw"
+                       width="1080" height="1006" loading="lazy" decoding="async"
+                       alt="Einwilligungsseite mit zwei Optionen. Die Option „Ohne Produktanalyse fortfahren“ ist markiert, darunter liegen der Link zu den Datenschutzhinweisen und der Knopf „Outava starten“.">
                 </a>
               </div>
             </div>
           </div>
           <p class="galerie__leiste" hidden>
-            <button class="galerie__knopf" type="button" data-richtung="-1" aria-label="Zurück, voriges Bild zu Vorrunde"><span aria-hidden="true">←</span> Zurück</button>
-            <span class="galerie__zahl" aria-live="polite">1 / 4</span>
-            <button class="galerie__knopf" type="button" data-richtung="1" aria-label="Weiter, nächstes Bild zu Vorrunde">Weiter <span aria-hidden="true">→</span></button>
+            <button class="galerie__knopf" type="button" data-richtung="-1" aria-label="Zurück, voriges Bild zu Outava"><span aria-hidden="true">←</span> Zurück</button>
+            <span class="galerie__zahl" aria-live="polite">1 / 3</span>
+            <button class="galerie__knopf" type="button" data-richtung="1" aria-label="Weiter, nächstes Bild zu Outava">Weiter <span aria-hidden="true">→</span></button>
           </p>
         </div>
       </div>
     </figure>
     <div class="karte__text">
       <p class="karte__nr" aria-hidden="true">1</p>
-      <h3 class="karte__titel" id="vorrunde-karte"><a href="vorrunde.html">Vorrunde</a></h3>
-      <p class="karte__kurz">Vorauswahl von Bewerbungen mit KI-Bewertung nach festem Raster und zwei Sprach-Agenten</p>
-      <p class="karte__stand"><span class="stand stand--test">Arbeitsprobe, Demo online</span> <span>· seit 12/2026</span></p>
+      <h3 class="karte__titel" id="outava-karte"><a href="outava.html">Outava</a></h3>
+      <p class="karte__kurz">Event-App für Hamburg mit Kartenstapel, Suche und KI-Guide</p>
+      <p class="karte__stand"><span class="stand stand--test">Kundenauftrag, Testversion</span> <span>· 05/2026 bis 10/2026</span></p>
       <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
         <ul>
-          <li>Next.js</li>
+          <li>Flutter/Dart</li>
+          <li>Supabase</li>
           <li>TypeScript</li>
-          <li>Supabase</li>
-          <li>Claude API</li>
-          <li>ElevenLabs</li>
-          <li>Webhooks</li>
-          <li>Vercel</li>
+          <li>Python</li>
+          <li>GitHub Actions</li>
+          <li>Gemma&nbsp;4 (Scaleway)</li>
         </ul>
       </div>
       <ul class="karte__punkte">
-        <li>KI-Bewertung nach festem Raster, jeder Punkt mit einem wörtlichen Zitat, das der Code gegen den Originaltext prüft</li>
-        <li>Anbindungen im Code gebaut: Webhook nach jeder Bewertung und Entscheidung, signiert mit HMAC-SHA256, und Eingang per API</li>
-        <li>Die KI schlägt nur vor, ein Mensch entscheidet im Dashboard</li>
+        <li>Empfehlungssystem von Grund auf: 0&nbsp;bis 100&nbsp;Punkte je Veranstaltung aus Interessen, Zeitpunkt, Nachfrage, Trend und vollständigen Angaben</li>
+        <li>KI-Guide: Das Sprachmodell füllt nur ein festes Schema aus, die Vorschläge ordnet der Server</li>
       </ul>
+      <p class="karte__anteil">Freiberuflich im Auftrag eines Gründers gebaut. Mein Teil: die gesamte Technik.</p>
       <p class="karte__knoepfe">
-        <a class="knopf knopf--klein" href="vorrunde.html">Details und Technik<span class="unsichtbar">: Vorrunde</span></a>
-        <a class="knopf knopf--klein" href="https://vorrunde-demo.vercel.app/?demo=gast" target="_blank" rel="noopener">Demo ausprobieren<span class="unsichtbar">: Rangliste von Vorrunde</span></a>
+        <a class="knopf knopf--klein" href="outava.html">Details und Technik<span class="unsichtbar">: Outava</span></a>
       </p>
     </div>
   </article>
 
-  <article class="karte karte--gross karte--bild-rechts blatt" id="lead-briefing" aria-labelledby="lead-briefing-karte">
-    <figure class="abzug karte__bild galerie" data-galerie>
-      <div class="abzug__flaeche">
-        <div class="abzug__rahmen">
-          <div class="galerie__band" tabindex="0" role="group" aria-label="3 Bilder zu Lead-Briefing mit n8n, seitlich blättern">
-            <div class="galerie__bild" data-name="Lead-Briefing, KI und Prüfung">
-              <p class="abzug__kopf"><span>n8n</span><span>Workflow Anreicherung</span></p>
-              <div class="galerie__flaeche galerie__flaeche--hell">
-                <a class="abzug__bild" href="lead-briefing.html" tabindex="-1" aria-hidden="true">
-                  <img src="assets/projekte/lead-briefing-900.webp"
-                       srcset="assets/projekte/lead-briefing-900.webp 900w, assets/projekte/lead-briefing.webp 1220w"
-                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
-                       width="1220" height="763" loading="lazy" decoding="async"
-                       alt="Ausschnitt aus einer Arbeitsfläche in n8n mit zwei farbigen Abschnitten: 3 KI liest in ein festes Formular, mit den Knoten Texte sammeln, KI-Auftrag und KI liest Seiten, und 4 Nachprüfen und einstufen (Code, keine KI), mit den Knoten Nachprüfen und Einstufen.">
-                </a>
-              </div>
-            </div>
-            <div class="galerie__bild" data-name="Lead-Briefing, Speichern und ans CRM">
-              <p class="abzug__kopf"><span>n8n</span><span>Speichern und ans CRM</span></p>
-              <div class="galerie__flaeche galerie__flaeche--hell">
-                <a class="abzug__bild" href="lead-briefing.html" tabindex="-1" aria-hidden="true">
-                  <img src="assets/lead-briefing/crm-900.webp"
-                       srcset="assets/lead-briefing/crm-900.webp 900w, assets/lead-briefing/crm.webp 1005w"
-                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
-                       width="1005" height="628" loading="lazy" decoding="async"
-                       alt="Ausschnitt aus n8n, Abschnitt 5 Speichern und ans CRM: die Weiche CRM verbunden?, danach CRM-Texte bauen und drei Knoten zu HubSpot: Kontakt, Notiz mit Briefing und Aufgabe für den Vertrieb. Ohne CRM geht es zu Fertig.">
-                </a>
-              </div>
-            </div>
-            <div class="galerie__bild" data-name="Lead-Briefing, Website lesen">
-              <p class="abzug__kopf"><span>n8n</span><span>Website lesen</span></p>
-              <div class="galerie__flaeche galerie__flaeche--hell">
-                <a class="abzug__bild" href="lead-briefing.html" tabindex="-1" aria-hidden="true">
-                  <img src="assets/lead-briefing/website-lesen-900.webp"
-                       srcset="assets/lead-briefing/website-lesen-900.webp 900w, assets/lead-briefing/website-lesen.webp 1154w"
-                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
-                       width="1154" height="721" loading="lazy" decoding="async"
-                       alt="Ausschnitt aus n8n, Abschnitt 2 Website lesen, mit dem Text des Abschnitts und den Knoten Startadressen, Startseite laden, Seiten auswählen, Startseite erreichbar?, Ziele aufteilen und Unterseiten laden.">
-                </a>
-              </div>
-            </div>
-          </div>
-          <p class="galerie__leiste" hidden>
-            <button class="galerie__knopf" type="button" data-richtung="-1" aria-label="Zurück, voriges Bild zu Lead-Briefing mit n8n"><span aria-hidden="true">←</span> Zurück</button>
-            <span class="galerie__zahl" aria-live="polite">1 / 3</span>
-            <button class="galerie__knopf" type="button" data-richtung="1" aria-label="Weiter, nächstes Bild zu Lead-Briefing mit n8n">Weiter <span aria-hidden="true">→</span></button>
-          </p>
-        </div>
-      </div>
-    </figure>
-    <div class="karte__text">
-      <p class="karte__nr" aria-hidden="true">2</p>
-      <h3 class="karte__titel" id="lead-briefing-karte"><a href="lead-briefing.html">Lead-Briefing mit n8n</a></h3>
-      <p class="karte__kurz">Ablauf in n8n, der zu jeder neuen Anfrage ein geprüftes Briefing für den Vertrieb baut</p>
-      <p class="karte__stand"><span class="stand stand--test">Arbeitsprobe, läuft im eigenen n8n</span> <span>· seit 11/2026</span></p>
-      <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
-        <ul>
-          <li>n8n</li>
-          <li>JavaScript</li>
-          <li>Supabase</li>
-          <li>OpenAI API</li>
-          <li>Webhooks</li>
-          <li>HubSpot API</li>
-        </ul>
-      </div>
-      <ul class="karte__punkte">
-        <li>Die KI füllt ein festes Formular, Programmcode prüft jede Angabe gegen die gelesene Website und streicht, was dort nicht steht</li>
-        <li>Einstufung A, B oder C nach festen Regeln im Code, Übergabe an HubSpot gebaut und zuschaltbar</li>
-        <li>Im Median 28&nbsp;Sekunden und rund 5&nbsp;US-Cent KI-Kosten je Anfrage, getestet mit 15&nbsp;echten Websites und 6&nbsp;Sonderfällen</li>
-      </ul>
-      <p class="karte__knoepfe">
-        <a class="knopf knopf--klein" href="lead-briefing.html">Details und Technik<span class="unsichtbar">: Lead-Briefing mit n8n</span></a>
-      </p>
-    </div>
-  </article>
-
-  <article class="karte karte--gross blatt" id="zodiacally" aria-labelledby="zodiacally-karte">
+  <article class="karte karte--gross karte--bild-rechts blatt" id="zodiacally" aria-labelledby="zodiacally-karte">
     <figure class="abzug karte__bild galerie" data-galerie>
       <div class="abzug__flaeche">
         <div class="abzug__rahmen">
@@ -1024,10 +937,10 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
       </div>
     </figure>
     <div class="karte__text">
-      <p class="karte__nr" aria-hidden="true">3</p>
+      <p class="karte__nr" aria-hidden="true">2</p>
       <h3 class="karte__titel" id="zodiacally-karte"><a href="zodiacally.html">Zodiacally</a></h3>
-      <p class="karte__kurz">Astrologie-Plattform als Website und Android-App, mit eigener Rechenengine und KI-Texten</p>
-      <p class="karte__stand"><span class="stand stand--live">Website live, App bei Google Play</span> <span>· seit 07/2025, nach einer Pause wieder seit 04/2026</span></p>
+      <p class="karte__kurz">Astrologie-Shop mit Website und Android-App, als Unternehmen allein aufgebaut und betrieben</p>
+      <p class="karte__stand"><span class="stand stand--live">Shop live, App bei Google Play</span> <span>· seit 07/2025</span></p>
       <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
         <ul>
           <li>Node.js</li>
@@ -1040,8 +953,9 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
         </ul>
       </div>
       <ul class="karte__punkte">
-        <li>Eigene Rechenengine für Planetenpositionen: bei Sonne und Mond weniger als ein Hunderttausendstel Grad Abweichung von Swiss Ephemeris</li>
-        <li>Die Tageskarte der App folgt aus dem berechneten Himmel, ohne Zufall</li>
+        <li>Shop mit Stripe, der automatisch liefert und Umsatz macht: Die KI schreibt das Reading, der Server prüft es gegen die berechneten Daten und verschickt es</li>
+        <li>KI-Agenten schreiben Newsletter und Blog, ein täglicher KI-Lauf produziert die Folgen für den YouTube-Kanal. SEO und GEO für Google und KI-Suchen: ChatGPT verlinkt zodiacally.com als Quelle</li>
+        <li>Eigene Rechenengine für Planetenpositionen aus NASA-Daten, sie ersetzt die Swiss Ephemeris. Code und Messbericht sind öffentlich</li>
       </ul>
       <p class="karte__knoepfe">
         <a class="knopf knopf--klein" href="zodiacally.html">Details und Technik<span class="unsichtbar">: Zodiacally</span></a>
@@ -1052,180 +966,257 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
     </div>
   </article>
 
-  <article class="karte karte--gross karte--bild-rechts blatt" id="outava" aria-labelledby="outava-karte">
+  <article class="karte karte--gross blatt" id="geschenkideen" aria-labelledby="geschenkideen-karte">
     <figure class="abzug karte__bild galerie" data-galerie>
       <div class="abzug__flaeche">
         <div class="abzug__rahmen">
-          <div class="galerie__band" tabindex="0" role="group" aria-label="3 Bilder zu Outava, seitlich blättern">
-            <div class="galerie__bild" data-name="Outava, Kartenstapel">
-              <p class="abzug__kopf"><span>App, Bilder aus dem Testlauf</span><span>KI-Symbolbilder</span></p>
-              <div class="galerie__flaeche galerie__flaeche--frei">
-                <a class="abzug__bild" href="outava.html" tabindex="-1" aria-hidden="true">
-                  <span class="karte__paar">
-                    <img src="assets/outava/stapel-900.webp"
-                         width="416" height="900" loading="lazy" decoding="async"
-                         alt="Eine große Veranstaltungskarte mit dem Foto eines gedeckten Restauranttischs, darunter Titel, Stadtteil, Uhrzeit und Preis.">
-                    <img src="assets/outava/start-900.webp"
-                         width="416" height="900" loading="lazy" decoding="async"
-                         alt="App-Startseite „Heute in Hamburg“ mit einem Kasten „Stapel starten“, einem Suchfeld, Schnellfiltern wie Heute und Wochenende und einer großen Veranstaltungskarte.">
-                  </span>
+          <div class="galerie__band" tabindex="0" role="group" aria-label="4 Bilder zu Geschenkideengenerator, seitlich blättern">
+            <div class="galerie__bild" data-name="Geschenkideengenerator, Vorschläge">
+              <p class="abzug__kopf"><span>geschenkideen<wbr>generator.com, KI-Suche, 12.11.2026</span></p>
+              <div class="galerie__flaeche galerie__flaeche--hell">
+                <a class="abzug__bild" href="geschenkideen.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/projekte/geschenkideen-900.webp"
+                       srcset="assets/projekte/geschenkideen-900.webp 900w, assets/projekte/geschenkideen.webp 1280w"
+                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
+                       width="1280" height="800" loading="lazy" decoding="async"
+                       alt="Drei Produktkarten mit den Spielen Qwixx, memory und Carcassonne. Jede Karte zeigt Bild, Begründung, Preis, Altersangabe und den Hinweis Werbung.">
                 </a>
               </div>
             </div>
-            <div class="galerie__bild" data-name="Outava, Wischgesten">
-              <p class="abzug__kopf"><span>Erklärvideo, Entwurf</span><span>KI-Symbolbilder</span></p>
+            <div class="galerie__bild" data-name="Geschenkideengenerator, KI-Suche">
+              <p class="abzug__kopf"><span>geschenkideen<wbr>generator.com, KI-Suche als Video, 12.11.2026</span></p>
               <div class="galerie__flaeche galerie__flaeche--hell">
-                <div class="clip" style="--ar: 1280 / 720">
-                  <img class="clip__poster" src="assets/outava/wischen-poster.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
-                  <video muted playsinline loop preload="none" width="1280" height="720" aria-label="Video mit einem Handy-Rahmen, in dem Karten mit Veranstaltungen nacheinander nach links, nach rechts und nach oben gewischt werden. Daneben stehen kurze Erklärtexte.">
-                    <source src="assets/outava/wischen-720.mp4" type="video/mp4">
+                <div class="clip" style="--ar: 1280 / 800">
+                  <img class="clip__poster" src="assets/geschenkideen/ki-suche-poster.webp" width="1280" height="800" loading="lazy" decoding="async" alt="">
+                  <video muted playsinline loop preload="none" width="1280" height="800" aria-label="Video der KI-Suche. In das Suchfeld wird ein Geschenkwunsch für einen achtjährigen Neffen getippt. Nach wenigen Sekunden erscheinen drei Spiele als Vorschläge.">
+                    <source src="assets/geschenkideen/ki-suche-720.mp4" type="video/mp4">
                   </video>
-                  <noscript><a class="clip__knopf" href="assets/outava/wischen-720.mp4">Video öffnen</a></noscript>
+                  <noscript><a class="clip__knopf" href="assets/geschenkideen/ki-suche-720.mp4">Video öffnen</a></noscript>
                 </div>
               </div>
             </div>
-            <div class="galerie__bild" data-name="Outava, erster Start">
-              <p class="abzug__kopf"><span>Android-Emulator</span><span>Testlauf, 22.10.2026</span></p>
+            <div class="galerie__bild" data-name="Geschenkideengenerator, Geschenkfinder">
+              <p class="abzug__kopf"><span>geschenkideen<wbr>generator.com, Geschenkfinder ohne KI</span></p>
               <div class="galerie__flaeche galerie__flaeche--hell">
-                <a class="abzug__bild" href="outava.html" tabindex="-1" aria-hidden="true">
-                  <img src="assets/outava/einwilligung-wahl-900.webp"
-                       srcset="assets/outava/einwilligung-wahl-900.webp 900w, assets/outava/einwilligung-wahl.webp 1080w"
-                       sizes="(min-width: 700px) 30vw, 60vw"
-                       width="1080" height="1006" loading="lazy" decoding="async"
-                       alt="Einwilligungsseite mit zwei Optionen. Die Option „Ohne Produktanalyse fortfahren“ ist markiert, darunter liegen der Link zu den Datenschutzhinweisen und der Knopf „Outava starten“.">
+                <a class="abzug__bild" href="geschenkideen.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/geschenkideen/finder-ausschnitt-900.webp"
+                       srcset="assets/geschenkideen/finder-ausschnitt-900.webp 900w, assets/geschenkideen/finder-ausschnitt-900.webp 900w"
+                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
+                       width="900" height="450" loading="lazy" decoding="async"
+                       alt="Auswahlseite mit acht Kacheln für Vorlieben. Die Kachel „Essen &amp; Genießen“ ist ausgewählt, oben steht die Leiste mit den vier Schritten.">
+                </a>
+              </div>
+            </div>
+            <div class="galerie__bild" data-name="Geschenkideengenerator, Suchprofil">
+              <p class="abzug__kopf"><span>geschenkideen<wbr>generator.com, Wunsch und Suchprofil</span></p>
+              <div class="galerie__flaeche galerie__flaeche--hell">
+                <a class="abzug__bild" href="geschenkideen.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/geschenkideen/wunsch-profil-900.webp"
+                       srcset="assets/geschenkideen/wunsch-profil-900.webp 900w, assets/geschenkideen/wunsch-profil.webp 1800w"
+                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
+                       width="1800" height="950" loading="lazy" decoding="async"
+                       alt="Suchfeld mit dem Text „Mein Neffe wird 8 und liebt Brettspiele. Zum Geburtstag, bis 25 Euro.“ Darunter die Zeile mit dem erkannten Profil und der Anfang von drei Produktkarten.">
                 </a>
               </div>
             </div>
           </div>
           <p class="galerie__leiste" hidden>
-            <button class="galerie__knopf" type="button" data-richtung="-1" aria-label="Zurück, voriges Bild zu Outava"><span aria-hidden="true">←</span> Zurück</button>
-            <span class="galerie__zahl" aria-live="polite">1 / 3</span>
-            <button class="galerie__knopf" type="button" data-richtung="1" aria-label="Weiter, nächstes Bild zu Outava">Weiter <span aria-hidden="true">→</span></button>
+            <button class="galerie__knopf" type="button" data-richtung="-1" aria-label="Zurück, voriges Bild zu Geschenkideengenerator"><span aria-hidden="true">←</span> Zurück</button>
+            <span class="galerie__zahl" aria-live="polite">1 / 4</span>
+            <button class="galerie__knopf" type="button" data-richtung="1" aria-label="Weiter, nächstes Bild zu Geschenkideengenerator">Weiter <span aria-hidden="true">→</span></button>
+          </p>
+        </div>
+      </div>
+    </figure>
+    <div class="karte__text">
+      <p class="karte__nr" aria-hidden="true">3</p>
+      <h3 class="karte__titel" id="geschenkideen-karte"><a href="geschenkideen.html">Geschenkideen&shy;generator</a></h3>
+      <p class="karte__kurz">Geschenkideen-Website mit KI-Suche</p>
+      <p class="karte__stand"><span class="stand stand--live">live</span> <span>· seit 06/2025</span></p>
+      <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
+        <ul>
+          <li>JavaScript</li>
+          <li>Node.js</li>
+          <li>Netlify Functions</li>
+          <li>Netlify Blobs</li>
+          <li>Claude API</li>
+          <li>Amazon Creators API</li>
+        </ul>
+      </div>
+      <ul class="karte__punkte">
+        <li>Bei Google auf Platz 1&nbsp;für die Suche „Geschenke Generator“, die Seite macht Umsatz</li>
+        <li>KI-Suche: Aus ein bis zwei Sätzen macht die KI ein festes Suchprofil. Die Produkte sucht und prüft ein Programm, so kann die KI keine erfinden</li>
+        <li>Kostenbremse: höchstens 1&nbsp;US-Dollar am Tag für die KI-Aufrufe. Ist die Grenze erreicht, bleibt die Suche ohne KI nutzbar</li>
+      </ul>
+      <p class="karte__knoepfe">
+        <a class="knopf knopf--klein" href="geschenkideen.html">Details und Technik<span class="unsichtbar">: Geschenkideengenerator</span></a>
+        <a class="knopf knopf--klein" href="https://geschenkideengenerator.com/" rel="noopener">Live-Seite öffnen<span class="unsichtbar">: geschenkideengenerator.com</span></a>
+      </p>
+    </div>
+  </article>
+
+  <article class="karte karte--gross karte--bild-rechts blatt" id="vorrunde" aria-labelledby="vorrunde-karte">
+    <figure class="abzug karte__bild galerie" data-galerie>
+      <div class="abzug__flaeche">
+        <div class="abzug__rahmen">
+          <div class="galerie__band" tabindex="0" role="group" aria-label="4 Bilder zu Vorrunde, seitlich blättern">
+            <div class="galerie__bild" data-name="Vorrunde, Rangliste">
+              <p class="abzug__kopf"><span>Vorrunde, lokale Fassung</span><span>Rangliste mit erfundenen Demo-Bewerbungen</span></p>
+              <div class="galerie__flaeche galerie__flaeche--hell">
+                <a class="abzug__bild" href="vorrunde.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/projekte/vorrunde-900.webp"
+                       srcset="assets/projekte/vorrunde-900.webp 900w, assets/projekte/vorrunde.webp 1800w"
+                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
+                       width="1800" height="1125" loading="lazy" decoding="async"
+                       alt="Tabelle mit Platz, Bewerbung, sechs Balken für die Punkte je Frage, Gesamtpunkten und Stand. Drei Bewerbungen mit 96, 88 und 79 von 100 Punkten stehen über einem gelben Balken mit der Aufschrift „Bis hier einladen: 3 Gespräche“.">
+                </a>
+              </div>
+            </div>
+            <div class="galerie__bild" data-name="Vorrunde, Einzelansicht">
+              <p class="abzug__kopf"><span>Einzelansicht</span><span>Testbewerbung mit erfundenen Antworten</span></p>
+              <div class="galerie__flaeche galerie__flaeche--hell">
+                <a class="abzug__bild" href="vorrunde.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/vorrunde/bewertung-900.webp"
+                       srcset="assets/vorrunde/bewertung-900.webp 900w, assets/vorrunde/bewertung.webp 1800w"
+                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
+                       width="1800" height="1158" loading="lazy" decoding="async"
+                       alt="Kopf einer Bewerbung mit Name, Beruf und 88 von 100 Punkten, Platz 2 von 10. Darunter die Antwort zu „Dein Projekt“ mit einer gelb markierten Stelle und einer grauen Begründung, rechts ein Kasten mit den Knöpfen Einladen, Warteliste und Absagen.">
+                </a>
+              </div>
+            </div>
+            <div class="galerie__bild" data-name="Vorrunde, Einweisung">
+              <p class="abzug__kopf"><span>Einweisung per Sprache</span><span>nachgestellt, ohne Gespräch</span></p>
+              <div class="galerie__flaeche galerie__flaeche--hell">
+                <a class="abzug__bild" href="vorrunde.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/vorrunde/einweisung-900.webp"
+                       srcset="assets/vorrunde/einweisung-900.webp 900w, assets/vorrunde/einweisung.webp 1800w"
+                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
+                       width="1800" height="1125" loading="lazy" decoding="async"
+                       alt="Rangliste mit dem gelben Balken „Bis hier einladen: 3 Gespräche“, schwarz eingerahmt, darüber das Schild „Darüber spricht die KI gerade“. Unten rechts ein Kasten „Die KI hört dir zu“ mit einer Stimmwelle und dem Knopf „Einweisung beenden“.">
+                </a>
+              </div>
+            </div>
+            <div class="galerie__bild" data-name="Vorrunde, Morgenmail">
+              <p class="abzug__kopf"><span>Morgenmail</span><span>Vorschau, noch nicht verschickt</span></p>
+              <div class="galerie__flaeche galerie__flaeche--hell">
+                <a class="abzug__bild" href="vorrunde.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/vorrunde/morgenmail-900.webp"
+                       srcset="assets/vorrunde/morgenmail-900.webp 744w, assets/vorrunde/morgenmail.webp 1224w"
+                       sizes="(min-width: 1024px) 24vw, (min-width: 700px) 22vw, 50vw"
+                       width="1224" height="1480" loading="lazy" decoding="async"
+                       alt="E-Mail mit dem Betreff „Vorrunde: 1 neue Bewerbung · 1 Vorschlag wartet auf dich“. Darin „Guten Morgen.“, der Abschnitt „Vorschläge fürs Gespräch“ mit einer Bewerbung auf Platz 2 mit 88 Punkten und der Knopf „Zur Rangliste“.">
+                </a>
+              </div>
+            </div>
+          </div>
+          <p class="galerie__leiste" hidden>
+            <button class="galerie__knopf" type="button" data-richtung="-1" aria-label="Zurück, voriges Bild zu Vorrunde"><span aria-hidden="true">←</span> Zurück</button>
+            <span class="galerie__zahl" aria-live="polite">1 / 4</span>
+            <button class="galerie__knopf" type="button" data-richtung="1" aria-label="Weiter, nächstes Bild zu Vorrunde">Weiter <span aria-hidden="true">→</span></button>
           </p>
         </div>
       </div>
     </figure>
     <div class="karte__text">
       <p class="karte__nr" aria-hidden="true">4</p>
-      <h3 class="karte__titel" id="outava-karte"><a href="outava.html">Outava</a></h3>
-      <p class="karte__kurz">Event-App für Hamburg mit Kartenstapel, Suche und KI-Guide</p>
-      <p class="karte__stand"><span class="stand stand--test">Testversion, nicht im Store</span> <span>· seit 05/2026, letzter Stand 10/2026</span></p>
+      <h3 class="karte__titel" id="vorrunde-karte"><a href="vorrunde.html">Vorrunde</a></h3>
+      <p class="karte__kurz">Vorauswahl von Bewerbungen mit KI-Bewertung nach festem Raster und zwei Sprach-Agenten</p>
+      <p class="karte__stand"><span class="stand stand--test">Prototyp, Demo online</span> <span>· seit 12/2026</span></p>
       <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
         <ul>
-          <li>Flutter/Dart</li>
-          <li>Supabase</li>
+          <li>Next.js</li>
           <li>TypeScript</li>
-          <li>Python</li>
-          <li>GitHub Actions</li>
-          <li>Gemma&nbsp;4 (Scaleway)</li>
+          <li>Supabase</li>
+          <li>Claude API</li>
+          <li>ElevenLabs</li>
+          <li>Webhooks</li>
+          <li>Vercel</li>
         </ul>
       </div>
       <ul class="karte__punkte">
-        <li>Empfehlungssystem von Grund auf: 0&nbsp;bis 100&nbsp;Punkte je Veranstaltung aus Interessen, Zeitpunkt, Nachfrage, Trend und vollständigen Angaben</li>
-        <li>KI-Guide: Das Sprachmodell füllt nur ein festes Schema aus, die Vorschläge ordnet der Server</li>
+        <li>Sortiert Bewerbungen vor, damit ein kleines Team zuerst die liest, die ein Gespräch am ehesten lohnen</li>
+        <li>KI-Bewertung nach festem Raster, jeder Punkt mit einem wörtlichen Zitat, das der Code gegen den Originaltext prüft</li>
+        <li>Die KI schlägt nur vor, ein Mensch entscheidet im Dashboard</li>
       </ul>
-      <p class="karte__anteil">Gemeinsames Projekt mit einem Geschäftspartner. Mein Teil: die gesamte Technik.</p>
       <p class="karte__knoepfe">
-        <a class="knopf knopf--klein" href="outava.html">Details und Technik<span class="unsichtbar">: Outava</span></a>
+        <a class="knopf knopf--klein" href="vorrunde.html">Details und Technik<span class="unsichtbar">: Vorrunde</span></a>
+        <a class="knopf knopf--klein" href="https://vorrunde-demo.vercel.app/?demo=gast" target="_blank" rel="noopener">Demo ausprobieren<span class="unsichtbar">: Rangliste von Vorrunde</span></a>
       </p>
     </div>
   </article>
 
-  <article class="karte karte--gross blatt" id="afuku" aria-labelledby="afuku-karte">
+  <article class="karte karte--gross blatt" id="lead-briefing" aria-labelledby="lead-briefing-karte">
     <figure class="abzug karte__bild galerie" data-galerie>
       <div class="abzug__flaeche">
         <div class="abzug__rahmen">
-          <div class="galerie__band" tabindex="0" role="group" aria-label="5 Bilder zu Afuku, seitlich blättern">
-            <div class="galerie__bild" data-name="Afuku, Kräuterhain">
-              <p class="abzug__kopf"><span>Afuku, Entwicklungsfassung</span><span>Kräuterhain, Testlauf</span></p>
-              <div class="galerie__flaeche galerie__flaeche--dunkel">
-                <a class="abzug__bild" href="afuku.html" tabindex="-1" aria-hidden="true">
-                  <img src="assets/projekte/afuku-900.webp"
-                       srcset="assets/projekte/afuku-900.webp 900w, assets/projekte/afuku.webp 1400w"
+          <div class="galerie__band" tabindex="0" role="group" aria-label="3 Bilder zu Lead-Briefing mit n8n, seitlich blättern">
+            <div class="galerie__bild" data-name="Lead-Briefing, KI und Prüfung">
+              <p class="abzug__kopf"><span>n8n</span><span>Workflow Anreicherung</span></p>
+              <div class="galerie__flaeche galerie__flaeche--hell">
+                <a class="abzug__bild" href="lead-briefing.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/projekte/lead-briefing-900.webp"
+                       srcset="assets/projekte/lead-briefing-900.webp 900w, assets/projekte/lead-briefing.webp 1220w"
                        sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
-                       width="1400" height="875" loading="lazy" decoding="async"
-                       alt="Blick von schräg oben auf einen kleinen Brunnen mit Wasserrinne zwischen blühenden Büschen, einem Beet mit Lavendel und Steinplatten auf einem Sandweg. Kael mit rotem Schal steht neben dem Brunnen.">
+                       width="1220" height="763" loading="lazy" decoding="async"
+                       alt="Ausschnitt aus einer Arbeitsfläche in n8n mit zwei farbigen Abschnitten: 3 KI liest in ein festes Formular, mit den Knoten Texte sammeln, KI-Auftrag und KI liest Seiten, und 4 Nachprüfen und einstufen (Code, keine KI), mit den Knoten Nachprüfen und Einstufen.">
                 </a>
               </div>
             </div>
-            <div class="galerie__bild" data-name="Afuku, Brunnenplatz">
-              <p class="abzug__kopf"><span>Afuku, Entwicklungsfassung</span><span>Brunnenplatz, Testlauf</span></p>
-              <div class="galerie__flaeche galerie__flaeche--dunkel">
-                <a class="abzug__bild" href="afuku.html" tabindex="-1" aria-hidden="true">
-                  <img src="assets/afuku/hof-brunnenplatz-900.webp"
-                       srcset="assets/afuku/hof-brunnenplatz-900.webp 900w, assets/afuku/hof-brunnenplatz.webp 1800w"
+            <div class="galerie__bild" data-name="Lead-Briefing, Speichern und ans CRM">
+              <p class="abzug__kopf"><span>n8n</span><span>Speichern und ans CRM</span></p>
+              <div class="galerie__flaeche galerie__flaeche--hell">
+                <a class="abzug__bild" href="lead-briefing.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/lead-briefing/crm-900.webp"
+                       srcset="assets/lead-briefing/crm-900.webp 900w, assets/lead-briefing/crm.webp 1005w"
                        sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
-                       width="1800" height="1013" loading="lazy" decoding="async"
-                       alt="Ein runder Brunnen mit Holzgestell auf einem Platz aus Pflastersteinen, daneben Fässer, Sonnenblumen, ein Gemüsebeet und ein Steinweg. Kael steht am Rand des Platzes.">
+                       width="1005" height="628" loading="lazy" decoding="async"
+                       alt="Ausschnitt aus n8n, Abschnitt 5 Speichern und ans CRM: die Weiche CRM verbunden?, danach CRM-Texte bauen und drei Knoten zu HubSpot: Kontakt, Notiz mit Briefing und Aufgabe für den Vertrieb. Ohne CRM geht es zu Fertig.">
                 </a>
               </div>
             </div>
-            <div class="galerie__bild" data-name="Afuku, Thronhof">
-              <p class="abzug__kopf"><span>Afuku, Entwicklungsfassung</span><span>Thronhof, Testlauf</span></p>
-              <div class="galerie__flaeche galerie__flaeche--dunkel">
-                <a class="abzug__bild" href="afuku.html" tabindex="-1" aria-hidden="true">
-                  <img src="assets/afuku/hof-thronhof-900.webp"
-                       srcset="assets/afuku/hof-thronhof-900.webp 900w, assets/afuku/hof-thronhof.webp 1800w"
+            <div class="galerie__bild" data-name="Lead-Briefing, Website lesen">
+              <p class="abzug__kopf"><span>n8n</span><span>Website lesen</span></p>
+              <div class="galerie__flaeche galerie__flaeche--hell">
+                <a class="abzug__bild" href="lead-briefing.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/lead-briefing/website-lesen-900.webp"
+                       srcset="assets/lead-briefing/website-lesen-900.webp 900w, assets/lead-briefing/website-lesen.webp 1154w"
                        sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
-                       width="1800" height="1013" loading="lazy" decoding="async"
-                       alt="Ein Steinthron auf drei Stufen vor einer Mauer, die Lehne mit rostigem Schrott gekrönt, daneben roter Mohn und zwei Feuerschalen. Kael steht auf dem überwachsenen Pflaster davor.">
-                </a>
-              </div>
-            </div>
-            <div class="galerie__bild" data-name="Afuku, Tor">
-              <p class="abzug__kopf"><span>Afuku, Entwicklungsfassung</span><span>Tor, Testlauf</span></p>
-              <div class="galerie__flaeche galerie__flaeche--dunkel">
-                <a class="abzug__bild" href="afuku.html" tabindex="-1" aria-hidden="true">
-                  <img src="assets/afuku/hof-tor-900.webp"
-                       srcset="assets/afuku/hof-tor-900.webp 900w, assets/afuku/hof-tor.webp 1800w"
-                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
-                       width="1800" height="1013" loading="lazy" decoding="async"
-                       alt="Blick von schräg oben auf einen gepflasterten Weg unter einem steinernen Torbogen mit Ziegeldach. Kael mit rotem Schal steht im Tor, daneben Wiese, Blumen, ein Holzkarren und ein Baum. Oben links die Leiste mit Leben, oben rechts Holz, Schrott, Lumen und Nahtsplitter.">
-                </a>
-              </div>
-            </div>
-            <div class="galerie__bild" data-name="Afuku, Titelbild">
-              <p class="abzug__kopf"><span>Afuku, Entwicklungsfassung</span><span>Titelbild</span></p>
-              <div class="galerie__flaeche galerie__flaeche--dunkel">
-                <a class="abzug__bild" href="afuku.html" tabindex="-1" aria-hidden="true">
-                  <img src="assets/afuku/hauptmenue-900.webp"
-                       srcset="assets/afuku/hauptmenue-900.webp 900w, assets/afuku/hauptmenue.webp 1600w"
-                       sizes="(min-width: 1024px) 58vw, (min-width: 700px) 48vw, 92vw"
-                       width="1600" height="900" loading="lazy" decoding="async"
-                       alt="Titelbild mit dem Schriftzug Afuku und den Menüpunkten Fortsetzen, Neues Spiel, Spielstand laden, Optionen und Beenden. Rechts ein gepflasterter Platz mit Lagerfeuer, gesehen von schräg oben.">
+                       width="1154" height="721" loading="lazy" decoding="async"
+                       alt="Ausschnitt aus n8n, Abschnitt 2 Website lesen, mit dem Text des Abschnitts und den Knoten Startadressen, Startseite laden, Seiten auswählen, Startseite erreichbar?, Ziele aufteilen und Unterseiten laden.">
                 </a>
               </div>
             </div>
           </div>
           <p class="galerie__leiste" hidden>
-            <button class="galerie__knopf" type="button" data-richtung="-1" aria-label="Zurück, voriges Bild zu Afuku"><span aria-hidden="true">←</span> Zurück</button>
-            <span class="galerie__zahl" aria-live="polite">1 / 5</span>
-            <button class="galerie__knopf" type="button" data-richtung="1" aria-label="Weiter, nächstes Bild zu Afuku">Weiter <span aria-hidden="true">→</span></button>
+            <button class="galerie__knopf" type="button" data-richtung="-1" aria-label="Zurück, voriges Bild zu Lead-Briefing mit n8n"><span aria-hidden="true">←</span> Zurück</button>
+            <span class="galerie__zahl" aria-live="polite">1 / 3</span>
+            <button class="galerie__knopf" type="button" data-richtung="1" aria-label="Weiter, nächstes Bild zu Lead-Briefing mit n8n">Weiter <span aria-hidden="true">→</span></button>
           </p>
         </div>
       </div>
     </figure>
     <div class="karte__text">
       <p class="karte__nr" aria-hidden="true">5</p>
-      <h3 class="karte__titel" id="afuku-karte"><a href="afuku.html">Afuku</a></h3>
-      <p class="karte__kurz">Actionspiel für den PC in Unreal Engine&nbsp;5</p>
-      <p class="karte__stand"><span class="stand stand--bau">in Entwicklung</span> <span>· seit 09/2026</span></p>
+      <h3 class="karte__titel" id="lead-briefing-karte"><a href="lead-briefing.html">Lead-Briefing mit n8n</a></h3>
+      <p class="karte__kurz">Ablauf in n8n, der zu jeder neuen Anfrage ein geprüftes Briefing für den Vertrieb baut</p>
+      <p class="karte__stand"><span class="stand stand--test">Prototyp, läuft im eigenen n8n</span> <span>· seit 11/2026</span></p>
       <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
         <ul>
-          <li>Unreal Engine&nbsp;5</li>
-          <li>C++</li>
-          <li>Blender</li>
-          <li>Python</li>
-          <li>MCP-Server</li>
+          <li>n8n</li>
+          <li>JavaScript</li>
+          <li>Supabase</li>
+          <li>OpenAI API</li>
+          <li>Webhooks</li>
+          <li>HubSpot API</li>
         </ul>
       </div>
       <ul class="karte__punkte">
-        <li>Eine Stadt und vier Dungeon-Ebenen laufen als Entwicklungsfassung</li>
-        <li>Coding-Agenten arbeiten über MCP-Server direkt im Unreal-Editor und in Blender, Levels und 3D-Modelle entstehen per Skript</li>
+        <li>Die KI füllt ein festes Formular, Programmcode prüft jede Angabe gegen die gelesene Website und stuft nach festen Regeln als A, B oder C ein</li>
+        <li>Keine Anfrage geht verloren: erst speichern, dann anreichern, dazu ein Fehlerwächter und ein Nachholen alle 10&nbsp;Minuten</li>
+        <li>Im Median 28&nbsp;Sekunden und rund 5&nbsp;US-Cent KI-Kosten je Anfrage, getestet mit 15&nbsp;echten Websites und 6&nbsp;Sonderfällen</li>
       </ul>
-      <p class="karte__anteil">Zu zweit entwickelt. Mein Teil: Projektleitung, Dungeon, Aussehen der Hauptfigur.</p>
       <p class="karte__knoepfe">
-        <a class="knopf knopf--klein" href="afuku.html">Details und Technik<span class="unsichtbar">: Afuku</span></a>
+        <a class="knopf knopf--klein" href="lead-briefing.html">Details und Technik<span class="unsichtbar">: Lead-Briefing mit n8n</span></a>
       </p>
     </div>
   </article>
@@ -1386,10 +1377,105 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
 
   <div class="karten karten--drei blatt">
 
+    <article class="karte karte--klein" id="afuku" aria-labelledby="afuku-karte">
+      <figure class="abzug karte__bild galerie" data-galerie>
+        <div class="abzug__flaeche">
+          <div class="abzug__rahmen">
+            <div class="galerie__band" tabindex="0" role="group" aria-label="5 Bilder zu Afuku, seitlich blättern">
+              <div class="galerie__bild" data-name="Afuku, Kräuterhain">
+                <p class="abzug__kopf"><span>Afuku, Entwicklungsfassung</span><span>Kräuterhain, Testlauf</span></p>
+                <div class="galerie__flaeche galerie__flaeche--dunkel">
+                  <a class="abzug__bild" href="afuku.html" tabindex="-1" aria-hidden="true">
+                    <img src="assets/projekte/afuku-900.webp"
+                         srcset="assets/projekte/afuku-900.webp 900w, assets/projekte/afuku.webp 1400w"
+                         sizes="(min-width: 1024px) 30vw, (min-width: 700px) 44vw, 92vw"
+                         width="1400" height="875" loading="lazy" decoding="async"
+                         alt="Blick von schräg oben auf einen kleinen Brunnen mit Wasserrinne zwischen blühenden Büschen, einem Beet mit Lavendel und Steinplatten auf einem Sandweg. Kael mit rotem Schal steht neben dem Brunnen.">
+                  </a>
+                </div>
+              </div>
+              <div class="galerie__bild" data-name="Afuku, Brunnenplatz">
+                <p class="abzug__kopf"><span>Afuku, Entwicklungsfassung</span><span>Brunnenplatz, Testlauf</span></p>
+                <div class="galerie__flaeche galerie__flaeche--dunkel">
+                  <a class="abzug__bild" href="afuku.html" tabindex="-1" aria-hidden="true">
+                    <img src="assets/afuku/hof-brunnenplatz-900.webp"
+                         srcset="assets/afuku/hof-brunnenplatz-900.webp 900w, assets/afuku/hof-brunnenplatz.webp 1800w"
+                         sizes="(min-width: 1024px) 30vw, (min-width: 700px) 44vw, 92vw"
+                         width="1800" height="1013" loading="lazy" decoding="async"
+                         alt="Ein runder Brunnen mit Holzgestell auf einem Platz aus Pflastersteinen, daneben Fässer, Sonnenblumen, ein Gemüsebeet und ein Steinweg. Kael steht am Rand des Platzes.">
+                  </a>
+                </div>
+              </div>
+              <div class="galerie__bild" data-name="Afuku, Thronhof">
+                <p class="abzug__kopf"><span>Afuku, Entwicklungsfassung</span><span>Thronhof, Testlauf</span></p>
+                <div class="galerie__flaeche galerie__flaeche--dunkel">
+                  <a class="abzug__bild" href="afuku.html" tabindex="-1" aria-hidden="true">
+                    <img src="assets/afuku/hof-thronhof-900.webp"
+                         srcset="assets/afuku/hof-thronhof-900.webp 900w, assets/afuku/hof-thronhof.webp 1800w"
+                         sizes="(min-width: 1024px) 30vw, (min-width: 700px) 44vw, 92vw"
+                         width="1800" height="1013" loading="lazy" decoding="async"
+                         alt="Ein Steinthron auf drei Stufen vor einer Mauer, die Lehne mit rostigem Schrott gekrönt, daneben roter Mohn und zwei Feuerschalen. Kael steht auf dem überwachsenen Pflaster davor.">
+                  </a>
+                </div>
+              </div>
+              <div class="galerie__bild" data-name="Afuku, Tor">
+                <p class="abzug__kopf"><span>Afuku, Entwicklungsfassung</span><span>Tor, Testlauf</span></p>
+                <div class="galerie__flaeche galerie__flaeche--dunkel">
+                  <a class="abzug__bild" href="afuku.html" tabindex="-1" aria-hidden="true">
+                    <img src="assets/afuku/hof-tor-900.webp"
+                         srcset="assets/afuku/hof-tor-900.webp 900w, assets/afuku/hof-tor.webp 1800w"
+                         sizes="(min-width: 1024px) 30vw, (min-width: 700px) 44vw, 92vw"
+                         width="1800" height="1013" loading="lazy" decoding="async"
+                         alt="Blick von schräg oben auf einen gepflasterten Weg unter einem steinernen Torbogen mit Ziegeldach. Kael mit rotem Schal steht im Tor, daneben Wiese, Blumen, ein Holzkarren und ein Baum. Oben links die Leiste mit Leben, oben rechts Holz, Schrott, Lumen und Nahtsplitter.">
+                  </a>
+                </div>
+              </div>
+              <div class="galerie__bild" data-name="Afuku, Titelbild">
+                <p class="abzug__kopf"><span>Afuku, Entwicklungsfassung</span><span>Titelbild</span></p>
+                <div class="galerie__flaeche galerie__flaeche--dunkel">
+                  <a class="abzug__bild" href="afuku.html" tabindex="-1" aria-hidden="true">
+                    <img src="assets/afuku/hauptmenue-900.webp"
+                         srcset="assets/afuku/hauptmenue-900.webp 900w, assets/afuku/hauptmenue.webp 1600w"
+                         sizes="(min-width: 1024px) 30vw, (min-width: 700px) 44vw, 92vw"
+                         width="1600" height="900" loading="lazy" decoding="async"
+                         alt="Titelbild mit dem Schriftzug Afuku und den Menüpunkten Fortsetzen, Neues Spiel, Spielstand laden, Optionen und Beenden. Rechts ein gepflasterter Platz mit Lagerfeuer, gesehen von schräg oben.">
+                  </a>
+                </div>
+              </div>
+            </div>
+            <p class="galerie__leiste" hidden>
+              <button class="galerie__knopf" type="button" data-richtung="-1" aria-label="Zurück, voriges Bild zu Afuku"><span aria-hidden="true">←</span> Zurück</button>
+              <span class="galerie__zahl" aria-live="polite">1 / 5</span>
+              <button class="galerie__knopf" type="button" data-richtung="1" aria-label="Weiter, nächstes Bild zu Afuku">Weiter <span aria-hidden="true">→</span></button>
+            </p>
+          </div>
+        </div>
+      </figure>
+      <div class="karte__text">
+        <h3 class="karte__titel" id="afuku-karte"><a href="afuku.html"><span class="karte__nr" aria-hidden="true">8</span> Afuku</a></h3>
+        <p class="karte__kurz">Actionspiel für den PC in Unreal Engine&nbsp;5</p>
+        <p class="karte__stand"><span class="stand stand--bau">in Entwicklung</span> <span>· seit 09/2026</span></p>
+        <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
+          <ul>
+            <li>Unreal Engine&nbsp;5</li>
+            <li>C++</li>
+            <li>Blender</li>
+            <li>Python</li>
+            <li>MCP-Server</li>
+          </ul>
+        </div>
+        <p class="karte__kennzeile">Coding-Agenten arbeiten über MCP-Server direkt im Unreal-Editor und in Blender, Levels und 3D-Modelle entstehen per Skript.</p>
+        <p class="karte__anteil">Zu zweit entwickelt. Mein Teil: Projektleitung, Dungeon, Aussehen der Hauptfigur.</p>
+        <p class="karte__knoepfe">
+          <a class="knopf knopf--klein" href="afuku.html">Details und Technik<span class="unsichtbar">: Afuku</span></a>
+        </p>
+      </div>
+    </article>
+
     <article class="karte karte--klein" id="agenten" aria-labelledby="agenten-karte">
       <div class="karte__bild leitstand__karte">
         <div class="zettel leitstand__tag">
-          <p class="zettel__titel">So läuft ein Tag, geplant</p>
+          <p class="zettel__titel">Ein Tag der Agenten, geplant</p>
           <ul>
             <li><b>ca. 7:45</b> Morgenrunde: höchstens fünf Fragen aufs Handy</li>
             <li><b>8:00</b> To-do-Liste für den Tag, Anleitung für eine weitere Website</li>
@@ -1400,7 +1486,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
         </div>
       </div>
       <div class="karte__text">
-        <h3 class="karte__titel" id="agenten-karte"><a href="agenten.html"><span class="karte__nr" aria-hidden="true">8</span> KI-Leitstand</a></h3>
+        <h3 class="karte__titel" id="agenten-karte"><a href="agenten.html"><span class="karte__nr" aria-hidden="true">9</span> KI-Leitstand</a></h3>
         <p class="karte__kurz">Tägliche Abläufe mit KI-Agenten, zu mir kommt nur, was eine Entscheidung braucht</p>
         <p class="karte__stand"><span class="stand stand--bau">in Arbeit</span> <span>· seit 09/2026</span></p>
         <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
@@ -1495,7 +1581,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
         </div>
       </figure>
       <div class="karte__text">
-        <h3 class="karte__titel" id="proteinvergleich-karte"><a href="proteinvergleich.html"><span class="karte__nr" aria-hidden="true">9</span> Protein&shy;vergleich</a></h3>
+        <h3 class="karte__titel" id="proteinvergleich-karte"><a href="proteinvergleich.html"><span class="karte__nr" aria-hidden="true">10</span> Protein&shy;vergleich</a></h3>
         <p class="karte__kurz">Preisvergleich für 439&nbsp;Proteinpulver von 79&nbsp;Marken</p>
         <p class="karte__stand"><span class="stand stand--live">live</span> <span>· seit 11/2026</span></p>
         <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
@@ -1515,99 +1601,15 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
       </div>
     </article>
 
-    <article class="karte karte--klein" id="geschenkideen" aria-labelledby="geschenkideen-karte">
-      <figure class="abzug karte__bild galerie" data-galerie>
-        <div class="abzug__flaeche">
-          <div class="abzug__rahmen">
-            <div class="galerie__band" tabindex="0" role="group" aria-label="4 Bilder zu Geschenkideengenerator, seitlich blättern">
-              <div class="galerie__bild" data-name="Geschenkideengenerator, Vorschläge">
-                <p class="abzug__kopf"><span>geschenkideen<wbr>generator.com, KI-Suche, 12.11.2026</span></p>
-                <div class="galerie__flaeche galerie__flaeche--hell">
-                  <a class="abzug__bild" href="geschenkideen.html" tabindex="-1" aria-hidden="true">
-                    <img src="assets/projekte/geschenkideen-900.webp"
-                         srcset="assets/projekte/geschenkideen-900.webp 900w, assets/projekte/geschenkideen.webp 1280w"
-                         sizes="(min-width: 1024px) 30vw, (min-width: 700px) 44vw, 92vw"
-                         width="1280" height="800" loading="lazy" decoding="async"
-                         alt="Drei Produktkarten mit den Spielen Qwixx, memory und Carcassonne. Jede Karte zeigt Bild, Begründung, Preis, Altersangabe und den Hinweis Werbung.">
-                  </a>
-                </div>
-              </div>
-              <div class="galerie__bild" data-name="Geschenkideengenerator, KI-Suche">
-                <p class="abzug__kopf"><span>geschenkideen<wbr>generator.com, KI-Suche als Video, 12.11.2026</span></p>
-                <div class="galerie__flaeche galerie__flaeche--hell">
-                  <div class="clip" style="--ar: 1280 / 800">
-                    <img class="clip__poster" src="assets/geschenkideen/ki-suche-poster.webp" width="1280" height="800" loading="lazy" decoding="async" alt="">
-                    <video muted playsinline loop preload="none" width="1280" height="800" aria-label="Video der KI-Suche. In das Suchfeld wird ein Geschenkwunsch für einen achtjährigen Neffen getippt. Nach wenigen Sekunden erscheinen drei Spiele als Vorschläge.">
-                      <source src="assets/geschenkideen/ki-suche-720.mp4" type="video/mp4">
-                    </video>
-                    <noscript><a class="clip__knopf" href="assets/geschenkideen/ki-suche-720.mp4">Video öffnen</a></noscript>
-                  </div>
-                </div>
-              </div>
-              <div class="galerie__bild" data-name="Geschenkideengenerator, Geschenkfinder">
-                <p class="abzug__kopf"><span>geschenkideen<wbr>generator.com, Geschenkfinder ohne KI</span></p>
-                <div class="galerie__flaeche galerie__flaeche--hell">
-                  <a class="abzug__bild" href="geschenkideen.html" tabindex="-1" aria-hidden="true">
-                    <img src="assets/geschenkideen/finder-ausschnitt-900.webp"
-                         srcset="assets/geschenkideen/finder-ausschnitt-900.webp 900w, assets/geschenkideen/finder-ausschnitt-900.webp 900w"
-                         sizes="(min-width: 1024px) 30vw, (min-width: 700px) 44vw, 92vw"
-                         width="900" height="450" loading="lazy" decoding="async"
-                         alt="Auswahlseite mit acht Kacheln für Vorlieben. Die Kachel „Essen &amp; Genießen“ ist ausgewählt, oben steht die Leiste mit den vier Schritten.">
-                  </a>
-                </div>
-              </div>
-              <div class="galerie__bild" data-name="Geschenkideengenerator, Suchprofil">
-                <p class="abzug__kopf"><span>geschenkideen<wbr>generator.com, Wunsch und Suchprofil</span></p>
-                <div class="galerie__flaeche galerie__flaeche--hell">
-                  <a class="abzug__bild" href="geschenkideen.html" tabindex="-1" aria-hidden="true">
-                    <img src="assets/geschenkideen/wunsch-profil-900.webp"
-                         srcset="assets/geschenkideen/wunsch-profil-900.webp 900w, assets/geschenkideen/wunsch-profil.webp 1800w"
-                         sizes="(min-width: 1024px) 30vw, (min-width: 700px) 44vw, 92vw"
-                         width="1800" height="950" loading="lazy" decoding="async"
-                         alt="Suchfeld mit dem Text „Mein Neffe wird 8 und liebt Brettspiele. Zum Geburtstag, bis 25 Euro.“ Darunter die Zeile mit dem erkannten Profil und der Anfang von drei Produktkarten.">
-                  </a>
-                </div>
-              </div>
-            </div>
-            <p class="galerie__leiste" hidden>
-              <button class="galerie__knopf" type="button" data-richtung="-1" aria-label="Zurück, voriges Bild zu Geschenkideengenerator"><span aria-hidden="true">←</span> Zurück</button>
-              <span class="galerie__zahl" aria-live="polite">1 / 4</span>
-              <button class="galerie__knopf" type="button" data-richtung="1" aria-label="Weiter, nächstes Bild zu Geschenkideengenerator">Weiter <span aria-hidden="true">→</span></button>
-            </p>
-          </div>
-        </div>
-      </figure>
-      <div class="karte__text">
-        <h3 class="karte__titel" id="geschenkideen-karte"><a href="geschenkideen.html"><span class="karte__nr" aria-hidden="true">10</span> Geschenkideen&shy;generator</a></h3>
-        <p class="karte__kurz">Geschenkideen-Website mit KI-Suche</p>
-        <p class="karte__stand"><span class="stand stand--live">live</span> <span>· seit 06/2025</span></p>
-        <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
-          <ul>
-            <li>JavaScript</li>
-            <li>Node.js</li>
-            <li>Netlify Functions</li>
-            <li>Netlify Blobs</li>
-            <li>Claude API</li>
-            <li>Amazon Creators API</li>
-          </ul>
-        </div>
-        <p class="karte__kennzeile">Kostenbremse: höchstens 1&nbsp;US-Dollar am Tag für die KI-Aufrufe, danach läuft die Suche ohne KI.</p>
-        <p class="karte__knoepfe">
-          <a class="knopf knopf--klein" href="geschenkideen.html">Details und Technik<span class="unsichtbar">: Geschenkideengenerator</span></a>
-          <a class="knopf knopf--klein" href="https://geschenkideengenerator.com/" rel="noopener">Live-Seite öffnen<span class="unsichtbar">: geschenkideengenerator.com</span></a>
-        </p>
-      </div>
-    </article>
-
   </div>
 </section>
 
 <section class="arbeit" id="arbeitsweise" aria-labelledby="arbeit-titel">
   <div class="blatt">
     <h2 class="rubrik" id="arbeit-titel">So arbeite ich</h2>
-    <p class="leitsatz"><span>Ich plane,</span> <span>Agenten bauen,</span> <span>ich</span> <span class="leitsatz__tests">reviewe.</span></p>
+    <p class="leitsatz"><span>Ich plane,</span> <span>die Agenten bauen,</span> <span>ich</span> <span class="leitsatz__tests">reviewe.</span></p>
     <div class="arbeit__neben">
-      <p class="arbeit__absatz">Ich teile die Arbeit in Aufgaben und steuere mehrere Agenten parallel. Den Code schreiben die Agenten. Architektur, Review und Fehlersuche liegen bei mir.</p>
+      <p class="arbeit__absatz">Architektur, Datenmodell, Review und Fehlersuche liegen bei mir. Den Code schreiben Coding-Agenten nach meinen Vorgaben, mehrere parallel.</p>
       <p class="wort arbeit__wort"><b>Coding-Agenten</b> KI-Programme, die nach Anweisung Code schreiben und ändern.</p>
     </div>
 
@@ -1627,8 +1629,8 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
   <div class="ueber__kurz" id="kurz-zu-mir">
     <h2 class="abschnitt__titel" id="ueber-titel">Über mich</h2>
     <div class="fliesstext">
-      <p>Ich bin Aleks und lebe in Hamburg. Seit 2022 entwickle ich Software, seit 2025 betreibe ich eigene Produkte am Markt. Im Team gearbeitet habe ich im Restaurant-Service, bei Outava mit einem Geschäftspartner und bei Afuku mit einem zweiten Entwickler.</p>
-      <p>Vier meiner zehn Projekte sind live. Zodiacally, der Geschenkideengenerator und der Hörbuch-Shop machen inzwischen Umsatz.</p>
+      <p>Ich bin Aleks und lebe in Hamburg. Seit 2022 entwickle ich Software, seit 2025 bin ich selbstständig: im Auftrag und mit eigenen Produkten am Markt. Im Team gearbeitet habe ich bei Outava mit meinem Auftraggeber, bei Afuku mit einem zweiten Entwickler und davor im Restaurant-Service.</p>
+      <p>Vier meiner zehn Projekte sind live. Zodiacally, der Geschenkideengenerator und der Hörbuch-Shop machen inzwischen Umsatz. Der Geschenkideengenerator steht bei Google auf Platz 1&nbsp;für die Suche „Geschenke Generator“.</p>
       <p>Jetzt suche ich eine Festanstellung in einem Team. Ich löse Probleme und ziehe durch: Was hakt, packe ich an und bleibe dran, bis es läuft. Mitbringen kann ich meine Arbeitsweise mit Coding-Agenten.</p>
     </div>
   </div>
@@ -1636,11 +1638,12 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
   <div class="ueber__werdegang" id="werdegang">
     <h3 class="rubrik">Werdegang</h3>
     <dl class="zeitleiste">
+      <div><dt>05/2026 bis 10/2026</dt><dd>App-Entwickler im Auftrag (freiberuflich), Hamburg. Für einen Gründer die gesamte Technik der Event-App Outava gebaut.</dd></div>
       <div><dt>Seit 06/2025</dt><dd>Gründer und Entwickler eigener KI-Produkte, Hamburg</dd></div>
       <div><dt>11/2023 bis 05/2025</dt><dd>Eigene Softwareprojekte in Python und Datenanalyse, ab 12/2024 die erste eigene App, danach der Schritt in die Selbstständigkeit.</dd></div>
       <div><dt>09/2022 bis 10/2023</dt><dd>Weiterbildung zum Python-Programmierer, DCI Digital Career Institute. Einjährig in Vollzeit auf Englisch, 1.440&nbsp;Unterrichtseinheiten, darunter Python, Datenbanken und PostgreSQL, Django, APIs, Cloud-Dienste und ein Abschlussprojekt. Abschluss mit Zertifikat vom 12.10.2023.</dd></div>
       <div><dt>03/2022 bis 09/2022</dt><dd>Berufliche Neuorientierung</dd></div>
-      <div><dt>06/2018 bis 02/2022</dt><dd>Servicekraft, Restaurant Il Nonnino, Hamburg. Service und Gästebetreuung, zuletzt mit Verantwortung für das Team im Service.</dd></div>
+      <div><dt>06/2018 bis 02/2022</dt><dd>Servicekraft, Restaurant Il Nonnino, Hamburg. Service und Gästebetreuung, mehrere Jahre im selben Betrieb, zuletzt mit Verantwortung für das Team im Service.</dd></div>
       <div><dt>07/2017</dt><dd>Allgemeine Hochschulreife, Privates Abendgymnasium Brecht, Hamburg</dd></div>
     </dl>
   </div>
