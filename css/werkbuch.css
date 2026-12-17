@@ -1710,3 +1710,13 @@ body.vorschau .projekt:first-child, body.vorschau main > :first-child { padding-
   .fuss.blatt > * { margin-bottom: 0; }
   .fuss__links { display: none; }
 }
+
+/* Runde 16: zweistellige Projektnummer (Projekt 10). Die Ziffer bekommt zwei Spalten, Titel, Kurzzeile und Knoepfe ruecken eine weiter. */
+@media (min-width: 700px) {
+  .projekt__nr--zwei { grid-column: 1 / 3; letter-spacing: -.03em; }
+  .projekt__nr--zwei ~ :is(.projekt__titelfeld, .projekt__kurz, .projekt__tor) { grid-column: 3 / -1; }
+}
+@media (min-width: 1024px) {
+  .projekt__nr--zwei { grid-column: 2 / 4; }
+  .projekt__nr--zwei ~ :is(.projekt__titelfeld, .projekt__kurz, .projekt__tor) { grid-column: 4 / -2; }
+}

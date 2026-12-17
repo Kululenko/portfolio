@@ -83,7 +83,7 @@ if (location.protocol !== "file:") {
 
   <header class="projekt__kopf blatt">
     <p class="kapitelzeile"><span>Projekt 10&nbsp;von 10<span class="kapitelzeile__name"><span class="kapitelzeile__trenner">&nbsp;· </span>Aleks&nbsp;Paramonov</span></span></p>
-    <p class="projekt__nr" aria-hidden="true">10</p>
+    <p class="projekt__nr projekt__nr--zwei" aria-hidden="true">10</p>
     <div class="projekt__titelfeld">
       <h1 class="projekt__titel" id="proteinvergleich-titel">Protein&shy;vergleich</h1>
     </div>
@@ -156,16 +156,7 @@ if (location.protocol !== "file:") {
       <div class="punkt" id="proteinvergleich-punkt-1">
         <h3><span class="punkt__nr" aria-hidden="true">1</span>Jeden Morgen ein Preislauf, mit Prüfdatum an jedem Pulver</h3>
         <div class="punkt__text">
-          <p>Am 12.11.2026 hat der Lauf die Preise von 220&nbsp;der 439&nbsp;Pulver bestätigt. Bei 89&nbsp;Pulvern (Stand 04.11.2026) prüft der Lauf nicht automatisch, weil der Shop den Abruf sperrt oder seine Preise nicht maschinenlesbar zeigt. Bei den übrigen hat die letzte Prüfung nicht geklappt. Dort steht ein älteres Prüfdatum, bei 189&nbsp;Pulvern der 01.11.2026. Auf der Produktseite steht, wie und wann der Preis geprüft wurde.</p>
-          <figure class="balken">
-            <figcaption class="balken__titel">Datum der letzten Preisprüfung</figcaption>
-            <dl>
-              <div style="--wert: 50.1"><dt>12.11.2026</dt><dd><span><span class="balken__zahl">220</span> Pulver</span></dd></div>
-              <div style="--wert: 6.8"><dt>02. bis 11.11.2026</dt><dd><span><span class="balken__zahl">30</span> Pulver</span></dd></div>
-              <div style="--wert: 43.1"><dt>01.11.2026</dt><dd><span><span class="balken__zahl">189</span> Pulver</span></dd></div>
-              <div class="balken__mass" style="--wert: 100"><dt>Alle</dt><dd><span><span class="balken__zahl">439</span> Pulver</span></dd></div>
-            </dl>
-          </figure>
+          <p>Jeden Morgen läuft ein Preislauf in GitHub Actions. Shops, die er nicht lesen kann, prüft alle drei Tage eine geplante Aufgabe. Auf der Produktseite steht, wie und wann der Preis geprüft wurde.</p>
         </div>
       </div>
       <div class="punkt" id="proteinvergleich-punkt-2">

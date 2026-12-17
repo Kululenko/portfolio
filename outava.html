@@ -173,7 +173,7 @@ if (location.protocol !== "file:") {
       <div class="punkt" id="outava-punkt-2">
         <h3><span class="punkt__nr" aria-hidden="true">2</span>KI-Guide auf dem Empfehlungssystem</h3>
         <div class="punkt__text">
-          <p>Das Sprachmodell, Gemma&nbsp;4&nbsp;bei Scaleway in Paris, füllt nur ein festes Schema mit 23&nbsp;Feldern aus, zum Beispiel Absicht, Datum, Formate, Budget und Ausschlüsse. Die Vorschläge ordnet der Server mit denselben Bausteinen wie den Stapel, mit Einwilligung auch nach den Wischen. Schwierig war zum Beispiel „Theater heute Abend“: Im Oktober 2026 kamen dafür Restaurant-Vorschläge, weil der Planer ein bekanntes Ende verlangte, und das fehlte den meisten Bühnen-Veranstaltungen. Seit dem Umbau plant der Guide fehlende Enden mit einer geschätzten Dauer. Für die aktuelle Fassung des KI-Guides gibt es noch keine Messung am Sprachmodell.</p>
+          <p>Das Sprachmodell, Gemma&nbsp;4&nbsp;bei Scaleway in Paris, füllt nur ein festes Schema mit 23&nbsp;Feldern aus, zum Beispiel Absicht, Datum, Formate, Budget und Ausschlüsse. Die Vorschläge ordnet der Server mit denselben Bausteinen wie den Stapel, mit Einwilligung auch nach den Wischen. Schwierig war zum Beispiel „Theater heute Abend“: Im Oktober 2026 kamen dafür Restaurant-Vorschläge, weil der Planer ein bekanntes Ende verlangte, und das fehlte den meisten Bühnen-Veranstaltungen. Seit dem Umbau plant der Guide fehlende Enden mit einer geschätzten Dauer.</p>
           <ol class="ablauf">
             <li>Frage in normalen Sätzen</li>
             <li>Sprachmodell füllt ein festes Schema aus</li>
@@ -187,17 +187,8 @@ if (location.protocol !== "file:") {
       <div class="punkt" id="outava-punkt-3">
         <h3><span class="punkt__nr" aria-hidden="true">3</span>Import und Prüfungen in GitHub Actions</h3>
         <div class="punkt__text">
-          <p>Die Termine kommen aus dem Veranstaltungsfeed der Hamburg Tourismus GmbH, rund 50.000&nbsp;pro Lauf. Über Prüfsummen, eine Art Fingerabdruck, erkennt der Import unveränderte Termine und schreibt nur Geändertes neu. Bei jeder Änderung am Code prüft GitHub Actions getrennt die App, die Server-Funktionen, das Admin-Portal und die Datenbank. Der Import läuft nach Zeitplan und bricht ab, wenn die Einordnung danach nicht stimmt. Neuer Code wird von Hand ausgeliefert, nicht automatisch.</p>
+          <p>Die Termine kommen aus dem Veranstaltungsfeed der Hamburg Tourismus GmbH, rund 50.000&nbsp;pro Lauf. Über Prüfsummen, eine Art Fingerabdruck, erkennt der Import unveränderte Termine und schreibt nur Geändertes neu. Bei jeder Änderung am Code prüft GitHub Actions getrennt die App, die Server-Funktionen, das Admin-Portal und die Datenbank. Der Import läuft nach Zeitplan und bricht ab, wenn die Einordnung danach nicht stimmt.</p>
           <p class="wort"><b>Veranstaltungsfeed</b> Eine Liste mit Veranstaltungen, die andere Programme abrufen können.</p>
-          <figure class="balken">
-            <figcaption class="balken__titel">Dauer der Importläufe</figcaption>
-            <dl>
-              <div style="--wert: 100"><dt>Altes Verfahren, 16.10.2026</dt><dd><span><span class="balken__zahl">97</span> Minuten</span></dd></div>
-              <div style="--wert: 84.5"><dt>Neu, erster Lauf, 22.10.2026</dt><dd><span><span class="balken__zahl">82</span> Minuten</span></dd></div>
-              <div style="--wert: 29.9"><dt>Neu, Folgelauf, 22.10.2026</dt><dd><span><span class="balken__zahl">29</span> Minuten</span></dd></div>
-            </dl>
-            <p class="balken__fuss">Von den 29&nbsp;Minuten des Laufs entfielen rund 20&nbsp;auf den Import selbst, der Rest vor allem auf die Einordnung der Termine.</p>
-          </figure>
         </div>
       </div>
     </div>
@@ -249,7 +240,7 @@ if (location.protocol !== "file:") {
           <li>App in Flutter</li>
         </ol>
         <p>Der KI-Guide läuft als Supabase Edge Function in TypeScript und nutzt Gemma&nbsp;4&nbsp;über Scaleway in Paris.</p>
-        <p>Der Suchindex umfasste am 11.09.2026 rund 59.000&nbsp;Veranstaltungen und über 24.000&nbsp;Orte. Bei den Veranstaltungen sind das mehr, als der Feed an diesem Tag lieferte, weil der Index auch den vorhandenen Bestand enthält. Für App, Server, Portal und Datenimport gibt es über 2.500&nbsp;automatisierte Tests (Stand 22.10.2026).</p>
+        <p>Der Suchindex umfasste am 11.09.2026 rund 59.000&nbsp;Veranstaltungen und über 24.000&nbsp;Orte.</p>
       </details>
     </div>
   </div>

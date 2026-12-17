@@ -100,7 +100,6 @@ if (location.protocol !== "file:") {
         <dd>
           <ul class="standliste">
             <li class="stand--live">Die App bei Google Play wurde zuletzt am 08.10.2026 aktualisiert.</li>
-            <li class="stand--test">Version 1.1.4&nbsp;ist vorbereitet und noch nicht veröffentlicht.</li>
           </ul>
         </dd>
       </div>
@@ -146,7 +145,7 @@ if (location.protocol !== "file:") {
     <div class="beleg blatt" id="zodiacally-punkt-1">
       <div class="beleg__text">
         <h3><span class="beleg__nr" aria-hidden="true">1</span>Eigene Rechenengine, öffentlich nachgemessen</h3>
-        <p>Die Planetenpositionen berechnet eine eigene Rechenengine auf Basis öffentlicher NASA-Daten. Sie ersetzt in Zodiacally die Rechenbibliothek Swiss Ephemeris. Im öffentlichen Messlauf vom 08.11.2026 wich sie bei Sonne und Mond um weniger als ein Hunderttausendstel Grad von der Swiss Ephemeris ab. Bei anderen Himmelskörpern ist die Abweichung größer, bei Chiron bis 930&nbsp;Millibogensekunden. Für denselben Zeitpunkt gerechnet, war das Tierkreiszeichen in 0&nbsp;von 240.000&nbsp;Positionen anders.</p>
+        <p>Die Planetenpositionen berechnet eine eigene Rechenengine auf Basis öffentlicher NASA-Daten. Sie ersetzt in Zodiacally die Rechenbibliothek Swiss Ephemeris. Im öffentlichen Messlauf vom 08.11.2026 wich sie bei Sonne und Mond um weniger als ein Hunderttausendstel Grad von der Swiss Ephemeris ab. Für denselben Zeitpunkt gerechnet, war das Tierkreiszeichen in 0&nbsp;von 240.000&nbsp;Positionen anders.</p>
         <figure class="balken">
           <figcaption class="balken__titel">Größte Abweichung, 08.11.2026</figcaption>
           <dl>
@@ -157,7 +156,7 @@ if (location.protocol !== "file:") {
           <p class="balken__fuss">Gemessen an 20.000&nbsp;Zeitpunkten von 1900 bis 2100. Messbericht und Code sind <a href="https://github.com/Kululenko/zodiacally-ephemeris" rel="noopener">öffentlich einsehbar</a>.</p>
         </figure>
       </div>
-      <figure class="abzug" data-kreis="13.89,89,19.1,4.37" data-notiz-lage="unten-links">
+      <figure class="abzug">
         <div class="abzug__flaeche">
           <div class="abzug__rahmen">
             <p class="abzug__kopf"><span>zodiacally.com</span></p>
@@ -165,7 +164,6 @@ if (location.protocol !== "file:") {
               <img src="assets/zodiacally/messung-900.webp" srcset="assets/zodiacally/messung-900.webp 900w, assets/zodiacally/messung.webp 1800w" sizes="(min-width: 1024px) 46vw, (min-width: 700px) 80vw, 92vw" width="1800" height="972" loading="lazy" decoding="async" alt="Überschrift „14- bis 24-mal schneller pro Chart, sobald alles geladen ist“. Darunter eine Tabelle mit Rechenzeiten der Zodiacally Ephemeris und der Swiss Ephemeris für vier Aufgaben und Erläuterungen zum Messaufbau und zur Startzeit.">
             </a>
           </div>
-          <p class="abzug__notiz">Auch das steht dort: Beim Start ist die Swiss Ephemeris schneller.</p>
         </div>
         <figcaption><b>2.2</b> Die Seite zur Rechenengine auf zodiacally.com. Am 08.11.2026 auf einem Apple&nbsp;M1&nbsp;war die Rechenengine pro Horoskop 14-mal schneller, sobald alles geladen war. Die 24&nbsp;im Bild stammt aus der Messung vom 04.11.2026 auf einem anderen Rechner.</figcaption>
       </figure>
@@ -174,7 +172,7 @@ if (location.protocol !== "file:") {
     <div class="beleg beleg--bild-links blatt" id="zodiacally-punkt-2">
       <div class="beleg__text">
         <h3><span class="beleg__nr" aria-hidden="true">2</span>KI-Texte aus berechneten Werten</h3>
-        <p>Die KI bekommt die berechneten Planetenpositionen und Konstellationen als festen Datensatz und schreibt daraus die Deutung. Im Abschnitt „Astrologische Belege“ des Beispiel-Readings steht neben jedem Deutungstext die Konstellation, auf die er sich stützt. Prüfskripte gleichen Deutung und berechnete Werte ab. Ein dokumentierter Lauf vom 06.09.2026 prüfte zwei erfundene Profile ohne Befund, damals noch mit der Swiss Ephemeris.</p>
+        <p>Die KI bekommt die berechneten Planetenpositionen und Konstellationen als festen Datensatz und schreibt daraus die Deutung. Im Abschnitt „Astrologische Belege“ des Beispiel-Readings steht neben jedem Deutungstext die Konstellation, auf die er sich stützt. Prüfskripte gleichen Deutung und berechnete Werte ab.</p>
         <p class="wort"><b>Konstellation</b> Wie die Planeten zueinander stehen.</p>
       </div>
       <figure class="abzug">
@@ -192,20 +190,8 @@ if (location.protocol !== "file:") {
 
     <div class="beleg blatt" id="zodiacally-punkt-3">
       <div class="beleg__text">
-        <h3><span class="beleg__nr" aria-hidden="true">3</span>Bezahlung mit Stripe und ein voller Testlauf</h3>
-        <p>Die Website hat eine Anmeldung mit Konto, bezahlt wird über den Zahlungsdienst Stripe. Für App und Website zusammen gibt es über 4.000&nbsp;automatisierte Tests.</p>
-        <div class="zettel">
-          <table class="zahlen">
-            <caption>Letzter voller Lauf der App am 30.10.2026</caption>
-            <tbody>
-              <tr><th scope="row">3.056</th><td>Tests</td></tr>
-              <tr><th scope="row">2.924</th><td>bestanden</td></tr>
-              <tr><th scope="row">9</th><td>fehlgeschlagen: 6&nbsp;Tests erwarteten noch den früheren Kaufablauf, 2&nbsp;scheiterten an Zeilenenden einer Datendatei, 1&nbsp;an einer zu engen Bildgrenze unter Windows</td></tr>
-              <tr><th scope="row">123</th><td>übersprungen, 122&nbsp;davon in früheren Kauf- und Freischaltoberflächen</td></tr>
-            </tbody>
-          </table>
-          <p class="zettel__fuss">Die gezielten Nachtests bestanden. Einen zweiten vollen Lauf gab es nicht.</p>
-        </div>
+        <h3><span class="beleg__nr" aria-hidden="true">3</span>Konto und Bezahlung mit Stripe</h3>
+        <p>Die Website hat eine Anmeldung mit Konto, bezahlt wird über den Zahlungsdienst Stripe. Die Daten liegen in PostgreSQL bei Supabase mit Row Level Security.</p>
       </div>
       <div class="abzugreihe" data-falten="1">
         <figure class="abzug">
@@ -271,7 +257,7 @@ if (location.protocol !== "file:") {
     <p class="fall-ende__kapitel">Weiter: Projekt 3&nbsp;von 10</p>
     <a class="fall-ende__naechstes" href="geschenkideen.html">
       <span class="fall-ende__ziffer" aria-hidden="true">3</span>
-      <span class="fall-ende__name">Geschenkideengenerator</span>
+      <span class="fall-ende__name">Geschenk&shy;ideen&shy;generator</span>
       <span class="fall-ende__kurz">Geschenkideen-Website mit KI-Suche</span>
       <img class="fall-ende__bild" src="assets/projekte/geschenkideen-900.webp" alt="" width="900" height="563" loading="lazy">
     </a>
