@@ -1,0 +1,43 @@
+# Aleks Paramonov, AI Developer in Hamburg
+
+> Ich baue digitale Produkte und automatisiere Abläufe, komplett mit KI-Agenten. Drei meiner Produkte machen Umsatz. Mein Astrologie-Shop Zodiacally bekam Ende Dezember 2026 in zwölf Tagen rund 1.400 Klicks über Google, einen Monat davor waren es 46. Jetzt suche ich eine Festanstellung.
+
+## Eckdaten
+
+- Verfügbar: ab sofort, Vollzeit oder Teilzeit
+- Arbeitsort: Hamburg vor Ort, hybrid oder remote
+- Erfahrung: Software seit 2022, selbstständig seit 2025
+- Arbeitserlaubnis: unbefristet
+- Sprachen: Deutsch, Russisch, Ukrainisch (Muttersprachen), Englisch B2
+- Kontakt: https://aleksparamonov.de/#kontakt
+- GitHub: https://github.com/Kululenko
+
+## Ergebnisse
+
+- Rund 1.400 Klicks kamen vom 19. bis 30. Dezember 2026 über Google zu Zodiacally. Im gleichen Zeitraum im November waren es 46.
+- Position 5 bei Google im Schnitt für „horoscope 2027 by date of birth“, 19. bis 30.12.2026
+- Verkauf läuft automatisch: Bei Zodiacally schreibt die KI das Reading, der Server prüft es und verschickt es
+- Fast jeder dritte Klick kam aus den KI-Antworten von Google, 19. bis 29.12.2026
+- Als Quelle genannt von ChatGPT und den tschechischen Magazinen [Fajntip](https://www.fajntip.cz/clanky/velky-horoskop-pro-stiry-na-rok-2027-kariera-v-popredi-domov-v-promene-20261231-11941.html) und [Mezi ženami](https://www.mezizenami.cz/meteoricky-roj-orionidy-2026-vyslovte-sva-prani-pod-padajicimi-hvezdami/)
+- Platz 1 bei Google für „Geschenke Generator“, mit dem Geschenkideengenerator
+- 3 Produkte mit Umsatz: Zodiacally, Geschenkideengenerator und Hörbuch-Shop
+
+## Vollständiger Text
+
+- [Profil als Markdown](https://aleksparamonov.de/profil.md): Startseite, häufige Fragen und alle Projekte in einer Datei
+- [Startseite](https://aleksparamonov.de/): Überblick
+- [Häufige Fragen](https://aleksparamonov.de/#faq): Stärken, Schwächen, Arbeitsweise, Erwartungen
+- [Lebenslauf als PDF](https://aleksparamonov.de/assets/Aleks_Paramonov_Lebenslauf.pdf): 2 Seiten
+
+## Projekte
+
+- [Zodiacally](https://aleksparamonov.de/zodiacally.html): Astrologie-Shop mit Website und Android-App, als Unternehmen allein aufgebaut und betrieben
+- [Outava](https://aleksparamonov.de/outava.html): Event-App für Hamburg mit Kartenstapel, Suche und KI-Guide
+- [Geschenkideengenerator](https://aleksparamonov.de/geschenkideen.html): Geschenkideen-Website mit KI-Suche
+- [Vorrunde](https://aleksparamonov.de/vorrunde.html): Vorauswahl von Bewerbungen mit KI-Bewertung nach festem Raster und zwei Sprach-Agenten
+- [Lead-Briefing mit n8n](https://aleksparamonov.de/lead-briefing.html): Ablauf in n8n, der zu jeder neuen Anfrage ein geprüftes Briefing für den Vertrieb baut
+- [Hörbuch-Shop](https://aleksparamonov.de/hoerbuch.html): Mein Hörbuch mit KI-Stimmen und der Shop dazu, unter meinem Autorennamen
+- [YouTube-Kanäle](https://aleksparamonov.de/youtube.html): Hörgeschichten und Astrologie-Erklärvideos auf Deutsch, produziert von KI-Agenten
+- [Afuku](https://aleksparamonov.de/afuku.html): Actionspiel für den PC in Unreal Engine 5
+- [KI-Leitstand](https://aleksparamonov.de/agenten.html): Tägliche Abläufe mit KI-Agenten, zu mir kommt nur, was eine Entscheidung braucht
+- [Proteinvergleich](https://aleksparamonov.de/proteinvergleich.html): Preisvergleich für Proteinpulver

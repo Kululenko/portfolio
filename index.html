@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aleks Paramonov, AI Developer in Hamburg</title>
-<meta name="description" content="Portfolio von Aleks Paramonov, AI Developer in Hamburg. Web-Anwendungen, Apps und Abläufe mit KI und n8n. Zehn Projekte.">
+<meta name="description" content="Aleks Paramonov, AI Developer in Hamburg. Zehn Projekte, komplett mit KI-Agenten gebaut, drei davon mit Umsatz. Mit Ergebnissen, häufigen Fragen und Lebenslauf.">
+<link rel="canonical" href="https://aleksparamonov.de/">
+<meta property="og:url" content="https://aleksparamonov.de/">
+<link rel="alternate" type="text/markdown" href="profil.md" title="Profil als Text">
 <meta property="og:title" content="Aleks Paramonov, AI Developer in Hamburg">
-<meta property="og:description" content="Portfolio von Aleks Paramonov, AI Developer in Hamburg. Web-Anwendungen, Apps und Abläufe mit KI und n8n. Zehn Projekte.">
+<meta property="og:description" content="Aleks Paramonov, AI Developer in Hamburg. Zehn Projekte, komplett mit KI-Agenten gebaut, drei davon mit Umsatz. Mit Ergebnissen, häufigen Fragen und Lebenslauf.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:image" content="https://aleksparamonov.de/assets/kopf/teilen.jpg">
@@ -141,13 +144,14 @@ if (location.protocol !== "file:") {
   #oben .kopf__werdegang li:first-child { position: relative; font-size: .98rem; padding: 0; border-left: 0; }
   #oben .kopf__werdegang li::before { content: ""; position: absolute; top: 0; bottom: 0; left: -12px; border-left: 1px solid var(--linie); }
 }
-#oben .assistent-auf { cursor: pointer; }
-html:not(.js) #oben .assistent-auf { display: none; }
-#oben .assistent-auf::before {
+.assistent-auf { cursor: pointer; }
+html:not(.js) .assistent-auf { display: none; }
+.assistent-auf::before {
   content: ""; flex: none; width: .7em; height: .7em; border-radius: 50%;
   background: var(--gruen); box-shadow: 0 0 0 2px var(--zettel), 0 0 0 3.5px var(--tinte);
 }
 #oben .assistent {
+  outline: 2px solid var(--zettel);
   position: fixed; z-index: 50; inset: auto var(--rand) 18px auto;
   width: min(27rem, calc(100vw - 2 * var(--rand))); max-width: none;
   max-height: calc(100dvh - var(--leiste-h) - 48px);
@@ -168,6 +172,8 @@ html:not(.js) #oben .assistent-auf { display: none; }
 #oben .assistent__zu:focus-visible { outline: 3px solid var(--zettel); outline-offset: 2px; }
 #oben .assistent__inhalt { overflow: auto; overscroll-behavior: contain; padding: 18px 18px 14px; }
 #oben .assistent__text { font-size: var(--t-text); line-height: 1.4; text-wrap: pretty; }
+#oben .assistent__frage { margin-top: 14px; padding: 10px 14px; border-left: 4px solid var(--gruen); background: var(--papier); font-weight: 500; line-height: 1.35; }
+#oben .assistent[data-laeuft] .assistent__frage { display: none; }
 #oben .assistent__knoepfe { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
 #oben .assistent__knoepfe .knopf { flex: 1 1 auto; cursor: pointer; }
 #oben .assistent__knoepfe .knopf:disabled { cursor: progress; opacity: .6; }
@@ -264,7 +270,91 @@ html:not(.js) #oben .assistent-auf { display: none; }
 .arbeit.ki-zeigt { outline-color: var(--tinte); }
 .arbeit.ki-zeigt > .ki-marke { border-color: var(--tinte); }
 body:has(#assistent[data-laeuft]) { padding-bottom: 7.5rem; }
-@media print { #oben .assistent-auf, #oben .assistent, .ki-marke { display: none; } .ki-zeigt { outline: 0; } }
+@media print { .assistent-auf, #oben .assistent, .ki-marke { display: none; } .ki-zeigt { outline: 0; } }
+@media print { #oben .kopf__link[href]::after { content: none !important; } }
+</style>
+<style>
+#fragen { background: var(--tinte); color: var(--zettel); margin-top: 36px; padding-block: 32px 34px; }
+#fragen[hidden], html:not(.js) #fragen, html:not(.js) .leiste__ki, .leiste__ki[hidden] { display: none; }
+#fragen .fragen__titel { font-family: var(--f-plakat); font-weight: 900; letter-spacing: -.012em; font-size: var(--t-rubrik); line-height: .98; text-wrap: balance; }
+#fragen .fragen__text { margin-top: 16px; font-size: var(--t-vorspann); line-height: 1.3; font-weight: 500; text-wrap: pretty; }
+#fragen .fragen__start { margin-top: 20px; }
+#fragen .fragen__start .knopf {
+  width: 100%; min-height: 64px; padding: 14px 26px; cursor: pointer;
+  background: var(--gruen-hell); color: var(--tinte); border-color: var(--gruen-hell); box-shadow: 5px 5px 0 var(--zettel); font-size: 1.125rem;
+}
+#fragen .fragen__start .knopf::before { background: var(--tinte); }
+#fragen .fragen__oder { margin-top: 24px; font-family: var(--f-etikett); font-weight: 700; font-size: var(--t-etikett-gross); line-height: 1.3; }
+#fragen .fragen__liste { display: grid; gap: 8px; margin-top: 10px; }
+#fragen .fragen__frage {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; height: 100%; min-height: 48px; padding: 9px 14px; cursor: pointer;
+  background: transparent; color: var(--zettel); border: 2px solid var(--zettel);
+  font-family: var(--f-text); font-size: 1.0625rem; font-weight: 500; line-height: 1.25; text-align: left;
+}
+#fragen .fragen__frage::after { content: "\2192"; content: "\2192" / ""; flex: none; color: var(--gruen-hell); }
+@media (hover: hover) and (pointer: fine) {
+  #fragen .fragen__frage:hover { background: var(--zettel); color: var(--tinte); }
+  #fragen .fragen__frage:hover::after { color: var(--gruen-tief); }
+  #fragen .fragen__start .knopf:hover { box-shadow: 7px 7px 0 var(--zettel); }
+}
+#fragen :focus-visible { outline: 3px solid var(--gruen-hell); outline-offset: 3px; box-shadow: none; }
+#fragen .fragen__hinweis a { color: var(--gruen-hell); text-decoration: underline; text-underline-offset: .18em; }
+#fragen .fragen__hinweis { margin-top: 16px; font-size: var(--t-klein); line-height: 1.4; }
+@media (min-width: 700px) {
+  #fragen { margin-top: 44px; padding-block: 48px 50px; }
+  #fragen .fragen__start .knopf { width: auto; }
+  #fragen .fragen__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  #fragen .blatt > * { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  #fragen .fragen__titel { grid-column: 2 / 7; grid-row: 1 / span 2; }
+  #fragen .fragen__text { grid-column: 2 / 7; grid-row: 3; }
+  #fragen .fragen__start { grid-column: 7 / -2; grid-row: 1; margin-top: 0; }
+  #fragen .fragen__oder { grid-column: 7 / -2; grid-row: 2; }
+  #fragen .fragen__liste { grid-column: 7 / -2; grid-row: 3; align-content: start; }
+  #fragen .fragen__hinweis { grid-column: 7 / -2; grid-row: 4; }
+}
+@media print { #fragen { display: none; } }
+</style>
+<style>
+#beweise { padding-top: var(--abschnitt); }
+#beweise .beweise__vorspann { margin-top: 16px; font-size: var(--t-vorspann); line-height: 1.27; font-weight: 500; text-wrap: pretty; }
+#beweise .anstieg { margin-top: 24px; padding: 18px 16px 14px; background: var(--zettel); border: 2px solid var(--tinte); min-width: 0; }
+#beweise .anstieg__zahl { display: block; font-family: var(--f-plakat); font-weight: 900; font-size: clamp(2.6rem, 11vw, 4.6rem); line-height: .9; letter-spacing: -.012em; }
+#beweise .anstieg__satz { display: block; margin-top: 8px; font-size: 1.0625rem; line-height: 1.4; }
+#beweise .anstieg__bild { display: flex; align-items: flex-end; gap: 2px; height: 170px; margin-top: 30px; border-bottom: 2px solid var(--tinte); }
+#beweise .anstieg__bild span { position: relative; flex: 1 1 0; min-width: 0; height: 100%; }
+#beweise .anstieg__bild span::before { content: ""; position: absolute; inset: auto 0 0 0; height: var(--h); min-height: 2px; background: var(--tinte-2); border-radius: 2px 2px 0 0; }
+#beweise .anstieg__bild .anstieg__an::before { background: var(--gruen); }
+#beweise .anstieg__bild b { position: absolute; left: 0; bottom: calc(var(--h) + 4px); font-family: var(--f-etikett); font-weight: 700; font-size: var(--t-etikett-gross); line-height: 1; }
+#beweise .anstieg__bild span:last-child b { left: auto; right: 0; }
+@media (hover: hover) and (pointer: fine) { #beweise .anstieg__bild span:hover::before { background: var(--tinte); } }
+#beweise .anstieg__achse { position: relative; height: 1.5em; margin-top: 6px; font-family: var(--f-etikett); font-weight: 700; font-size: var(--t-etikett); line-height: 1.3; }
+#beweise .anstieg__achse span { position: absolute; left: 0; }
+#beweise .anstieg__achse span:nth-child(2) { left: 58.6%; }
+#beweise .anstieg__achse span:nth-child(3) { left: auto; right: 0; }
+#beweise .anstieg__quelle { margin-top: 10px; font-size: var(--t-klein); line-height: 1.4; }
+#beweise .beweise__liste { margin-top: 24px; border-bottom: 1px solid var(--linie); }
+#beweise .beweise__liste li { padding: 12px 0 13px; border-top: 1px solid var(--linie); font-size: 1.0625rem; line-height: 1.4; }
+#beweise .beweise__liste li:first-child { border-top: 2px solid var(--tinte); }
+#beweise .beweise__liste b { display: block; font-family: var(--f-plakat); font-weight: 900; font-size: 1.75rem; line-height: 1; margin-bottom: 4px; }
+#beweise .beweise__vergleich { margin-top: 18px; padding-left: 14px; border-left: 4px solid var(--gruen); font-size: 1.0625rem; line-height: 1.42; }
+@media (min-width: 700px) {
+  #beweise > * { grid-column: 1 / -1; }
+  #beweise .anstieg { padding: 24px 24px 18px; }
+  #beweise .anstieg__bild { height: 220px; }
+}
+@media (min-width: 1024px) {
+  #beweise .abschnitt__titel { grid-column: 2 / 7; grid-row: 1; }
+  #beweise .beweise__vorspann { grid-column: 7 / -2; grid-row: 1; margin-top: 4px; }
+  #beweise .anstieg { grid-column: 2 / 9; grid-row: 2 / span 2; margin-top: 36px; align-self: start; }
+  #beweise .anstieg__bild { height: 260px; }
+  #beweise .beweise__liste { grid-column: 9 / -2; grid-row: 2; margin-top: 36px; }
+  #beweise .beweise__vergleich { grid-column: 9 / -2; grid-row: 3; align-self: start; }
+}
+#beweise .anstieg__bild span::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; forced-color-adjust: none; }
+@media print { #beweise .anstieg { break-inside: avoid; } }
+@media (max-width: 359.98px) { #beweise .anstieg__achse span:nth-child(2) { display: none; } }
 </style>
 <style>
 #projekte { padding-top: var(--abschnitt); }
@@ -510,7 +600,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
 #arbeitsweise .leitsatz span:nth-child(1) { grid-column: 1; grid-row: 1; align-self: end; padding-right: 2.4cqi; }
 #arbeitsweise .leitsatz span:nth-child(2) { grid-column: 1; grid-row: 2; padding-right: 2.4cqi; align-self: start; margin-top: .9cqi; }
 #arbeitsweise .leitsatz span:nth-child(3) { grid-column: 2; grid-row: 1; align-self: end; }
-#arbeitsweise .leitsatz .leitsatz__tests { grid-column: 2; grid-row: 2; font-size: 16.5cqi; line-height: .78; margin: 0; align-self: start; }
+#arbeitsweise .leitsatz .leitsatz__tests { grid-column: 2; grid-row: 2; font-size: 11.9cqi; line-height: .78; margin: 0; align-self: start; }
 #arbeitsweise .arbeit__neben { margin-top: 16px; min-width: 0; }
 #arbeitsweise .arbeit__absatz { font-size: 1.0625rem; line-height: 1.45; font-weight: 500; max-width: 34em; text-wrap: pretty; }
 #arbeitsweise .wort { color: var(--tinte); border-left-color: var(--tinte); }
@@ -614,6 +704,44 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
 }
 </style>
 <style>
+#faq { padding-top: var(--abschnitt); }
+#faq .faq__vorspann { margin-top: 14px; font-size: var(--t-vorspann); line-height: 1.27; font-weight: 500; }
+#faq .faq__ki { margin-top: 18px; }
+#faq .faq__ki .knopf { cursor: pointer; }
+#faq .faq__liste { margin-top: 26px; min-width: 0; }
+#faq .rubrik { margin: 0 0 12px; }
+#faq .frage + .rubrik { margin-top: 36px; }
+#faq .frage { border-top: 2px solid var(--tinte); scroll-margin-top: calc(var(--leiste-h) + 16px); }
+#faq .frage:last-child, #faq .frage:has(+ .rubrik) { border-bottom: 2px solid var(--tinte); }
+#faq summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 52px; padding: 11px 0;
+  font-family: var(--f-plakat); font-weight: 900; font-size: 1.5rem; line-height: 1.08; letter-spacing: 0; word-spacing: .06em; cursor: pointer; list-style: none;
+}
+#faq summary::-webkit-details-marker { display: none; }
+#faq summary::after { content: "+"; content: "+" / ""; flex: none; font-size: 1.9rem; line-height: .8; color: var(--gruen-tief); }
+#faq .frage[open] > summary::after { content: "\2212"; content: "\2212" / ""; }
+@media (hover: hover) and (pointer: fine) {
+  #faq summary:hover { text-decoration: underline; text-decoration-color: var(--gruen); text-decoration-thickness: 3px; text-underline-offset: .16em; }
+}
+#faq .frage__antwort { padding: 0 0 18px; max-width: 38em; font-size: var(--t-text); line-height: 1.48; }
+#faq .frage__antwort p + p, #faq .frage__antwort ul + p { margin-top: .7em; }
+#faq .frage__antwort li { position: relative; padding-left: 1.3em; }
+#faq .frage__antwort li + li { margin-top: 6px; }
+#faq .frage__antwort li::before { content: ""; position: absolute; left: 0; top: .66em; width: .7em; height: 2px; background: var(--tinte); }
+@media (min-width: 700px) {
+  #faq > * { grid-column: 1 / -1; }
+  #faq summary { font-size: 1.75rem; min-height: 58px; }
+}
+@media (min-width: 1024px) {
+  #faq .faq__kopf { grid-column: 2 / 7; }
+  #faq .faq__liste { grid-column: 7 / -2; margin-top: 8px; }
+}
+@media print {
+  #faq .faq__ki { display: none; }
+  #faq .frage::details-content { content-visibility: visible; display: block; height: auto; }
+}
+</style>
+<style>
 #ueber-mich .ueber__werdegang,
 #ueber-mich .ueber__kenntnisse,
 #ueber-mich .ueber__sprachen { margin-top: 48px; }
@@ -693,6 +821,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
   #kontakt .kontakt__name { font-size: 1.1875rem; }
 }
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aleksparamonov.de/#website","url":"https://aleksparamonov.de/","name":"Aleks Paramonov, AI Developer in Hamburg","inLanguage":"de"},{"@type":"ProfilePage","@id":"https://aleksparamonov.de/#seite","url":"https://aleksparamonov.de/","inLanguage":"de","dateModified":"2026-12-31","isPartOf":{"@id":"https://aleksparamonov.de/#website"},"mainEntity":{"@id":"https://aleksparamonov.de/#person"}},{"@type":"Person","@id":"https://aleksparamonov.de/#person","name":"Aleks Paramonov","jobTitle":"AI Developer","description":"AI Developer in Hamburg. KI-Automatisierung und Softwareentwicklung.","url":"https://aleksparamonov.de/","image":"https://aleksparamonov.de/assets/kopf/portrait.webp","sameAs":["https://github.com/Kululenko"],"address":{"@type":"PostalAddress","addressLocality":"Hamburg","addressCountry":"DE"},"knowsLanguage":["de","ru","uk","en"],"knowsAbout":["KI-Agenten","Workflow-Automatisierung","n8n","LLM-Integration","Claude Code","Codex","SEO","GEO","ElevenLabs API"]},{"@type":"FAQPage","@id":"https://aleksparamonov.de/#faq","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Warum sollten wir Sie einstellen?","acceptedAnswer":{"@type":"Answer","text":"Weil meine Produkte funktionieren, gefunden und gekauft werden. Ich plane sie, baue sie mit KI-Agenten, bringe sie bei Google und in KI-Antworten nach vorn und verkaufe sie. Das alles mache ich allein. Ich verstehe die Technik und denke wirtschaftlich: Mich interessiert, ob eine Lösung am Ende etwas bringt."}},{"@type":"Question","name":"Schreiben Sie wirklich keinen Code selbst?","acceptedAnswer":{"@type":"Answer","text":"Ja, das stimmt. Ich schreibe keinen Code von Hand und lese ihn auch nicht Zeile für Zeile. Das machen KI-Agenten wie Claude Code und Codex. Ich lege fest, was entstehen soll, prüfe das Ergebnis und verantworte es. Die Grundlagen kenne ich aus der Zeit davor: ein Jahr Weiterbildung in Vollzeit mit Python, Datenbanken und Backend, dazu Kurse auf Udemy und viel Stack Overflow. Deshalb verstehe ich, was die Agenten bauen und wo etwas schiefgehen kann."}},{"@type":"Question","name":"Wie sichern Sie die Qualität, ohne den Code zu lesen?","acceptedAnswer":{"@type":"Answer","text":"Selbst ausprobieren: Ich klicke alles durch wie ein Kunde, auch am Handy. Zweite KI: Ein anderer Agent prüft die Arbeit des ersten. Automatische Tests: Sie prüfen die wichtigen Abläufe, bei Outava zum Beispiel bei jeder Änderung am Code. Freigabe: Neue Funktionen gehen nur mit meinem Ja live. Feste Abläufe wie die täglichen Zodiacally-Folgen auf YouTube veröffentlichen selbst. Für das Ergebnis stehe ich gerade. Wenn bei Ihnen zusätzlich ein Entwickler den Code freigibt, passt das gut dazu."}},{"@type":"Question","name":"Was unterscheidet Sie von anderen Bewerbern?","acceptedAnswer":{"@type":"Answer","text":"Bei mir hört die Arbeit nicht mit dem Bauen auf. Ich habe mich auch um Suchmaschinen, KI-Suchen, Werbeanzeigen, Newsletter, Videos und den Verkauf gekümmert. Mit Zodiacally trete ich allein gegen Astrologie-Anbieter mit ganzen Teams an und stehe bei Google trotzdem auf der ersten Seite, zum Beispiel für „horoscope 2027 by date of birth“ (Dezember 2026)."}},{"@type":"Question","name":"Was sind Ihre Stärken?","acceptedAnswer":{"@type":"Answer","text":"Ich denke sehr analytisch. Ein Problem nehme ich Stück für Stück auseinander und bleibe dran, bis es gelöst ist. So ist für Zodiacally eine eigene Rechenengine für Planetenpositionen entstanden. Und ich probiere ständig neue KI-Werkzeuge aus: für Agenten, Sprache, Bilder, Video und Automatisierung."}},{"@type":"Question","name":"Was sind Ihre Schwächen?","acceptedAnswer":{"@type":"Answer","text":"In einem größeren Entwicklerteam habe ich noch nicht gearbeitet, bisher baue ich meist allein mit KI. Manche Abläufe sind für mich selbstverständlich, weil ich sie nie in Worte fassen musste. Sie anderen zu erklären, muss ich am Anfang üben. Ich bin aber sicher, dass das schnell geht. Spontane Antworten sind nicht meine Stärke. Ich denke erst in Ruhe nach, dafür ist die Antwort dann durchdacht. Und ich verkaufe mich selbst nicht gut. Deshalb gibt es diese Seite."}},{"@type":"Question","name":"Wie arbeiten Sie mit anderen zusammen?","acceptedAnswer":{"@type":"Answer","text":"Bei Outava habe ich mit meinem Auftraggeber gearbeitet, bei Afuku mit einem zweiten Entwickler. Davor war ich mehrere Jahre im Service eines Restaurants, zuletzt mit Verantwortung für das Team. Zuhören, abstimmen und einen vollen Abend gemeinsam schaffen, das kenne ich."}},{"@type":"Question","name":"Was passiert, wenn etwas kaputtgeht?","acceptedAnswer":{"@type":"Answer","text":"Zuerst stelle ich den Fehler nach, dann grenze ich ihn mit einem KI-Agenten ein. Kommt der nicht weiter, setze ich ein anderes KI-Modell darauf an. Live geht die Reparatur erst, wenn ich sie selbst ausprobiert habe."}},{"@type":"Question","name":"Wie gehen Sie mit vertraulichen Daten um?","acceptedAnswer":{"@type":"Answer","text":"Ich frage zuerst: Was muss die KI wirklich sehen? In meinem Projekt Vorrunde bekommt das Sprachmodell, das die Bewerbungen bewertet, zum Beispiel weder Name noch E-Mail-Adresse oder Mobilnummer. Welche Werkzeuge und Daten erlaubt sind, legen Sie fest, daran halte ich mich."}},{"@type":"Question","name":"Warum eine Festanstellung, wenn Ihre Produkte Umsatz machen?","acceptedAnswer":{"@type":"Answer","text":"Aus zwei Gründen. Ich möchte ein sicheres Einkommen, damit ich mich ganz aufs Bauen konzentrieren kann. Und ich möchte echte Probleme aus Firmen lösen, an die ich allein nie herankomme."}},{"@type":"Question","name":"Was wird dann aus Ihren eigenen Produkten?","acceptedAnswer":{"@type":"Answer","text":"Sie laufen fast von allein. Im Schnitt brauchen sie eine Stunde alle zwei Tage, und die nehme ich mir in meiner Freizeit. Die Stelle geht vor."}},{"@type":"Question","name":"Was erwarten Sie von einem Unternehmen?","acceptedAnswer":{"@type":"Answer","text":"KI-Agenten sind erlaubt: Ich darf mit Werkzeugen wie Claude Code und Codex arbeiten. Klare Aufgaben: Sie geben mir ein Problem, ich löse es in Ruhe und zeige das Ergebnis. Zeit zum Denken: konzentriertes Arbeiten statt vieler Besprechungen."}},{"@type":"Question","name":"Welche Aufgaben passen zu Ihnen?","acceptedAnswer":{"@type":"Answer","text":"Abläufe, die heute jemand von Hand erledigt: Anfragen sortieren, Unterlagen prüfen, Daten übertragen, Texte vorbereiten. Dazu KI-Funktionen für Ihre Produkte, interne Werkzeuge und die Sichtbarkeit bei Google und in KI-Suchen. Beispiele sind Vorrunde für Bewerbungen und das Lead-Briefing für den Vertrieb."}},{"@type":"Question","name":"Wann, wo und zu welchem Gehalt?","acceptedAnswer":{"@type":"Answer","text":"Ich kann sofort anfangen, in Vollzeit oder Teilzeit, in Hamburg vor Ort, hybrid oder remote. Über das Gehalt spreche ich gern persönlich. Ich orientiere mich am Markt und an der Aufgabe."}},{"@type":"Question","name":"Was möchten Sie von uns wissen?","acceptedAnswer":{"@type":"Answer","text":"Welcher Ablauf kostet Ihr Team heute die meiste Zeit? Mit welchen KI-Werkzeugen darf ich arbeiten, und an welche Daten darf die KI? Was soll nach sechs Monaten besser laufen als heute? Wer entscheidet mit mir, was gebaut wird und was live geht?"}}]}]}</script>
 <script src="js/werkbuch.js" defer></script>
 </head>
 <body>
@@ -701,8 +830,10 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
   <div class="leiste__innen">
     <a class="leiste__marke" href="#oben">Aleks Paramonov</a>
     <ul class="leiste__wege">
+      <li class="leiste__breit leiste__ki"><a href="#fragen">KI fragen</a></li>
       <li><a href="#projekte">Projekte</a></li>
       <li class="leiste__breit"><a href="#arbeitsweise">Arbeitsweise</a></li>
+      <li><a href="#faq">FAQ</a></li>
       <li><a href="#ueber-mich">Über mich</a></li>
       <li><a href="#kontakt">Kontakt</a></li>
     </ul>
@@ -728,12 +859,12 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
     <img src="assets/kopf/portrait.webp" width="435" height="580" alt="Porträt von Aleks Paramonov: dunkles Sakko, weißes Hemd, im Hintergrund ein Regal und eine Schreibtischlampe" fetchpriority="high">
   </figure>
 
-  <p class="kopf__satz">Ich baue Web-Anwendungen, Apps und KI-Funktionen und automatisiere Abläufe mit KI und n8n. Dazu gehören ein Lead-Briefing in n8n, das jede neue Anfrage mit der Website der Firma anreichert, eine Rechenengine für Planetenpositionen und ein Empfehlungssystem für eine Event-App. Jetzt suche ich eine Festanstellung in einem Team.</p>
+  <p class="kopf__satz">Ich baue digitale Produkte und automatisiere Abläufe, komplett mit KI-Agenten. Drei meiner Produkte machen Umsatz. Mein Astrologie-Shop Zodiacally bekam Ende Dezember 2026 in zwölf Tagen rund 1.400&nbsp;Klicks über Google, einen Monat davor waren es 46. Jetzt suche ich eine Festanstellung.</p>
 
   <p class="kopf__knoepfe">
-    <a class="knopf knopf--haupt" href="#projekte">Projekte ansehen</a>
+    <button type="button" class="knopf knopf--haupt assistent-auf" data-assistent-auf aria-haspopup="dialog">Sprach-Assistent fragen</button>
+    <a class="knopf" href="#projekte">Projekte ansehen</a>
     <a class="knopf" href="assets/Aleks_Paramonov_Lebenslauf.pdf" target="_blank" rel="noopener">Lebenslauf als PDF (2&nbsp;Seiten)</a>
-    <button type="button" class="knopf assistent-auf" data-assistent-auf aria-haspopup="dialog">Sprach-Assistent fragen</button>
     <a class="kopf__link" href="mailto:alex.pmail1110@gmail.com?subject=AI%20Developer%2C%20Aleks%20Paramonov">E-Mail schreiben</a>
     <a class="kopf__link" href="https://vorrunde-demo.vercel.app/?demo=gast" target="_blank" rel="noopener">Demo von Vorrunde öffnen</a>
   </p>
@@ -752,7 +883,8 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
       <button type="button" class="assistent__zu">Schließen</button>
     </div>
     <div class="assistent__inhalt">
-      <p class="assistent__text" id="assistent-text">Stellen Sie Ihre Fragen zu meinen Projekten laut. Es antwortet ein KI-Sprach-Agent, nicht ich selbst. Er kennt den Text dieser Seite und je Projekt eine Zusammenfassung aus dem Code. Die Seite fährt dabei zu dem Projekt, über das die KI gerade spricht. Die Bilder blättern Sie selbst durch.</p>
+      <p class="assistent__text" id="assistent-text">Starten Sie das Gespräch und fragen Sie, was Sie über mich und meine Projekte wissen möchten. Es antwortet eine KI, nicht ich selbst. Die Seite zeigt dabei die passende Stelle.</p>
+      <p class="assistent__frage" hidden></p>
       <p class="assistent__knoepfe">
         <button type="button" class="knopf knopf--haupt assistent__start">Gespräch starten</button>
         <button type="button" class="knopf assistent__ende" hidden>Gespräch beenden</button>
@@ -768,92 +900,84 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
   </dialog>
 </section>
 
+<section class="fragen" id="fragen" aria-labelledby="fragen-titel">
+  <div class="blatt">
+    <h2 class="fragen__titel" id="fragen-titel">Fragen Sie meine KI</h2>
+    <p class="fragen__text">Sie müssen hier nicht alles lesen. Mein Sprach-Assistent beantwortet Ihre Fragen zu mir und meinen Projekten und zeigt Ihnen dabei die passende Stelle auf der Seite.</p>
+    <p class="fragen__start"><button type="button" class="knopf knopf--haupt assistent-auf" data-assistent-auf aria-haspopup="dialog">Mit der KI sprechen</button></p>
+    <p class="fragen__oder" id="fragen-oder">Oder gleich mit einer Frage starten:</p>
+    <ul class="fragen__liste" aria-labelledby="fragen-oder">
+      <li><button type="button" class="fragen__frage" data-assistent-auf data-frage="Warum sollten wir Aleks einstellen?" data-stelle="faq-warum" aria-haspopup="dialog">Warum sollten wir Aleks einstellen?</button></li>
+      <li><button type="button" class="fragen__frage" data-assistent-auf data-frage="Was kann Aleks in unserer Firma automatisieren?" data-stelle="faq-aufgaben" aria-haspopup="dialog">Was kann Aleks in unserer Firma automatisieren?</button></li>
+      <li><button type="button" class="fragen__frage" data-assistent-auf data-frage="Schreibt Aleks wirklich keinen Code selbst?" data-stelle="faq-code" aria-haspopup="dialog">Schreibt Aleks wirklich keinen Code selbst?</button></li>
+      <li><button type="button" class="fragen__frage" data-assistent-auf data-frage="Was sind seine Schwächen?" data-stelle="faq-schwaechen" aria-haspopup="dialog">Was sind seine Schwächen?</button></li>
+    </ul>
+    <p class="fragen__hinweis">Es antwortet eine KI, auf Deutsch oder Englisch. Ihr Mikrofon geht erst an, wenn Sie das Gespräch starten. Lieber lesen? <a href="#faq">Zu den häufigen Fragen</a></p>
+  </div>
+</section>
+
+<section class="beweise blatt" id="beweise" aria-labelledby="beweise-titel">
+  <h2 class="abschnitt__titel" id="beweise-titel">Ergebnisse</h2>
+  <p class="beweise__vorspann">Mit KI etwas bauen können viele. Meine Produkte werden auch gefunden, als Quelle genannt und gekauft.</p>
+
+  <figure class="anstieg">
+    <figcaption class="anstieg__kopf">
+      <span class="anstieg__zahl">Rund 1.400&nbsp;Klicks</span>
+      <span class="anstieg__satz">kamen vom 19. bis 30. Dezember 2026 über Google zu Zodiacally. Im gleichen Zeitraum im November waren es 46.</span>
+    </figcaption>
+    <div class="anstieg__bild" role="img" aria-label="Balkendiagramm: Klicks über Google je Tag im Dezember 2026. Am 2. Dezember 2 Klicks, am 18. Dezember 22, am 24. Dezember 82, am 30. Dezember 305.">
+      <span style="--h: 0.7%" title="2. Dezember: 2 Klicks"><b>2</b></span>
+      <span style="--h: 1.3%" title="3. Dezember: 4 Klicks"></span>
+      <span style="--h: 2.3%" title="4. Dezember: 7 Klicks"></span>
+      <span style="--h: 2.6%" title="5. Dezember: 8 Klicks"></span>
+      <span style="--h: 3.3%" title="6. Dezember: 10 Klicks"></span>
+      <span style="--h: 2.6%" title="7. Dezember: 8 Klicks"></span>
+      <span style="--h: 1.6%" title="8. Dezember: 5 Klicks"></span>
+      <span style="--h: 1.3%" title="9. Dezember: 4 Klicks"></span>
+      <span style="--h: 3.0%" title="10. Dezember: 9 Klicks"></span>
+      <span style="--h: 3.0%" title="11. Dezember: 9 Klicks"></span>
+      <span style="--h: 5.9%" title="12. Dezember: 18 Klicks"></span>
+      <span style="--h: 2.6%" title="13. Dezember: 8 Klicks"></span>
+      <span style="--h: 4.3%" title="14. Dezember: 13 Klicks"></span>
+      <span style="--h: 2.0%" title="15. Dezember: 6 Klicks"></span>
+      <span style="--h: 5.9%" title="16. Dezember: 18 Klicks"></span>
+      <span style="--h: 3.3%" title="17. Dezember: 10 Klicks"></span>
+      <span style="--h: 7.2%" title="18. Dezember: 22 Klicks"></span>
+      <span class="anstieg__an" style="--h: 11.5%" title="19. Dezember: 35 Klicks"></span>
+      <span class="anstieg__an" style="--h: 27.2%" title="20. Dezember: 83 Klicks"></span>
+      <span class="anstieg__an" style="--h: 28.9%" title="21. Dezember: 88 Klicks"></span>
+      <span class="anstieg__an" style="--h: 26.2%" title="22. Dezember: 80 Klicks"></span>
+      <span class="anstieg__an" style="--h: 28.5%" title="23. Dezember: 87 Klicks"></span>
+      <span class="anstieg__an" style="--h: 26.9%" title="24. Dezember: 82 Klicks"></span>
+      <span class="anstieg__an" style="--h: 37.0%" title="25. Dezember: 113 Klicks"></span>
+      <span class="anstieg__an" style="--h: 36.4%" title="26. Dezember: 111 Klicks"></span>
+      <span class="anstieg__an" style="--h: 48.2%" title="27. Dezember: 147 Klicks"></span>
+      <span class="anstieg__an" style="--h: 31.8%" title="28. Dezember: 97 Klicks"></span>
+      <span class="anstieg__an" style="--h: 61.3%" title="29. Dezember: 187 Klicks"></span>
+      <span class="anstieg__an" style="--h: 100.0%" title="30. Dezember: 305 Klicks"><b>305</b></span>
+    </div>
+    <p class="anstieg__achse" aria-hidden="true"><span>2. Dez.</span><span>19. Dez.</span><span>30. Dez.</span></p>
+    <p class="anstieg__quelle">Klicks je Tag, Google Search Console, gelesen am 31.12.2026, letzter Tag vorläufig. Den größten Teil bringt der Jahreskompass für 2027, und zum Jahreswechsel ist Saison. <a href="zodiacally.html#zodiacally-punkt-1">Bildschirmfoto bis 29. Dezember ansehen</a></p>
+  </figure>
+
+  <ul class="beweise__liste">
+    <li><b>Position 5&nbsp;bei Google</b> im Schnitt für „horoscope 2027 by date of birth“, 19. bis 30.12.2026</li>
+    <li><b data-trenner>Verkauf läuft automatisch</b> Bei Zodiacally schreibt die KI das Reading, der Server prüft es und verschickt es</li>
+    <li><b>Fast jeder dritte Klick</b> kam aus den KI-Antworten von Google, 19. bis 29.12.2026</li>
+    <li><b>Als Quelle genannt</b> von ChatGPT und den tschechischen Magazinen <a href="https://www.fajntip.cz/clanky/velky-horoskop-pro-stiry-na-rok-2027-kariera-v-popredi-domov-v-promene-20261231-11941.html" rel="noopener">Fajntip</a> und <a href="https://www.mezizenami.cz/meteoricky-roj-orionidy-2026-vyslovte-sva-prani-pod-padajicimi-hvezdami/" rel="noopener">Mezi ženami</a></li>
+    <li><b>Platz 1&nbsp;bei Google</b> für „Geschenke Generator“, mit dem Geschenkideengenerator</li>
+    <li><b data-trenner>3&nbsp;Produkte mit Umsatz</b> Zodiacally, Geschenkideengenerator und Hörbuch-Shop</li>
+  </ul>
+  <p class="beweise__vergleich">Zum Vergleich: Laut <a href="https://ahrefs.com/blog/search-traffic-study/" rel="noopener">Ahrefs</a> bekommen 96,55&nbsp;Prozent aller untersuchten Seiten im Netz keinen Besuch über Google.</p>
+</section>
+
 <section class="projekte" id="projekte" aria-labelledby="projekte-titel">
   <div class="blatt projekte__kopf">
     <h2 class="projekte__titel" id="projekte-titel">Projekte</h2>
-    <p class="projekte__vorspann">Zehn Projekte aus den Jahren 2025 und 2026, alle mit Coding-Agenten gebaut. Drei davon machen Umsatz, der Geschenkideengenerator steht bei Google auf Platz 1.</p>
+    <p class="projekte__vorspann">Zehn Projekte aus den Jahren 2025 und 2026, alle mit KI-Agenten gebaut. Drei davon machen Umsatz.</p>
   </div>
 
-  <article class="karte karte--gross blatt" id="outava" aria-labelledby="outava-karte">
-    <figure class="abzug karte__bild galerie" data-galerie>
-      <div class="abzug__flaeche">
-        <div class="abzug__rahmen">
-          <div class="galerie__band" tabindex="0" role="group" aria-label="3 Bilder zu Outava, seitlich blättern">
-            <div class="galerie__bild" data-name="Outava, Kartenstapel">
-              <p class="abzug__kopf"><span>App, Bilder aus dem Testlauf</span><span>KI-Symbolbilder</span></p>
-              <div class="galerie__flaeche galerie__flaeche--frei">
-                <a class="abzug__bild" href="outava.html" tabindex="-1" aria-hidden="true">
-                  <span class="karte__paar">
-                    <img src="assets/outava/stapel-900.webp"
-                         width="416" height="900" loading="lazy" decoding="async"
-                         alt="Eine große Veranstaltungskarte mit dem Foto eines gedeckten Restauranttischs, darunter Titel, Stadtteil, Uhrzeit und Preis.">
-                    <img src="assets/outava/start-900.webp"
-                         width="416" height="900" loading="lazy" decoding="async"
-                         alt="App-Startseite „Heute in Hamburg“ mit einem Kasten „Stapel starten“, einem Suchfeld, Schnellfiltern wie Heute und Wochenende und einer großen Veranstaltungskarte.">
-                  </span>
-                </a>
-              </div>
-            </div>
-            <div class="galerie__bild" data-name="Outava, Wischgesten">
-              <p class="abzug__kopf"><span>Erklärvideo, Entwurf</span><span>KI-Symbolbilder</span></p>
-              <div class="galerie__flaeche galerie__flaeche--hell">
-                <div class="clip" style="--ar: 1280 / 720">
-                  <img class="clip__poster" src="assets/outava/wischen-poster.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
-                  <video muted playsinline loop preload="none" width="1280" height="720" aria-label="Video mit einem Handy-Rahmen, in dem Karten mit Veranstaltungen nacheinander nach links, nach rechts und nach oben gewischt werden. Daneben stehen kurze Erklärtexte.">
-                    <source src="assets/outava/wischen-720.mp4" type="video/mp4">
-                  </video>
-                  <noscript><a class="clip__knopf" href="assets/outava/wischen-720.mp4">Video öffnen</a></noscript>
-                </div>
-              </div>
-            </div>
-            <div class="galerie__bild" data-name="Outava, erster Start">
-              <p class="abzug__kopf"><span>Android-Emulator</span><span>Testlauf, 22.10.2026</span></p>
-              <div class="galerie__flaeche galerie__flaeche--hell">
-                <a class="abzug__bild" href="outava.html" tabindex="-1" aria-hidden="true">
-                  <img src="assets/outava/einwilligung-wahl-900.webp"
-                       srcset="assets/outava/einwilligung-wahl-900.webp 900w, assets/outava/einwilligung-wahl.webp 1080w"
-                       sizes="(min-width: 700px) 30vw, 60vw"
-                       width="1080" height="1006" loading="lazy" decoding="async"
-                       alt="Einwilligungsseite mit zwei Optionen. Die Option „Ohne Produktanalyse fortfahren“ ist markiert, darunter liegen der Link zu den Datenschutzhinweisen und der Knopf „Outava starten“.">
-                </a>
-              </div>
-            </div>
-          </div>
-          <p class="galerie__leiste" hidden>
-            <button class="galerie__knopf" type="button" data-richtung="-1" aria-label="Zurück, voriges Bild zu Outava"><span aria-hidden="true">←</span> Zurück</button>
-            <span class="galerie__zahl" aria-live="polite">1 / 3</span>
-            <button class="galerie__knopf" type="button" data-richtung="1" aria-label="Weiter, nächstes Bild zu Outava">Weiter <span aria-hidden="true">→</span></button>
-          </p>
-        </div>
-      </div>
-    </figure>
-    <div class="karte__text">
-      <p class="karte__nr" aria-hidden="true">1</p>
-      <h3 class="karte__titel" id="outava-karte"><a href="outava.html">Outava</a></h3>
-      <p class="karte__kurz">Event-App für Hamburg mit Kartenstapel, Suche und KI-Guide</p>
-      <p class="karte__stand"><span class="stand stand--test">Kundenauftrag, Testversion</span> <span>· 05/2026 bis 10/2026</span></p>
-      <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
-        <ul>
-          <li>Flutter/Dart</li>
-          <li>Supabase</li>
-          <li>TypeScript</li>
-          <li>Python</li>
-          <li>GitHub Actions</li>
-          <li>Gemma&nbsp;4 (Scaleway)</li>
-        </ul>
-      </div>
-      <ul class="karte__punkte">
-        <li>Empfehlungssystem von Grund auf: 0&nbsp;bis 100&nbsp;Punkte je Veranstaltung aus Interessen, Zeitpunkt, Nachfrage, Trend und vollständigen Angaben</li>
-        <li>KI-Guide: Das Sprachmodell füllt nur ein festes Schema aus, die Vorschläge ordnet der Server</li>
-      </ul>
-      <p class="karte__anteil">Freiberuflich im Auftrag eines Gründers gebaut. Mein Teil: die gesamte Technik.</p>
-      <p class="karte__knoepfe">
-        <a class="knopf knopf--klein" href="outava.html">Details und Technik<span class="unsichtbar">: Outava</span></a>
-      </p>
-    </div>
-  </article>
-
-  <article class="karte karte--gross karte--bild-rechts blatt" id="zodiacally" aria-labelledby="zodiacally-karte">
+  <article class="karte karte--gross blatt" id="zodiacally" aria-labelledby="zodiacally-karte">
     <figure class="abzug karte__bild galerie" data-galerie>
       <div class="abzug__flaeche">
         <div class="abzug__rahmen">
@@ -937,7 +1061,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
       </div>
     </figure>
     <div class="karte__text">
-      <p class="karte__nr" aria-hidden="true">2</p>
+      <p class="karte__nr" aria-hidden="true">1</p>
       <h3 class="karte__titel" id="zodiacally-karte"><a href="zodiacally.html">Zodiacally</a></h3>
       <p class="karte__kurz">Astrologie-Shop mit Website und Android-App, als Unternehmen allein aufgebaut und betrieben</p>
       <p class="karte__stand"><span class="stand stand--live">Shop live, App bei Google Play</span> <span>· seit 07/2025</span></p>
@@ -953,8 +1077,8 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
         </ul>
       </div>
       <ul class="karte__punkte">
-        <li>Shop mit Stripe, der automatisch liefert und Umsatz macht: Die KI schreibt das Reading, der Server prüft es gegen die berechneten Daten und verschickt es</li>
-        <li>KI-Agenten schreiben Newsletter und Blog, ein täglicher KI-Lauf produziert die Folgen für den YouTube-Kanal. SEO und GEO für Google und KI-Suchen: ChatGPT verlinkt zodiacally.com als Quelle</li>
+        <li>SEO und GEO: rund 1.400&nbsp;Klicks über Google in zwölf Tagen (19. bis 30.12.2026). ChatGPT verlinkt zodiacally.com als Quelle</li>
+        <li>Shop mit Stripe, der automatisch liefert und Umsatz macht: Die KI schreibt das Reading, der Server prüft es und verschickt es. Auch Newsletter, Blog und YouTube-Folgen entstehen mit KI-Agenten</li>
         <li>Eigene Rechenengine für Planetenpositionen aus NASA-Daten, sie ersetzt die Swiss Ephemeris. Code und Messbericht sind öffentlich</li>
       </ul>
       <p class="karte__knoepfe">
@@ -962,6 +1086,85 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
         <a class="knopf knopf--klein" href="https://www.zodiacally.com/de/" rel="noopener">Website öffnen<span class="unsichtbar">: zodiacally.com</span></a>
         <a class="karte__link" href="https://www.zodiacally.com/de/ephemeris/" rel="noopener">Messseite auf zodiacally.com</a>
         <a class="karte__link" href="https://github.com/Kululenko/zodiacally-ephemeris" rel="noopener">Rechenengine auf GitHub</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="karte karte--gross karte--bild-rechts blatt" id="outava" aria-labelledby="outava-karte">
+    <figure class="abzug karte__bild galerie" data-galerie>
+      <div class="abzug__flaeche">
+        <div class="abzug__rahmen">
+          <div class="galerie__band" tabindex="0" role="group" aria-label="3 Bilder zu Outava, seitlich blättern">
+            <div class="galerie__bild" data-name="Outava, Kartenstapel">
+              <p class="abzug__kopf"><span>App, Bilder aus dem Testlauf</span><span>KI-Symbolbilder</span></p>
+              <div class="galerie__flaeche galerie__flaeche--frei">
+                <a class="abzug__bild" href="outava.html" tabindex="-1" aria-hidden="true">
+                  <span class="karte__paar">
+                    <img src="assets/outava/stapel-900.webp"
+                         width="416" height="900" loading="lazy" decoding="async"
+                         alt="Eine große Veranstaltungskarte mit dem Foto eines gedeckten Restauranttischs, darunter Titel, Stadtteil, Uhrzeit und Preis.">
+                    <img src="assets/outava/start-900.webp"
+                         width="416" height="900" loading="lazy" decoding="async"
+                         alt="App-Startseite „Heute in Hamburg“ mit einem Kasten „Stapel starten“, einem Suchfeld, Schnellfiltern wie Heute und Wochenende und einer großen Veranstaltungskarte.">
+                  </span>
+                </a>
+              </div>
+            </div>
+            <div class="galerie__bild" data-name="Outava, Wischgesten">
+              <p class="abzug__kopf"><span>Erklärvideo, Entwurf</span><span>KI-Symbolbilder</span></p>
+              <div class="galerie__flaeche galerie__flaeche--hell">
+                <div class="clip" style="--ar: 1280 / 720">
+                  <img class="clip__poster" src="assets/outava/wischen-poster.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+                  <video muted playsinline loop preload="none" width="1280" height="720" aria-label="Video mit einem Handy-Rahmen, in dem Karten mit Veranstaltungen nacheinander nach links, nach rechts und nach oben gewischt werden. Daneben stehen kurze Erklärtexte.">
+                    <source src="assets/outava/wischen-720.mp4" type="video/mp4">
+                  </video>
+                  <noscript><a class="clip__knopf" href="assets/outava/wischen-720.mp4">Video öffnen</a></noscript>
+                </div>
+              </div>
+            </div>
+            <div class="galerie__bild" data-name="Outava, erster Start">
+              <p class="abzug__kopf"><span>Android-Emulator</span><span>Testlauf, 22.10.2026</span></p>
+              <div class="galerie__flaeche galerie__flaeche--hell">
+                <a class="abzug__bild" href="outava.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/outava/einwilligung-wahl-900.webp"
+                       srcset="assets/outava/einwilligung-wahl-900.webp 900w, assets/outava/einwilligung-wahl.webp 1080w"
+                       sizes="(min-width: 700px) 30vw, 60vw"
+                       width="1080" height="1006" loading="lazy" decoding="async"
+                       alt="Einwilligungsseite mit zwei Optionen. Die Option „Ohne Produktanalyse fortfahren“ ist markiert, darunter liegen der Link zu den Datenschutzhinweisen und der Knopf „Outava starten“.">
+                </a>
+              </div>
+            </div>
+          </div>
+          <p class="galerie__leiste" hidden>
+            <button class="galerie__knopf" type="button" data-richtung="-1" aria-label="Zurück, voriges Bild zu Outava"><span aria-hidden="true">←</span> Zurück</button>
+            <span class="galerie__zahl" aria-live="polite">1 / 3</span>
+            <button class="galerie__knopf" type="button" data-richtung="1" aria-label="Weiter, nächstes Bild zu Outava">Weiter <span aria-hidden="true">→</span></button>
+          </p>
+        </div>
+      </div>
+    </figure>
+    <div class="karte__text">
+      <p class="karte__nr" aria-hidden="true">2</p>
+      <h3 class="karte__titel" id="outava-karte"><a href="outava.html">Outava</a></h3>
+      <p class="karte__kurz">Event-App für Hamburg mit Kartenstapel, Suche und KI-Guide</p>
+      <p class="karte__stand"><span class="stand stand--test">Kundenauftrag, Testversion</span> <span>· 05/2026 bis 10/2026</span></p>
+      <div class="karte__stack"><p class="karte__stack-titel">Stack</p>
+        <ul>
+          <li>Flutter/Dart</li>
+          <li>Supabase</li>
+          <li>TypeScript</li>
+          <li>Python</li>
+          <li>GitHub Actions</li>
+          <li>Gemma&nbsp;4 (Scaleway)</li>
+        </ul>
+      </div>
+      <ul class="karte__punkte">
+        <li>Empfehlungssystem von Grund auf: 0&nbsp;bis 100&nbsp;Punkte je Veranstaltung aus Interessen, Zeitpunkt, Nachfrage, Trend und vollständigen Angaben</li>
+        <li>KI-Guide: Das Sprachmodell füllt nur ein festes Schema aus, die Vorschläge ordnet der Server</li>
+      </ul>
+      <p class="karte__anteil">Freiberuflich im Auftrag eines Gründers gebaut. Mein Teil: die gesamte Technik.</p>
+      <p class="karte__knoepfe">
+        <a class="knopf knopf--klein" href="outava.html">Details und Technik<span class="unsichtbar">: Outava</span></a>
       </p>
     </div>
   </article>
@@ -1134,7 +1337,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
         </ul>
       </div>
       <ul class="karte__punkte">
-        <li>Sortiert Bewerbungen vor, damit ein kleines Team zuerst die liest, die ein Gespräch am ehesten lohnen</li>
+        <li>Sortiert Bewerbungen vor, damit ein kleines Team zuerst die liest, bei denen sich ein Gespräch am ehesten lohnt</li>
         <li>KI-Bewertung nach festem Raster, jeder Punkt mit einem wörtlichen Zitat, das der Code gegen den Originaltext prüft</li>
         <li>Die KI schlägt nur vor, ein Mensch entscheidet im Dashboard</li>
       </ul>
@@ -1607,14 +1810,151 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
 <section class="arbeit" id="arbeitsweise" aria-labelledby="arbeit-titel">
   <div class="blatt">
     <h2 class="rubrik" id="arbeit-titel">So arbeite ich</h2>
-    <p class="leitsatz"><span>Ich plane,</span> <span>die Agenten bauen,</span> <span>ich</span> <span class="leitsatz__tests">reviewe.</span></p>
+    <p class="leitsatz"><span>Ich plane,</span> <span>die Agenten bauen,</span> <span>ich</span> <span class="leitsatz__tests">entscheide.</span></p>
     <div class="arbeit__neben">
-      <p class="arbeit__absatz">Architektur, Datenmodell, Review und Fehlersuche liegen bei mir. Den Code schreiben Coding-Agenten nach meinen Vorgaben, mehrere parallel.</p>
-      <p class="wort arbeit__wort"><b>Coding-Agenten</b> KI-Programme, die nach Anweisung Code schreiben und ändern.</p>
+      <p class="arbeit__absatz">Den Code schreiben ausschließlich KI-Agenten, mehrere parallel. Ich lege fest, was entstehen soll, probiere neue Funktionen selbst aus und entscheide, was live geht.</p>
+      <p class="wort arbeit__wort"><b>KI-Agenten</b> KI-Programme, die nach Anweisung Code schreiben und ändern.</p>
     </div>
 
-    <p class="arbeit__fall"><b>KI in meinen Produkten und Abläufen:</b> Das Sprachmodell liest und schreibt nur Text. Was ausgewählt, sortiert und berechnet wird, entscheidet fester Programmcode.</p>
-    <p class="arbeit__fall"><b>Automatisierung:</b> Wiederkehrende Aufgaben laufen als feste Abläufe, nach Zeitplan oder bei jedem neuen Eingang wie das Lead-Briefing in n8n.</p>
+    <p class="arbeit__fall"><b>Qualität:</b> Ein zweiter Agent prüft die Arbeit des ersten, dazu kommen automatische Tests. <a href="#faq-qualitaet">Mehr dazu</a></p>
+    <p class="arbeit__fall"><b>KI in meinen Produkten und Abläufen:</b> Das Sprachmodell liest und schreibt Texte, bei Vorrunde bewertet es auch nach einem festen Raster. Prüfen, Rechnen und Sortieren übernimmt fester Programmcode.</p>
+    <p class="arbeit__fall"><b>Automatisierung:</b> Wiederkehrende Aufgaben laufen als feste Abläufe. Manche starten nach Zeitplan, andere bei jeder neuen Anfrage, zum Beispiel das Lead-Briefing in n8n.</p>
+  </div>
+</section>
+
+<section class="faq blatt" id="faq" aria-labelledby="faq-titel">
+  <div class="faq__kopf">
+    <h2 class="abschnitt__titel" id="faq-titel">Häufige Fragen</h2>
+    <p class="faq__vorspann">Was Personalabteilungen fragen, ehrlich beantwortet.</p>
+    <p class="faq__ki"><button type="button" class="knopf assistent-auf" data-assistent-auf aria-haspopup="dialog">Andere Frage? KI fragen</button></p>
+  </div>
+
+  <div class="faq__liste">
+    <h3 class="rubrik">Über mich und meine Arbeit</h3>
+
+    <details class="frage" id="faq-warum" open>
+      <summary>Warum sollten wir Sie einstellen?</summary>
+      <div class="frage__antwort">
+        <p>Weil meine Produkte funktionieren, gefunden und gekauft werden. Ich plane sie, baue sie mit KI-Agenten, bringe sie bei Google und in KI-Antworten nach vorn und verkaufe sie. Das alles mache ich allein. Ich verstehe die Technik und denke wirtschaftlich: Mich interessiert, ob eine Lösung am Ende etwas bringt.</p>
+      </div>
+    </details>
+
+    <details class="frage" id="faq-code" open>
+      <summary>Schreiben Sie wirklich keinen Code selbst?</summary>
+      <div class="frage__antwort">
+        <p>Ja, das stimmt. Ich schreibe keinen Code von Hand und lese ihn auch nicht Zeile für Zeile. Das machen KI-Agenten wie Claude Code und Codex. Ich lege fest, was entstehen soll, prüfe das Ergebnis und verantworte es.</p>
+        <p>Die Grundlagen kenne ich aus der Zeit davor: ein Jahr Weiterbildung in Vollzeit mit Python, Datenbanken und Backend, dazu Kurse auf Udemy und viel Stack Overflow. Deshalb verstehe ich, was die Agenten bauen und wo etwas schiefgehen kann.</p>
+      </div>
+    </details>
+
+    <details class="frage" id="faq-qualitaet" open>
+      <summary>Wie sichern Sie die Qualität, ohne den Code zu lesen?</summary>
+      <div class="frage__antwort">
+        <ul>
+          <li><b>Selbst ausprobieren:</b> Ich klicke alles durch wie ein Kunde, auch am Handy.</li>
+          <li><b>Zweite KI:</b> Ein anderer Agent prüft die Arbeit des ersten.</li>
+          <li><b>Automatische Tests:</b> Sie prüfen die wichtigen Abläufe, bei Outava zum Beispiel bei jeder Änderung am Code.</li>
+          <li><b>Freigabe:</b> Neue Funktionen gehen nur mit meinem Ja live. Feste Abläufe wie die täglichen Zodiacally-Folgen auf YouTube veröffentlichen selbst. Für das Ergebnis stehe ich gerade.</li>
+        </ul>
+        <p>Wenn bei Ihnen zusätzlich ein Entwickler den Code freigibt, passt das gut dazu.</p>
+      </div>
+    </details>
+
+    <details class="frage" id="faq-unterschied">
+      <summary>Was unterscheidet Sie von anderen Bewerbern?</summary>
+      <div class="frage__antwort">
+        <p>Bei mir hört die Arbeit nicht mit dem Bauen auf. Ich habe mich auch um Suchmaschinen, KI-Suchen, Werbeanzeigen, Newsletter, Videos und den Verkauf gekümmert. Mit Zodiacally trete ich allein gegen Astrologie-Anbieter mit ganzen Teams an und stehe bei Google trotzdem auf der ersten Seite, zum Beispiel für „horoscope 2027 by date of birth“ (Dezember 2026).</p>
+      </div>
+    </details>
+
+    <details class="frage" id="faq-staerken">
+      <summary>Was sind Ihre Stärken?</summary>
+      <div class="frage__antwort">
+        <p>Ich denke sehr analytisch. Ein Problem nehme ich Stück für Stück auseinander und bleibe dran, bis es gelöst ist. So ist für Zodiacally eine eigene Rechenengine für Planetenpositionen entstanden. Und ich probiere ständig neue KI-Werkzeuge aus: für Agenten, Sprache, Bilder, Video und Automatisierung.</p>
+      </div>
+    </details>
+
+    <details class="frage" id="faq-schwaechen">
+      <summary>Was sind Ihre Schwächen?</summary>
+      <div class="frage__antwort">
+        <p>In einem größeren Entwicklerteam habe ich noch nicht gearbeitet, bisher baue ich meist allein mit KI. Manche Abläufe sind für mich selbstverständlich, weil ich sie nie in Worte fassen musste. Sie anderen zu erklären, muss ich am Anfang üben. Ich bin aber sicher, dass das schnell geht.</p>
+        <p>Spontane Antworten sind nicht meine Stärke. Ich denke erst in Ruhe nach, dafür ist die Antwort dann durchdacht. Und ich verkaufe mich selbst nicht gut. Deshalb gibt es diese Seite.</p>
+      </div>
+    </details>
+
+    <details class="frage" id="faq-team">
+      <summary>Wie arbeiten Sie mit anderen zusammen?</summary>
+      <div class="frage__antwort">
+        <p>Bei Outava habe ich mit meinem Auftraggeber gearbeitet, bei Afuku mit einem zweiten Entwickler. Davor war ich mehrere Jahre im Service eines Restaurants, zuletzt mit Verantwortung für das Team. Zuhören, abstimmen und einen vollen Abend gemeinsam schaffen, das kenne ich.</p>
+      </div>
+    </details>
+
+    <details class="frage" id="faq-fehler">
+      <summary>Was passiert, wenn etwas kaputtgeht?</summary>
+      <div class="frage__antwort">
+        <p>Zuerst stelle ich den Fehler nach, dann grenze ich ihn mit einem KI-Agenten ein. Kommt der nicht weiter, setze ich ein anderes KI-Modell darauf an. Live geht die Reparatur erst, wenn ich sie selbst ausprobiert habe.</p>
+      </div>
+    </details>
+
+    <details class="frage" id="faq-daten">
+      <summary>Wie gehen Sie mit vertraulichen Daten um?</summary>
+      <div class="frage__antwort">
+        <p>Ich frage zuerst: Was muss die KI wirklich sehen? In meinem Projekt Vorrunde bekommt das Sprachmodell, das die Bewerbungen bewertet, zum Beispiel weder Name noch E-Mail-Adresse oder Mobilnummer. Welche Werkzeuge und Daten erlaubt sind, legen Sie fest, daran halte ich mich.</p>
+      </div>
+    </details>
+
+    <h3 class="rubrik">Was ich suche</h3>
+
+    <details class="frage" id="faq-anstellung">
+      <summary>Warum eine Festanstellung, wenn Ihre Produkte Umsatz machen?</summary>
+      <div class="frage__antwort">
+        <p>Aus zwei Gründen. Ich möchte ein sicheres Einkommen, damit ich mich ganz aufs Bauen konzentrieren kann. Und ich möchte echte Probleme aus Firmen lösen, an die ich allein nie herankomme.</p>
+      </div>
+    </details>
+
+    <details class="frage" id="faq-produkte">
+      <summary>Was wird dann aus Ihren eigenen Produkten?</summary>
+      <div class="frage__antwort">
+        <p>Sie laufen fast von allein. Im Schnitt brauchen sie eine Stunde alle zwei Tage, und die nehme ich mir in meiner Freizeit. Die Stelle geht vor.</p>
+      </div>
+    </details>
+
+    <details class="frage" id="faq-erwartung">
+      <summary>Was erwarten Sie von einem Unternehmen?</summary>
+      <div class="frage__antwort">
+        <ul>
+          <li><b>KI-Agenten sind erlaubt:</b> Ich darf mit Werkzeugen wie Claude Code und Codex arbeiten.</li>
+          <li><b>Klare Aufgaben:</b> Sie geben mir ein Problem, ich löse es in Ruhe und zeige das Ergebnis.</li>
+          <li><b>Zeit zum Denken:</b> konzentriertes Arbeiten statt vieler Besprechungen.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="frage" id="faq-aufgaben">
+      <summary>Welche Aufgaben passen zu Ihnen?</summary>
+      <div class="frage__antwort">
+        <p>Abläufe, die heute jemand von Hand erledigt: Anfragen sortieren, Unterlagen prüfen, Daten übertragen, Texte vorbereiten. Dazu KI-Funktionen für Ihre Produkte, interne Werkzeuge und die Sichtbarkeit bei Google und in KI-Suchen. Beispiele sind Vorrunde für Bewerbungen und das Lead-Briefing für den Vertrieb.</p>
+      </div>
+    </details>
+
+    <details class="frage" id="faq-start">
+      <summary>Wann, wo und zu welchem Gehalt?</summary>
+      <div class="frage__antwort">
+        <p>Ich kann sofort anfangen, in Vollzeit oder Teilzeit, in Hamburg vor Ort, hybrid oder remote. Über das Gehalt spreche ich gern persönlich. Ich orientiere mich am Markt und an der Aufgabe.</p>
+      </div>
+    </details>
+
+    <details class="frage" id="faq-gegenfragen">
+      <summary>Was möchten Sie von uns wissen?</summary>
+      <div class="frage__antwort">
+        <ul>
+          <li>Welcher Ablauf kostet Ihr Team heute die meiste Zeit?</li>
+          <li>Mit welchen KI-Werkzeugen darf ich arbeiten, und an welche Daten darf die KI?</li>
+          <li>Was soll nach sechs Monaten besser laufen als heute?</li>
+          <li>Wer entscheidet mit mir, was gebaut wird und was live geht?</li>
+        </ul>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -1622,9 +1962,9 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
   <div class="ueber__kurz" id="kurz-zu-mir">
     <h2 class="abschnitt__titel" id="ueber-titel">Über mich</h2>
     <div class="fliesstext">
-      <p>Ich bin Aleks und lebe in Hamburg. Seit 2022 entwickle ich Software, seit 2025 bin ich selbstständig: im Auftrag und mit eigenen Produkten am Markt. Im Team gearbeitet habe ich bei Outava mit meinem Auftraggeber, bei Afuku mit einem zweiten Entwickler und davor im Restaurant-Service.</p>
-      <p>Zodiacally, der Geschenkideengenerator und der Hörbuch-Shop machen inzwischen Umsatz. Der Geschenkideengenerator steht bei Google auf Platz 1&nbsp;für die Suche „Geschenke Generator“.</p>
-      <p>Jetzt suche ich eine Festanstellung in einem Team. Ich löse Probleme und ziehe durch: Was hakt, packe ich an und bleibe dran, bis es läuft. Mitbringen kann ich meine Arbeitsweise mit Coding-Agenten.</p>
+      <p>Ich bin Aleks und lebe in Hamburg. Seit 2022 entwickle ich Software, seit 2025 bin ich selbstständig: im Auftrag und mit eigenen Produkten am Markt. Angefangen habe ich ohne KI, mit Python und Datenbanken. Heute schreiben KI-Agenten den ganzen Code.</p>
+      <p>Ich verstehe die Technik und denke wirtschaftlich. Zodiacally, der Geschenkideengenerator und der Hörbuch-Shop machen inzwischen Umsatz.</p>
+      <p>Jetzt suche ich eine Festanstellung, in der ich echte Probleme aus einer Firma löse. Ich ziehe durch: Was hakt, packe ich an und bleibe dran, bis es läuft.</p>
     </div>
   </div>
 
@@ -1645,7 +1985,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
     <h3 class="rubrik">Kenntnisse</h3>
     <dl class="ueber__liste">
       <div><dt>Automatisierung</dt><dd>Workflow-Automatisierung mit n8n (Webhooks, Code-Knoten in JavaScript, Fehler-Workflow, Zeitpläne), CI/CD mit GitHub Actions (Tests, Datenimport, Preisläufe), API-Integration, geplante KI-Agenten</dd></div>
-      <div><dt>Agentische Entwicklung</dt><dd>Claude Code, Codex, parallele Agenten auf eigenen Zweigen, Regelwerke (AGENTS.md), Prompt-Engineering, MCP-Server, Review</dd></div>
+      <div><dt>Agentische Entwicklung</dt><dd>Claude Code, Codex, parallele Agenten auf eigenen Zweigen, Regelwerke (AGENTS.md), Prompt-Engineering, MCP-Server, Prüfung durch einen zweiten Agenten</dd></div>
       <div><dt>KI in Produkten</dt><dd>LLM-Integration über OpenAI- und Claude-API, strukturierte Ausgaben (JSON-Schema), Evals, Ersatz bei Modellausfall, Erkennung von Prompt-Injection, Kosten- und Ratenlimits, in der EU betriebenes Modell (Gemma&nbsp;4)</dd></div>
       <div><dt>KI für Audio und Video</dt><dd>ElevenLabs API, Whisper, KI-gesteuerter Schnitt in DaVinci Resolve über MCP, Bild- und Videogenerierung (Google Veo)</dd></div>
       <div><dt>Betrieb und Sicherheit</dt><dd>Row Level Security, signierte Stripe-Webhooks, Ratenbegrenzung, Git, Linux/Bash</dd></div>
@@ -1695,7 +2035,7 @@ html.js #projekte .galerie__bild:not(:first-child):not(.galerie__bild--da) .gale
 
 <footer class="fuss blatt">
   <p>Aleks Paramonov, Hamburg. Stand Dezember 2026.</p>
-  <p class="fuss__links"><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a> <a href="#inhalt">Nach oben</a></p>
+  <p class="fuss__links"><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a> <a href="profil.md">Für KI-Assistenten</a> <a href="#inhalt">Nach oben</a></p>
 </footer>
 
 </body>

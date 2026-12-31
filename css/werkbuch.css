@@ -1720,3 +1720,6 @@ body.vorschau .projekt:first-child, body.vorschau main > :first-child { padding-
   .projekt__nr--zwei { grid-column: 2 / 4; }
   .projekt__nr--zwei ~ :is(.projekt__titelfeld, .projekt__kurz, .projekt__tor) { grid-column: 4 / -2; }
 }
+
+/* Startseite 700 bis 819 px: Mit sechs Wegen (Runde 17: KI fragen, FAQ) passt der Name nicht mehr daneben */
+@media (min-width: 700px) and (max-width: 819.98px) { .leiste:not(.leiste--fall) .leiste__marke { display: none; } }

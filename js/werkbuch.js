@@ -687,11 +687,18 @@
   /* ---------- 9 Sprach-Assistent ---------- */
   function assistent() {
     var dialog = document.getElementById("assistent");
-    var auf = document.querySelector("[data-assistent-auf]");
+    var alleAuf = document.querySelectorAll("[data-assistent-auf]");
+    var auf = alleAuf[0];   // der Knopf, der das Fenster zuletzt geoeffnet hat: dorthin geht der Fokus zurueck
     if (!dialog || !auf) { return; }
+    function verbergen() {
+      var i;
+      for (i = 0; i < alleAuf.length; i++) { alleAuf[i].hidden = true; }
+      var weg = document.querySelectorAll("#fragen, .leiste__ki");
+      for (i = 0; i < weg.length; i++) { weg[i].hidden = true; }
+    }
     // Der Knopf steht von Anfang an da (sonst verschiebt sich der Kopf beim Laden). Kann der Browser es nicht, verschwindet er.
     if (!("HTMLDialogElement" in window) || !window.WebSocket || !window.AudioWorkletNode ||
-        !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { auf.hidden = true; return; }
+        !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { verbergen(); return; }
     var start = dialog.querySelector(".assistent__start");
     var ende = dialog.querySelector(".assistent__ende");
     var zu = dialog.querySelector(".assistent__zu");
@@ -700,7 +707,10 @@
     var balken = dialog.querySelectorAll(".assistent__pegel span");
     var agent = dialog.getAttribute("data-agent");
     var ordner = dialog.getAttribute("data-sdk");
-    if (!start || !ende || !zu || !stand || !verlauf || !agent || !ordner) { auf.hidden = true; return; }
+    if (!start || !ende || !zu || !stand || !verlauf || !agent || !ordner) { verbergen(); return; }
+    var frageZeile = dialog.querySelector(".assistent__frage");
+    var stelleFaq = "";     // id der passenden Antwort in den haeufigen Fragen (data-stelle)
+    var frage = "";         // Frage vom angeklickten Knopf (data-frage), geht nach dem Verbinden als Erstes an die KI
     var gespraech = null;   // laufendes Gespraech
     var laedt = null;       // Versprechen fuer das Gespraechs-Programm
     var lauf = 0;           // zaehlt Starts: ein alter Start darf nichts mehr aendern
@@ -716,7 +726,7 @@
     var HOERT = "Die KI hört Ihnen zu.";
     var DENKT = "Die KI verarbeitet gerade, was Sie gesagt haben.";
     var SCHILD = "KI redet gerade darüber";
-    var ZIELE = ["vorrunde", "lead-briefing", "zodiacally", "outava", "afuku", "hoerbuch", "youtube", "agenten", "proteinvergleich",
+    var ZIELE = ["beweise", "faq", "vorrunde", "lead-briefing", "zodiacally", "outava", "afuku", "hoerbuch", "youtube", "agenten", "proteinvergleich",
                  "geschenkideen", "arbeitsweise", "ueber-mich", "kontakt"];
     var REIHE = [3, 2, 4, 1, 5, 0, 6];   // Balken von der Mitte nach aussen: tiefe Toene in der Mitte
 
@@ -731,6 +741,12 @@
       // Waehrend des Gespraechs wechselt die Zeile oft: dann nicht jedes Mal vorlesen lassen.
       stand.setAttribute("aria-live", laeuft ? "off" : "polite");
       if (!laeuft) { pegelAus(); zeige(""); }
+    }
+    function setzeFrage(text) {
+      frage = text || "";
+      if (!frageZeile) { return; }
+      frageZeile.textContent = frage ? "Ihre Frage: „" + frage + "“ Sie geht nach dem Start von selbst an die KI." : "";
+      frageZeile.hidden = !frage;
     }
     function programm() {
       if (window.ElevenLabsClient) { return Promise.resolve(); }
@@ -765,6 +781,11 @@
       }
       if (ZIELE.indexOf(ziel) < 0) { return; }
       var stelle = document.getElementById(ziel);
+      if (ziel === "faq" && stelleFaq) {   // angeklickte Frage: ihre Antwort aufklappen und zeigen, nicht nur die Ueberschrift
+        var antwort = document.getElementById(stelleFaq);
+        stelleFaq = "";
+        if (antwort) { antwort.open = true; stelle = antwort; }
+      }
       if (!stelle) { return; }
       if (!marke) {
         marke = document.createElement("p");
@@ -844,9 +865,16 @@
       pegelAus();
       if (g) { try { g.endSession(); } catch (e) { /* schon beendet */ } }
     }
+    function fokusZurueck() {   // der gesperrte Startknopf hat den Fokus verloren
+      var da = document.activeElement;
+      if (dialog.open && (!da || da === document.body || dialog.contains(da))) { start.focus({ preventScroll: true }); }
+    }
     function starten() {
       var meiner = ++lauf;
       var kam = false;
+      var getrennt = false;   // Trennung, bevor startSession fertig war
+      var erste = "";         // angeklickte Frage; bleibt stehen, wenn das Gespraech vor der Antwort abbricht
+      var antworten = 0;      // Nachrichten der KI: die erste ist die Begruessung
       knoepfe(false, true);
       verlauf.textContent = ""; verlauf.hidden = true;
       melde("verbindet", "Verbinde …");
@@ -864,8 +892,12 @@
           onConnect: function () { if (meiner === lauf) { melde("verbindet", "Verbunden. Die KI begrüßt Sie gleich."); } },
           onDisconnect: function (d) {
             if (meiner !== lauf) { return; }
-            gespraech = null; knoepfe(false, false);
-            if (!kam || (d && d.reason === "error")) { melde("fehler", FEHLER); }
+            getrennt = true;
+            gespraech = null; knoepfe(false, false); fokusZurueck();
+            if (!kam || (d && d.reason === "error")) {
+              melde("fehler", FEHLER);
+              if (erste && antworten < 2 && !frage) { setzeFrage(erste); }
+            }
             else { melde("", "Das Gespräch ist beendet."); }
           },
           onError: function () { if (meiner === lauf) { melde("fehler", FEHLER); } },
@@ -877,6 +909,7 @@
           onMessage: function (m) {
             if (meiner !== lauf || !m || !m.message) { return; }
             kam = true;
+            if (m.source !== "user") { antworten += 1; }
             zeile(m.source === "user" ? "Sie" : "KI", String(m.message));
             // Der Besucher ist fertig, die Antwort ist noch nicht da: Die KI arbeitet.
             if (m.source === "user" && dialog.getAttribute("data-zustand") !== "spricht") { melde("denkt", DENKT); }
@@ -884,26 +917,42 @@
         });
       }).then(function (g) {
         if (meiner !== lauf || !dialog.open) { try { g.endSession(); } catch (e) { /* nichts */ } return; }
+        if (getrennt) { return; }
         gespraech = g;
         rauschen = -1;
         knoepfe(true, false);
         if (dialog.getAttribute("data-zustand") === "verbindet") { melde("wartet", WARTET); }
         pegel();
         ende.focus();
+        if (frage) {
+          erste = frage;
+          setzeFrage("");
+          try { g.sendUserMessage(erste); zeile("Sie", erste); melde("denkt", DENKT); } catch (e) { /* dann fragt der Besucher selbst */ }
+        }
       }).catch(function (f) {
         if (meiner !== lauf) { return; }
         var name = f && f.name;
-        knoepfe(false, false);
+        knoepfe(false, false); fokusZurueck();
         melde("fehler", name === "NotAllowedError" || name === "NotFoundError" || name === "NotReadableError" ? MIKROFON : FEHLER);
       });
     }
 
-    auf.addEventListener("click", function () {
-      if (dialog.open) { start.hidden ? ende.focus() : start.focus(); return; }
+    function oeffnen() {
+      auf = this;
+      var neu = this.getAttribute("data-frage") || "";
+      stelleFaq = this.getAttribute("data-stelle") || "";
+      if (gespraech) {   // laufendes Gespraech: die Frage geht direkt an die KI
+        if (neu) { try { gespraech.sendUserMessage(neu); zeile("Sie", neu); melde("denkt", DENKT); } catch (e) { /* nichts */ } }
+        ende.focus();
+        return;
+      }
+      setzeFrage(neu);
+      if (dialog.open) { if (!start.disabled) { start.focus(); } return; }
       knoepfe(false, false); melde("", "");
       dialog.show();   // nicht als Sperrfenster: Die Seite bleibt sichtbar und bedienbar
       start.focus();
-    });
+    }
+    for (var a = 0; a < alleAuf.length; a++) { alleAuf[a].addEventListener("click", oeffnen); }
     function schliessen() {
       var drin = dialog.contains(document.activeElement);
       dialog.close();
